@@ -11,7 +11,15 @@
 #include <amgx_cublas.h>
 
 
-using namespace amgx;
+using amgx::UnitTestDriverFramework;
+using amgx::UnitTestConfiguration;
+using amgx::ModeString;
+using amgx::SignalHandler;
+using amgx::Cusparse;
+using amgx::Cublas;
+using amgx::printStackTrace;
+using amgx::amgx_exception;
+using amgx::AMGX_ERR_CUDA_FAILURE;
 
 std::string utests_stat_fname = std::string(".utestsnums");
 

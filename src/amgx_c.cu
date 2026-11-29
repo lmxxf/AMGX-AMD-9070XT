@@ -2320,7 +2320,13 @@ AMGX_RC read_system_preamble(const AMGX_matrix_handle mtx,
 
 } // end namespace
 
+#ifdef AMGX_USE_HIP
+// Keep AMGX names local: a global using-directive makes rocThrust's deferred
+// lookup of thrust ambiguous with amgx::thrust at template instantiation.
+namespace amgx {
+#else
 using namespace amgx;
+#endif
 extern "C" {
 
     void AMGX_API AMGX_abort(AMGX_resources_handle rsc, int err)
@@ -5356,3 +5362,7 @@ extern "C" {
     }
 
 }//extern "C"
+
+#ifdef AMGX_USE_HIP
+} // namespace amgx
+#endif

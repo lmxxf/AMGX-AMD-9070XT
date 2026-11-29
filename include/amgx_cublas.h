@@ -12,7 +12,7 @@
 #endif
 
 #ifdef AMGX_USE_HIP
-#include <hip/hip_runtime.h>
+#include "amgx_hip_compat.h"
 #include <hipblas/hipblas.h>
 
 // Use typed hipBLAS entry points, including conjugated/unconjugated variants.
@@ -32,18 +32,18 @@
 #define CUBLAS_STATUS_MAPPING_ERROR HIPBLAS_STATUS_MAPPING_ERROR
 #define CUBLAS_STATUS_NOT_INITIALIZED HIPBLAS_STATUS_NOT_INITIALIZED
 #define CUBLAS_STATUS_SUCCESS HIPBLAS_STATUS_SUCCESS
-#define cublasCaxpy hipblasCaxpy
-#define cublasCcopy hipblasCcopy
-#define cublasCdotc hipblasCdotc
-#define cublasCdotu hipblasCdotu
-#define cublasCgemm hipblasCgemm
-#define cublasCgemv hipblasCgemv
-#define cublasCgerc hipblasCgerc
-#define cublasCgeru hipblasCgeru
+#define cublasCaxpy(...) amgx_hip_library_call(hipblasCaxpy, __VA_ARGS__)
+#define cublasCcopy(...) amgx_hip_library_call(hipblasCcopy, __VA_ARGS__)
+#define cublasCdotc(...) amgx_hip_library_call(hipblasCdotc, __VA_ARGS__)
+#define cublasCdotu(...) amgx_hip_library_call(hipblasCdotu, __VA_ARGS__)
+#define cublasCgemm(...) amgx_hip_library_call(hipblasCgemm, __VA_ARGS__)
+#define cublasCgemv(...) amgx_hip_library_call(hipblasCgemv, __VA_ARGS__)
+#define cublasCgerc(...) amgx_hip_library_call(hipblasCgerc, __VA_ARGS__)
+#define cublasCgeru(...) amgx_hip_library_call(hipblasCgeru, __VA_ARGS__)
 #define cublasCreate hipblasCreate
-#define cublasCscal hipblasCscal
-#define cublasCsscal hipblasCsscal
-#define cublasCtrsv hipblasCtrsv
+#define cublasCscal(...) amgx_hip_library_call(hipblasCscal, __VA_ARGS__)
+#define cublasCsscal(...) amgx_hip_library_call(hipblasCsscal, __VA_ARGS__)
+#define cublasCtrsv(...) amgx_hip_library_call(hipblasCtrsv, __VA_ARGS__)
 #define cublasDaxpy hipblasDaxpy
 #define cublasDcopy hipblasDcopy
 #define cublasDdot hipblasDdot
@@ -56,12 +56,12 @@
 #define cublasDscal hipblasDscal
 #define cublasDtrsm hipblasDtrsm
 #define cublasDtrsv hipblasDtrsv
-#define cublasDznrm2 hipblasDznrm2
+#define cublasDznrm2(...) amgx_hip_library_call(hipblasDznrm2, __VA_ARGS__)
 #define cublasFillMode_t hipblasFillMode_t
 #define cublasHandle_t hipblasHandle_t
 #define cublasOperation_t hipblasOperation_t
 #define cublasSaxpy hipblasSaxpy
-#define cublasScnrm2 hipblasScnrm2
+#define cublasScnrm2(...) amgx_hip_library_call(hipblasScnrm2, __VA_ARGS__)
 #define cublasScopy hipblasScopy
 #define cublasSdot hipblasSdot
 #define cublasSetPointerMode hipblasSetPointerMode
@@ -74,23 +74,17 @@
 #define cublasStatus_t hipblasStatus_t
 #define cublasStrsm hipblasStrsm
 #define cublasStrsv hipblasStrsv
-#define cublasZaxpy hipblasZaxpy
-#define cublasZcopy hipblasZcopy
-#define cublasZdotc hipblasZdotc
-#define cublasZdotu hipblasZdotu
-#define cublasZdscal hipblasZdscal
-#define cublasZgemm hipblasZgemm
-#define cublasZgemv hipblasZgemv
-#define cublasZgerc hipblasZgerc
-#define cublasZgeru hipblasZgeru
-#define cublasZscal hipblasZscal
-#define cublasZtrsv hipblasZtrsv
-#ifndef cuComplex
-#define cuComplex hipFloatComplex
-#endif
-#ifndef cuDoubleComplex
-#define cuDoubleComplex hipDoubleComplex
-#endif
+#define cublasZaxpy(...) amgx_hip_library_call(hipblasZaxpy, __VA_ARGS__)
+#define cublasZcopy(...) amgx_hip_library_call(hipblasZcopy, __VA_ARGS__)
+#define cublasZdotc(...) amgx_hip_library_call(hipblasZdotc, __VA_ARGS__)
+#define cublasZdotu(...) amgx_hip_library_call(hipblasZdotu, __VA_ARGS__)
+#define cublasZdscal(...) amgx_hip_library_call(hipblasZdscal, __VA_ARGS__)
+#define cublasZgemm(...) amgx_hip_library_call(hipblasZgemm, __VA_ARGS__)
+#define cublasZgemv(...) amgx_hip_library_call(hipblasZgemv, __VA_ARGS__)
+#define cublasZgerc(...) amgx_hip_library_call(hipblasZgerc, __VA_ARGS__)
+#define cublasZgeru(...) amgx_hip_library_call(hipblasZgeru, __VA_ARGS__)
+#define cublasZscal(...) amgx_hip_library_call(hipblasZscal, __VA_ARGS__)
+#define cublasZtrsv(...) amgx_hip_library_call(hipblasZtrsv, __VA_ARGS__)
 #else
 #include <cublas_v2.h>
 #endif

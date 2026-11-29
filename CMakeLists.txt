@@ -72,9 +72,10 @@ else()
     target_compile_definitions(amgx_hip INTERFACE WIN32 _WINDOWS NOMINMAX)
   endif()
   target_include_directories(amgx_hip INTERFACE "${AMGX_ROCM_ROOT}/include")
-  target_compile_definitions(amgx_hip INTERFACE AMGX_USE_HIP=1
-    THRUST_DEVICE_SYSTEM=THRUST_DEVICE_SYSTEM_HIP THRUST_CUB_WRAPPED_NAMESPACE=amgx)
-  foreach(component amdhip64 hipblas hipsparse hipsolver)
+  target_compile_definitions(amgx_hip INTERFACE AMGX_USE_HIP=1 __HIP_PLATFORM_AMD__=1
+    THRUST_DEVICE_SYSTEM=THRUST_DEVICE_SYSTEM_HIP)
+  add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-include> $<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/include/amgx_hip_compat.h>)
+  foreach(component amdhip64 hipblas hipsparse hipsolver hiprand)
     find_library(AMGX_${component}_LIBRARY NAMES ${component}
       PATHS "${AMGX_ROCM_ROOT}/lib" "${AMGX_ROCM_ROOT}/lib64" REQUIRED NO_DEFAULT_PATH)
     target_link_libraries(amgx_hip INTERFACE "${AMGX_${component}_LIBRARY}")

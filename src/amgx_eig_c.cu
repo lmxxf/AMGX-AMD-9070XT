@@ -150,7 +150,13 @@ inline AMGX_ERROR eigensolve_solve(AMGX_eigensolver_handle slv,
 
 }
 
+#ifdef AMGX_USE_HIP
+// Keep AMGX names local: a global using-directive makes rocThrust's deferred
+// lookup of thrust ambiguous with amgx::thrust at template instantiation.
+namespace amgx {
+#else
 using namespace amgx;
+#endif
 extern "C" {
 
     typedef CWrapHandle<AMGX_config_handle, AMG_Configuration> ConfigW;
@@ -325,3 +331,7 @@ extern "C" {
     }
 
 }//extern "C"
+
+#ifdef AMGX_USE_HIP
+} // namespace amgx
+#endif

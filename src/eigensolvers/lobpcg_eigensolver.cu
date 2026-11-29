@@ -8,7 +8,7 @@
 #include <multiply.h>
 #include <norm.h>
 #include <amgx_cusparse.h>
-#include <cublas_v2.h>
+#include <amgx_cublas.h>
 #include <amgx_lapack.h>
 
 //#define AMGX_LOBPCG_USE_SOLVER 1

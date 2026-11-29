@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <eigensolvers/eigensolver.h>
-#include <cublas_v2.h>
+#include <amgx_cublas.h>
 #include <matrix.h>
 #include <eigensolvers/qr.h>
 #include <amgx_lapack.h>

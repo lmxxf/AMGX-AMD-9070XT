@@ -11,14 +11,14 @@
 #endif
 
 #ifdef AMGX_USE_HIP
-#include <hip/hip_runtime.h>
+#include "amgx_hip_compat.h"
 #include <hipsparse/hipsparse.h>
 
 // Keep the AMGX interface shared; these names bind only to the HIP library.
 #define CUSPARSE_ACTION_NUMERIC HIPSPARSE_ACTION_NUMERIC
 #define CUSPARSE_CSR2CSC_ALG1 HIPSPARSE_CSR2CSC_ALG1
-#define CUSPARSE_CSRMV_ALG1 HIPSPARSE_CSRMV_ALG1
-#define CUSPARSE_CSRMV_ALG2 HIPSPARSE_CSRMV_ALG2
+#define CUSPARSE_CSRMV_ALG1 HIPSPARSE_SPMV_CSR_ALG1
+#define CUSPARSE_CSRMV_ALG2 HIPSPARSE_SPMV_CSR_ALG2
 #define CUSPARSE_DIRECTION_COLUMN HIPSPARSE_DIRECTION_COLUMN
 #define CUSPARSE_DIRECTION_ROW HIPSPARSE_DIRECTION_ROW
 #define CUSPARSE_INDEX_32I HIPSPARSE_INDEX_32I
@@ -42,8 +42,8 @@
 #define CUSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED
 #define CUSPARSE_STATUS_NOT_INITIALIZED HIPSPARSE_STATUS_NOT_INITIALIZED
 #define CUSPARSE_STATUS_SUCCESS HIPSPARSE_STATUS_SUCCESS
-#define cusparseCbsrmv hipsparseCbsrmv
-#define cusparseCbsrxmv hipsparseCbsrxmv
+#define cusparseCbsrmv(...) amgx_hip_library_call(hipsparseCbsrmv, __VA_ARGS__)
+#define cusparseCbsrxmv(...) amgx_hip_library_call(hipsparseCbsrxmv, __VA_ARGS__)
 #define cusparseCreate hipsparseCreate
 #define cusparseCreateCsr hipsparseCreateCsr
 #define cusparseCreateDnMat hipsparseCreateDnMat
@@ -91,16 +91,10 @@
 #define cusparseSpMV_bufferSize hipsparseSpMV_bufferSize
 #define cusparseSpMatDescr_t hipsparseSpMatDescr_t
 #define cusparseSpMatGetSize hipsparseSpMatGetSize
-#define cusparseZbsrmv hipsparseZbsrmv
-#define cusparseZbsrxmv hipsparseZbsrxmv
+#define cusparseZbsrmv(...) amgx_hip_library_call(hipsparseZbsrmv, __VA_ARGS__)
+#define cusparseZbsrxmv(...) amgx_hip_library_call(hipsparseZbsrxmv, __VA_ARGS__)
 #ifndef cudaStream_t
 #define cudaStream_t hipStream_t
-#endif
-#ifndef cuComplex
-#define cuComplex hipFloatComplex
-#endif
-#ifndef cuDoubleComplex
-#define cuDoubleComplex hipDoubleComplex
 #endif
 #ifndef cudaDataType
 #define cudaDataType hipDataType

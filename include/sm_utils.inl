@@ -229,7 +229,7 @@ template<>
 struct Ld<LD_NC>
 {
     template< typename T >
-    static __device__ __forceinline__ T load( const T *ptr ) { return __ldg( ptr ); }
+    static __device__ __forceinline__ T load( const T *ptr ) { return AMGX_LDG( ptr ); }
 };
 
 

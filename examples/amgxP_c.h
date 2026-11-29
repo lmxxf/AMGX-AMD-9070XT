@@ -5,7 +5,9 @@
 #ifndef __AMGX_P_C_H_INCLUDE__
 #define __AMGX_P_C_H_INCLUDE__
 
-#ifdef _WIN32
+#if defined(__HIP_DEVICE_COMPILE__)
+#define AMGX_API
+#elif defined(_WIN32)
 #ifdef AMGX_API_EXPORTS
 #define AMGX_API __declspec( dllexport )
 #else

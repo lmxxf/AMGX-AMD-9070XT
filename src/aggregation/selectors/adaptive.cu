@@ -19,7 +19,9 @@
 #include <thrust/host_vector.h>
 #include <cusp/detail/format_utils.h> //offsets_to_indices
 #include <determinism_checker.h>
+#ifndef AMGX_USE_HIP
 #include <curand.h>
+#endif
 
 namespace amgx
 {

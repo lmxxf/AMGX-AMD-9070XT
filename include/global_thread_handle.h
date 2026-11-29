@@ -230,3 +230,7 @@ namespace global_thread_handle = amgx::memory; // Expose global_thread_handle in
 }
 
 } // namespace amgx
+
+#ifdef AMGX_USE_HIP
+namespace thrust { namespace global_thread_handle = amgx::memory; }
+#endif

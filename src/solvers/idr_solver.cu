@@ -10,7 +10,9 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#ifndef AMGX_USE_HIP
 #include <curand.h>
+#endif
 
 namespace amgx
 {

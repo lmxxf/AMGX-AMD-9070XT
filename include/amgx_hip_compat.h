@@ -6,10 +6,20 @@
 #ifndef AMGX_USE_HIP
 #define AMGX_USE_HIP 1
 #endif
+#if !defined(__HIP_PLATFORM_AMD__) && !defined(__HIP_PLATFORM_NVIDIA__)
+#define __HIP_PLATFORM_AMD__ 1
+#endif
 #include <hip/hip_runtime.h>
 #include <hip/hip_complex.h>
 #include <hip/library_types.h>
+#include <hiprand/hiprand.h>
+#include <stddef.h>
 #include <hip/amd_detail/amd_hip_math_constants.h>
+
+#ifdef __cplusplus
+namespace thrust {}
+namespace amgx { namespace thrust { using namespace ::thrust; } }
+#endif
 
 #if defined(__cplusplus) && defined(__HIPCC__)
 #include <hipcub/hipcub.hpp>
@@ -121,6 +131,193 @@ namespace amgx { namespace cub = ::hipcub; }
 #define CUDART_VERSION 12000
 #endif
 
+// CUDA complex values have no vector arithmetic. Keep that property on HIP.
+typedef struct __attribute__((aligned(8))) amgx_hip_cuComplex { float x, y; } cuFloatComplex;
+typedef cuFloatComplex cuComplex;
+typedef struct __attribute__((aligned(16))) amgx_hip_cuDoubleComplex { double x, y; } cuDoubleComplex;
+#ifdef __cplusplus
+static_assert(sizeof(cuComplex) == sizeof(hipComplex), "complex float ABI size");
+static_assert(alignof(cuComplex) == alignof(hipComplex), "complex float ABI alignment");
+static_assert(offsetof(cuComplex, x) == offsetof(hipComplex, x) && offsetof(cuComplex, y) == offsetof(hipComplex, y), "complex float ABI offsets");
+static_assert(sizeof(cuDoubleComplex) == sizeof(hipDoubleComplex), "complex double ABI size");
+static_assert(alignof(cuDoubleComplex) == alignof(hipDoubleComplex), "complex double ABI alignment");
+static_assert(offsetof(cuDoubleComplex, x) == offsetof(hipDoubleComplex, x) && offsetof(cuDoubleComplex, y) == offsetof(hipDoubleComplex, y), "complex double ABI offsets");
+#endif
+
+// Arithmetic adapted from AMD amd_hip_complex.h.
+// Copyright (c) Advanced Micro Devices, Inc., or its affiliates. SPDX-License-Identifier: MIT
+__host__ __device__ static inline float cuCrealf(cuFloatComplex z) { return z.x; }
+
+__host__ __device__ static inline float cuCimagf(cuFloatComplex z) { return z.y; }
+
+__host__ __device__ static inline cuFloatComplex make_cuFloatComplex(float a, float b) {
+  cuFloatComplex z;
+  z.x = a;
+  z.y = b;
+  return z;
+}
+
+__host__ __device__ static inline cuFloatComplex cuConjf(cuFloatComplex z) {
+  cuFloatComplex ret;
+  ret.x = z.x;
+  ret.y = -z.y;
+  return ret;
+}
+
+__host__ __device__ static inline float cuCsqabsf(cuFloatComplex z) { return z.x * z.x + z.y * z.y; }
+
+__host__ __device__ static inline cuFloatComplex cuCaddf(cuFloatComplex p, cuFloatComplex q) {
+  return make_cuFloatComplex(p.x + q.x, p.y + q.y);
+}
+
+__host__ __device__ static inline cuFloatComplex cuCsubf(cuFloatComplex p, cuFloatComplex q) {
+  return make_cuFloatComplex(p.x - q.x, p.y - q.y);
+}
+
+__host__ __device__ static inline cuFloatComplex cuCmulf(cuFloatComplex p, cuFloatComplex q) {
+  return make_cuFloatComplex(p.x * q.x - p.y * q.y, p.y * q.x + p.x * q.y);
+}
+
+__host__ __device__ static inline cuFloatComplex cuCdivf(cuFloatComplex p, cuFloatComplex q) {
+  // Normalize before squaring to retain the full floating-point exponent range.
+  float scale = fmaxf(fabsf(q.x), fabsf(q.y));
+  float br = q.x / scale, bi = q.y / scale;
+  float ar = p.x / scale, ai = p.y / scale;
+  float denominator = br * br + bi * bi;
+  return make_cuFloatComplex((ar * br + ai * bi) / denominator,
+                     (ai * br - ar * bi) / denominator);
+}
+
+__host__ __device__ static inline float cuCabsf(cuFloatComplex z) { return hypotf(z.x, z.y); }
+
+
+
+
+__host__ __device__ static inline double cuCreal(cuDoubleComplex z) { return z.x; }
+
+__host__ __device__ static inline double cuCimag(cuDoubleComplex z) { return z.y; }
+
+__host__ __device__ static inline cuDoubleComplex make_cuDoubleComplex(double a, double b) {
+  cuDoubleComplex z;
+  z.x = a;
+  z.y = b;
+  return z;
+}
+
+__host__ __device__ static inline cuDoubleComplex cuConj(cuDoubleComplex z) {
+  cuDoubleComplex ret;
+  ret.x = z.x;
+  ret.y = -z.y;
+  return ret;
+}
+
+__host__ __device__ static inline double cuCsqabs(cuDoubleComplex z) { return z.x * z.x + z.y * z.y; }
+
+__host__ __device__ static inline cuDoubleComplex cuCadd(cuDoubleComplex p, cuDoubleComplex q) {
+  return make_cuDoubleComplex(p.x + q.x, p.y + q.y);
+}
+
+__host__ __device__ static inline cuDoubleComplex cuCsub(cuDoubleComplex p, cuDoubleComplex q) {
+  return make_cuDoubleComplex(p.x - q.x, p.y - q.y);
+}
+
+__host__ __device__ static inline cuDoubleComplex cuCmul(cuDoubleComplex p, cuDoubleComplex q) {
+  return make_cuDoubleComplex(p.x * q.x - p.y * q.y, p.y * q.x + p.x * q.y);
+}
+
+__host__ __device__ static inline cuDoubleComplex cuCdiv(cuDoubleComplex p, cuDoubleComplex q) {
+  // Normalize before squaring to retain the full floating-point exponent range.
+  double scale = fmax(fabs(q.x), fabs(q.y));
+  double br = q.x / scale, bi = q.y / scale;
+  double ar = p.x / scale, ai = p.y / scale;
+  double denominator = br * br + bi * bi;
+  return make_cuDoubleComplex((ar * br + ai * bi) / denominator,
+                     (ai * br - ar * bi) / denominator);
+}
+
+__host__ __device__ static inline double cuCabs(cuDoubleComplex z) { return hypot(z.x, z.y); }
+
+
+
+__host__ __device__ static inline cuComplex make_cuComplex(float x, float y) {
+  return make_cuFloatComplex(x, y);
+}
+
+__host__ __device__ static inline cuFloatComplex cuComplexDoubleToFloat(cuDoubleComplex z) {
+  return make_cuFloatComplex((float)z.x, (float)z.y);
+}
+
+__host__ __device__ static inline cuDoubleComplex cuComplexFloatToDouble(cuFloatComplex z) {
+  return make_cuDoubleComplex((double)z.x, (double)z.y);
+}
+
+__host__ __device__ static inline cuComplex cuCfmaf(cuComplex p, cuComplex q, cuComplex r) {
+  float real = (p.x * q.x) + r.x;
+  float imag = (q.x * p.y) + r.y;
+
+  real = -(p.y * q.y) + real;
+  imag = (p.x * q.y) + imag;
+
+  return make_cuComplex(real, imag);
+}
+
+__host__ __device__ static inline cuDoubleComplex cuCfma(cuDoubleComplex p, cuDoubleComplex q,
+                                                       cuDoubleComplex r) {
+  double real = (p.x * q.x) + r.x;
+  double imag = (q.x * p.y) + r.y;
+
+  real = -(p.y * q.y) + real;
+  imag = (p.x * q.y) + imag;
+
+  return make_cuDoubleComplex(real, imag);
+}
+
+
+#ifdef __cplusplus
+#ifdef __HIPCC__
+template<typename T> __device__ __forceinline__ T amgx_hip_ldg(const T *p) { return __ldg(p); }
+__device__ __forceinline__ cuComplex amgx_hip_ldg(const cuComplex *p)
+{
+    return make_cuComplex(__ldg(&p->x), __ldg(&p->y));
+}
+__device__ __forceinline__ cuDoubleComplex amgx_hip_ldg(const cuDoubleComplex *p)
+{
+    return make_cuDoubleComplex(__ldg(&p->x), __ldg(&p->y));
+}
+#endif
+
+// Convert only at HIP library boundaries; never permit implicit vector arithmetic.
+template<typename T> inline T amgx_hip_library_arg(T value) { return value; }
+inline hipComplex *amgx_hip_library_arg(cuComplex *p) { return reinterpret_cast<hipComplex *>(p); }
+inline const hipComplex *amgx_hip_library_arg(const cuComplex *p) { return reinterpret_cast<const hipComplex *>(p); }
+inline hipDoubleComplex *amgx_hip_library_arg(cuDoubleComplex *p) { return reinterpret_cast<hipDoubleComplex *>(p); }
+inline const hipDoubleComplex *amgx_hip_library_arg(const cuDoubleComplex *p) { return reinterpret_cast<const hipDoubleComplex *>(p); }
+template<typename Function, typename... Args>
+inline auto amgx_hip_library_call(Function function, Args... args)
+    -> decltype(function(amgx_hip_library_arg(args)...))
+{
+    return function(amgx_hip_library_arg(args)...);
+}
+template<typename T>
+inline hipError_t amgx_hip_host_get_device_pointer(T **device, void *host, unsigned int flags)
+{
+    return hipHostGetDevicePointer(reinterpret_cast<void **>(device), host, flags);
+}
+#else
+#define amgx_hip_host_get_device_pointer hipHostGetDevicePointer
+#endif
+
+#define curandGenerator_t hiprandGenerator_t
+#define curandStatus_t hiprandStatus_t
+#define curandCreateGenerator hiprandCreateGenerator
+#define curandDestroyGenerator hiprandDestroyGenerator
+#define curandGenerateUniform hiprandGenerateUniform
+#define curandGenerateUniformDouble hiprandGenerateUniformDouble
+#define curandSetPseudoRandomGeneratorSeed hiprandSetPseudoRandomGeneratorSeed
+#define curandSetStream hiprandSetStream
+#define CURAND_RNG_PSEUDO_DEFAULT HIPRAND_RNG_PSEUDO_DEFAULT
+#define CURAND_STATUS_SUCCESS HIPRAND_STATUS_SUCCESS
+
 #define CUDA_C_32F HIP_C_32F
 #define CUDA_C_64F HIP_C_64F
 #define CUDA_R_16F HIP_R_16F
@@ -128,29 +325,6 @@ namespace amgx { namespace cub = ::hipcub; }
 #define CUDA_R_32I HIP_R_32I
 #define CUDA_R_64F HIP_R_64F
 #define CUDA_R_8I HIP_R_8I
-#define cuCabs hipCabs
-#define cuCabsf hipCabsf
-#define cuCadd hipCadd
-#define cuCaddf hipCaddf
-#define cuCdiv hipCdiv
-#define cuCdivf hipCdivf
-#define cuCfma hipCfma
-#define cuCfmaf hipCfmaf
-#define cuCimag hipCimag
-#define cuCimagf hipCimagf
-#define cuCmul hipCmul
-#define cuCmulf hipCmulf
-#define cuComplex hipComplex
-#define cuComplexDoubleToFloat hipComplexDoubleToFloat
-#define cuComplexFloatToDouble hipComplexFloatToDouble
-#define cuConj hipConj
-#define cuConjf hipConjf
-#define cuCreal hipCreal
-#define cuCrealf hipCrealf
-#define cuCsub hipCsub
-#define cuCsubf hipCsubf
-#define cuDoubleComplex hipDoubleComplex
-#define cuFloatComplex hipFloatComplex
 #define cudaAccessPropertyPersisting hipAccessPropertyPersisting
 #define cudaAccessPropertyStreaming hipAccessPropertyStreaming
 #define cudaBindTexture hipBindTexture
@@ -185,8 +359,6 @@ namespace amgx { namespace cub = ::hipcub; }
 #define cudaFuncAttributeMaxDynamicSharedMemorySize hipFuncAttributeMaxDynamicSharedMemorySize
 #define cudaFuncCache hipFuncCache_t
 #define cudaFuncCachePreferL1 hipFuncCachePreferL1
-#define cudaFuncSetAttribute amgx_hip_func_set_attribute
-#define cudaFuncSetCacheConfig amgx_hip_func_set_cache_config
 #define cudaGetDevice hipGetDevice
 #define cudaGetDeviceCount hipGetDeviceCount
 #define cudaGetDeviceProperties hipGetDeviceProperties
@@ -195,7 +367,7 @@ namespace amgx { namespace cub = ::hipcub; }
 #define cudaHostAlloc hipHostMalloc
 #define cudaHostAllocDefault hipHostAllocDefault
 #define cudaHostAllocMapped hipHostAllocMapped
-#define cudaHostGetDevicePointer hipHostGetDevicePointer
+#define cudaHostGetDevicePointer amgx_hip_host_get_device_pointer
 #define cudaHostRegister hipHostRegister
 #define cudaHostRegisterDefault hipHostRegisterDefault
 #define cudaHostRegisterMapped hipHostRegisterMapped
@@ -256,9 +428,10 @@ namespace amgx { namespace cub = ::hipcub; }
 #define cudaStream_t hipStream_t
 #define cudaSuccess hipSuccess
 #define cudaUnbindTexture hipUnbindTexture
-#define make_cuComplex make_hipComplex
-#define make_cuDoubleComplex make_hipDoubleComplex
-#define make_cuFloatComplex make_hipFloatComplex
+#define cudaProfilerStart hipProfilerStart
+#define cudaProfilerStop hipProfilerStop
+#define cudaFuncSetAttribute amgx_hip_func_set_attribute
+#define cudaFuncSetCacheConfig amgx_hip_func_set_cache_config
 
 #ifdef __cplusplus
 // CUDA accepts kernel function pointers here; HIP's C entry points take void*.
@@ -280,18 +453,18 @@ inline hipError_t amgx_hip_func_set_cache_config(Kernel kernel, hipFuncCache_t c
 // NVTX is an optional CUDA profiling annotation, with no execution semantics.
 #define nvtxRangePushA(message) ((void)(message), 0)
 #define nvtxRangePop() (0)
-#define cudaProfilerStart hipProfilerStart
-#define cudaProfilerStop hipProfilerStop
 #endif // HIP backend
 
 // Cache policy hints do not change values. HIP's read-only loads are the
 // supported counterpart; keep CUDA's cache modifiers on the NVIDIA backend.
 #ifdef AMGX_USE_HIP
-#define AMGX_LDCG __ldg
-#define AMGX_LDCA __ldg
-#define AMGX_LDCS __ldg
-#define AMGX_LDLU __ldg
+#define AMGX_LDG amgx_hip_ldg
+#define AMGX_LDCG amgx_hip_ldg
+#define AMGX_LDCA amgx_hip_ldg
+#define AMGX_LDCS amgx_hip_ldg
+#define AMGX_LDLU amgx_hip_ldg
 #else
+#define AMGX_LDG __ldg
 #define AMGX_LDCG __ldcg
 #define AMGX_LDCA __ldca
 #define AMGX_LDCS __ldcs

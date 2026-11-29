@@ -119,7 +119,7 @@ void l_times_u(int n, Matrix_data *lu_d, int lda)
         else if constexpr (std::is_same<Matrix_data, cuComplex>::value) return hipblasCgemm;
         else return hipblasZgemm;
     }();
-    cublas_status = gemm(cublas_handle,
+    cublas_status = amgx_hip_library_call(gemm, cublas_handle,
 #else
     cublas_status = cublasGemm(cublas_handle,
 #endif

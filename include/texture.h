@@ -19,7 +19,7 @@ namespace amgx
 
 template <typename T_ELEM> __inline__ __device__ T_ELEM __cachingLoad(const T_ELEM *addr)
 {
-    return __ldg(addr);
+    return AMGX_LDG(addr);
 }
 
 }

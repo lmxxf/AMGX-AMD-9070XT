@@ -15,16 +15,16 @@
 #endif
 
 #ifdef AMGX_USE_HIP
-#include <hip/hip_runtime.h>
+#include "amgx_hip_compat.h"
 #include <hipblas/hipblas.h>
 #include <hipsolver/hipsolver.h>
 
 // The Dn compatibility API retains cuSOLVER workspace and device-info contracts.
 // The non-Dn hipSOLVER entry points have additional workspace arguments.
 #define CUSOLVER_STATUS_SUCCESS HIPSOLVER_STATUS_SUCCESS
-#define cusolverDnCgetrf hipsolverDnCgetrf
-#define cusolverDnCgetrf_bufferSize hipsolverDnCgetrf_bufferSize
-#define cusolverDnCgetrs hipsolverDnCgetrs
+#define cusolverDnCgetrf(...) amgx_hip_library_call(hipsolverDnCgetrf, __VA_ARGS__)
+#define cusolverDnCgetrf_bufferSize(...) amgx_hip_library_call(hipsolverDnCgetrf_bufferSize, __VA_ARGS__)
+#define cusolverDnCgetrs(...) amgx_hip_library_call(hipsolverDnCgetrs, __VA_ARGS__)
 #define cusolverDnCreate hipsolverDnCreate
 #define cusolverDnDestroy hipsolverDnDestroy
 #define cusolverDnDgetrf hipsolverDnDgetrf
@@ -35,16 +35,10 @@
 #define cusolverDnSgetrf hipsolverDnSgetrf
 #define cusolverDnSgetrf_bufferSize hipsolverDnSgetrf_bufferSize
 #define cusolverDnSgetrs hipsolverDnSgetrs
-#define cusolverDnZgetrf hipsolverDnZgetrf
-#define cusolverDnZgetrf_bufferSize hipsolverDnZgetrf_bufferSize
-#define cusolverDnZgetrs hipsolverDnZgetrs
+#define cusolverDnZgetrf(...) amgx_hip_library_call(hipsolverDnZgetrf, __VA_ARGS__)
+#define cusolverDnZgetrf_bufferSize(...) amgx_hip_library_call(hipsolverDnZgetrf_bufferSize, __VA_ARGS__)
+#define cusolverDnZgetrs(...) amgx_hip_library_call(hipsolverDnZgetrs, __VA_ARGS__)
 #define cusolverStatus_t hipsolverStatus_t
-#ifndef cuComplex
-#define cuComplex hipFloatComplex
-#endif
-#ifndef cuDoubleComplex
-#define cuDoubleComplex hipDoubleComplex
-#endif
 #ifndef cublasOperation_t
 #define cublasOperation_t hipblasOperation_t
 #endif

@@ -5,7 +5,7 @@
 #ifndef __AMGX_C_H_INCLUDE__
 #define __AMGX_C_H_INCLUDE__
 
-#ifdef SWIG
+#if defined(SWIG) || defined(__HIP_DEVICE_COMPILE__)
 #define AMGX_API
 #else
 #ifdef _WIN32

@@ -1,0 +1,34 @@
+{
+  "upstream_files": {
+    "pyamgx/amgxc.pxi": "6a55efa6be72ce4da0cb57fbd38f8c2cf84dd80dc7c18916fb41f8301cd5a656",
+    "pyamgx/amgxconfig.pxi": "d1f8debae5b6ed5d9df9eed076a61eea98ecae7a5e54050002a8a41d24f313c7",
+    "pyamgx/Config.pyx": "ceb4c9f2a4121934ed3eb577895c46e49cf5e844b4e3422ba4115501a3478083",
+    "pyamgx/Errors.pyx": "bbf1117b4bb3a6285f1ac5d4ce71952dcd6fbde6bbd316460e980abd933f4e97",
+    "pyamgx/Matrix.pyx": "88ebcf5416ca38e2c6cf412a46b9da1b2fe9d01032131e7874a9a89d8aa0878b",
+    "pyamgx/pyamgx.pyx": "8494ad77a1724937159a9eb924e6693de9c311b35d89f8f4313a78e8fa6dc58c",
+    "pyamgx/Resources.pyx": "be0ba717d5fcd4cf07cbdf095f473d0acc075ec94dccf75d8eaffdc3558cffb9",
+    "pyamgx/Solver.pyx": "81d0766f214fdf35884dc6a9e3c9c9d2ce0d6dbc3277e552ac2f0724df8a7a1a",
+    "pyamgx/System.pyx": "6e06a2d8699ed19c6db8998936694ebb24b958efa6393ba6e38866f14f02e5b4",
+    "pyamgx/utils.pyx": "6eff04c827d07a85853fd8236d9aa25b107b1f1953f4dbd1918d708165a43995",
+    "pyamgx/Vector.pyx": "1bbdd111c7bdc4396413eef79a5c467f2500d216da300cd1a1550f15251384a5",
+    "tests/test_config.py": "72f5c721e2717a52ea6550ea5f80c30e56bd9639f5388f64a05e84c506117785",
+    "tests/test_matrix.py": "5d212ea63799f0b35f6a48f1c62559f481666cf7378760882b3825215d410ad2",
+    "tests/test_resources.py": "22187d8119d27e379276b6bcebf3b5dc46252d30bd898e491a9d18272d03eb33",
+    "tests/test_solver.py": "ade3322f0da79aa70259174870de66c8e0a684a3a02333c59628829e34ea9837",
+    "tests/test_system.py": "5822fb03ea7e47850aa08a935a000d98dd3e3e46f43817ef9e8052fb88fc36de",
+    "tests/test_utilities.py": "c481ab0500e45a6b20fbacec01005e050a51548b60c6a5bed0029aee1679291e",
+    "tests/test_vector.py": "dc4c9d03dbfe2f994b93bd9113fe40e79f994e58fc0401794c41585f39280640"
+  },
+  "amgx_files": {
+    "D:\\AMGX-Lab\\hip-build\\amgxsh.dll": {
+      "sha256": "d2915c37623d8ae949e51f8ab948eb879c5b7832a3c1e24dc06b40a0b1579070",
+      "bytes": 122030080,
+      "mtime_ns": 1795973674850000000
+    },
+    "D:\\AMGX-Lab\\hip-build\\amgxsh.lib": {
+      "sha256": "cf8e2e04faa082ebf46f6a4f7269b86b5d33c6707eabde3f67c5e8946a920ac5",
+      "bytes": 105165080,
+      "mtime_ns": 1795973674130000000
+    }
+  }
+}

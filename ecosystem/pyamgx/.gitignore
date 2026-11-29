@@ -1,0 +1,9 @@
+.venv/
+upstream/
+__pycache__/
+*.npy
+*.npz
+sync.tar
+
+.tmp/
+.pip-cache/

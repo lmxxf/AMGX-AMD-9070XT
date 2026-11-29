@@ -109,7 +109,7 @@ static __device__ __forceinline__ unsigned long long brev( unsigned long long sr
 static __device__ __forceinline__ int lane_id()
 {
 #ifdef AMGX_USE_HIP
-    return __lane_id() & 31;
+    return warpSize == 32 ? __lane_id() : (__lane_id() & 31);
 #else
     int id;
     asm( "mov.u32 %0, %%laneid;" : "=r"(id) );
@@ -292,6 +292,7 @@ static __device__ __forceinline__ unsigned int ballot(int p, unsigned int mask =
 static __device__ __forceinline__ unsigned int any(int p, unsigned int mask = DEFAULT_MASK)
 {
 #if defined(AMGX_USE_HIP)
+    if (warpSize == 32 && mask == DEFAULT_MASK) return __any(p);
     return ballot(p, mask) != 0;
 #elif CUDART_VERSION >= 9000
     return __any_sync(mask, p);
@@ -303,6 +304,7 @@ static __device__ __forceinline__ unsigned int any(int p, unsigned int mask = DE
 static __device__ __forceinline__ unsigned int all(int p, unsigned int mask = DEFAULT_MASK)
 {
 #if defined(AMGX_USE_HIP)
+    if (warpSize == 32 && mask == DEFAULT_MASK) return __all(p);
     const unsigned int active = static_cast<unsigned int>(__activemask() >> logical_warp_offset());
     return ballot(p, mask) == (active & mask);
 #elif CUDART_VERSION >= 9000

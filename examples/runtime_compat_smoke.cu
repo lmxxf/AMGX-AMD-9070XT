@@ -96,6 +96,10 @@ __global__ void runtime_compat_test(int *errors, const float *values)
 
 int main()
 {
+    cudaDeviceProp properties;
+    int device;
+    check(cudaGetDevice(&device));
+    check(cudaGetDeviceProperties(&properties, device));
     // 128 floats + one error counter: 516 bytes of device storage.
     float values[128];
     for (int i = 0; i < 128; ++i) values[i] = static_cast<float>(i);
@@ -127,6 +131,6 @@ int main()
     check(cudaFree(device_values));
     check(cudaEventDestroy(done));
     check(cudaStreamDestroy(stream));
-    std::printf("runtime compatibility: %d failures (128 + 65 threads)\n", errors);
+    std::printf("runtime compatibility: %d failures (128 + 65 threads, native warp %d)\n", errors, properties.warpSize);
     return errors == 0 ? 0 : 1;
 }

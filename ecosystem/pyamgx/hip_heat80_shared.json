@@ -1,0 +1,84 @@
+{
+  "label": "rx9070xt",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pyamgx": "D:\\AMGX-Lab\\pyamgx-lab\\pyamgx-src\\pyamgx.cp312-win_amd64.pyd",
+  "api_version": "1.0",
+  "grid": [
+    80,
+    80,
+    80
+  ],
+  "dof": 512000,
+  "nnz": 3545600,
+  "csr_bytes": 44595204,
+  "system_sha256": "818b61283b84008ac7b8b89c2ba2544363492ea3d840183218605f06cdc3bc07",
+  "rtol": 1e-08,
+  "assembly_seconds": 0.0935155000006489,
+  "cpu_threads": 1,
+  "boundary": "zero Dirichlet",
+  "conductivity": "material * diag(100,1,0.1); slab 1->10, spherical inclusion 0.1",
+  "timing": "CPU solve incl. callbacks; GPU synchronized solve only, excludes upload/setup/warmup",
+  "cpu": {
+    "solver": "SciPy CG + Jacobi",
+    "seconds": 3.126889300001494,
+    "iterations": 510,
+    "info": 0,
+    "true_relative_residual": 9.828016698029018e-09
+  },
+  "amgx_config": {
+    "config_version": 2,
+    "determinism_flag": 1,
+    "solver": {
+      "solver": "FGMRES",
+      "gmres_n_restart": 30,
+      "max_iters": 1500,
+      "tolerance": 1e-08,
+      "norm": "L2",
+      "convergence": "RELATIVE_INI",
+      "monitor_residual": 1,
+      "store_res_history": 1,
+      "print_solve_stats": 0,
+      "preconditioner": {
+        "solver": "AMG",
+        "algorithm": "CLASSICAL",
+        "selector": "PMIS",
+        "interpolator": "D2",
+        "smoother": "MULTICOLOR_GS",
+        "max_iters": 1,
+        "max_levels": 20,
+        "min_coarse_rows": 16,
+        "coarse_solver": "DENSE_LU_SOLVER",
+        "presweeps": 1,
+        "postsweeps": 1,
+        "cycle": "V"
+      }
+    }
+  },
+  "gpu": {
+    "solver": "pyamgx FGMRES(30) + CLASSICAL AMG",
+    "mode": "dDDI",
+    "status": "success",
+    "upload_seconds": 0.017332799998257542,
+    "setup_seconds": 3.034457800000382,
+    "warmup_seconds": 0.24668970000129775,
+    "steady_seconds": [
+      0.14007870000205003,
+      0.13828149999972084,
+      0.14120399999956135
+    ],
+    "median_seconds": 0.14007870000205003,
+    "iterations": [
+      8,
+      8,
+      8
+    ],
+    "true_relative_residual": 9.312232484790933e-09,
+    "relative_l2_error_vs_cpu": 8.848936547612496e-10,
+    "speedup_solve_only": 22.32237520733511,
+    "end_to_end_setup_first_solve_seconds": 3.2984802999999374
+  },
+  "validated": true
+}

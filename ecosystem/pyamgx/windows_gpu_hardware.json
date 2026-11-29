@@ -1,0 +1,14 @@
+[
+    {
+        "Name":  "MuMu Virtual Display Adapter",
+        "DriverVersion":  "20.36.41.498"
+    },
+    {
+        "Name":  "Intel(R) Graphics",
+        "DriverVersion":  "32.0.101.8331"
+    },
+    {
+        "Name":  "AMD Radeon RX 9070 XT",
+        "DriverVersion":  "32.0.32029.2010"
+    }
+]

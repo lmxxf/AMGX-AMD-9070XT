@@ -1,0 +1,21 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+  "source": "/tmp/amgx-wt-pyamgx/ecosystem/pyamgx/upstream",
+  "amgx_root": "/tmp/amgx-wt-pyamgx",
+  "amgx_build": "/tmp/amgx-cuda-build",
+  "wrapper_sha256": {
+    "Config.pyx": "ceb4c9f2a4121934ed3eb577895c46e49cf5e844b4e3422ba4115501a3478083",
+    "Errors.pyx": "bbf1117b4bb3a6285f1ac5d4ce71952dcd6fbde6bbd316460e980abd933f4e97",
+    "Matrix.pyx": "88ebcf5416ca38e2c6cf412a46b9da1b2fe9d01032131e7874a9a89d8aa0878b",
+    "Resources.pyx": "be0ba717d5fcd4cf07cbdf095f473d0acc075ec94dccf75d8eaffdc3558cffb9",
+    "Solver.pyx": "81d0766f214fdf35884dc6a9e3c9c9d2ce0d6dbc3277e552ac2f0724df8a7a1a",
+    "System.pyx": "6e06a2d8699ed19c6db8998936694ebb24b958efa6393ba6e38866f14f02e5b4",
+    "Vector.pyx": "1bbdd111c7bdc4396413eef79a5c467f2500d216da300cd1a1550f15251384a5",
+    "pyamgx.pyx": "8494ad77a1724937159a9eb924e6693de9c311b35d89f8f4313a78e8fa6dc58c",
+    "utils.pyx": "6eff04c827d07a85853fd8236d9aa25b107b1f1953f4dbd1918d708165a43995",
+    "amgxc.pxi": "6a55efa6be72ce4da0cb57fbd38f8c2cf84dd80dc7c18916fb41f8301cd5a656",
+    "amgxconfig.pxi": "d1f8debae5b6ed5d9df9eed076a61eea98ecae7a5e54050002a8a41d24f313c7"
+  },
+  "binding_api_modified": false
+}

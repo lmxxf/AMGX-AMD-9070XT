@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="40" time="1.777" timestamp="2026-11-30T01:53:04.863911" hostname="spark-3a10"><testcase classname="tests.test_config.TestConfig" name="test_create_and_destroy" time="0.338" /><testcase classname="tests.test_config.TestConfig" name="test_create_from_file" time="0.006" /><testcase classname="tests.test_config.TestConfig" name="test_create_from_dict" time="0.006" /><testcase classname="tests.test_matrix.TestMatrix" name="test_create_and_destroy" time="0.068" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload" time="0.003" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_device" time="0.433" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_rectangular" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_rectangular_device" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_CSR" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_CSR_device" time="0.001"><failure message="AttributeError: module 'cupy' has no attribute 'sparse'">self = &lt;test_matrix.TestMatrix object at 0xf037e16bb3b0&gt;
+
+    def test_upload_CSR_device(self):
+        M = pyamgx.Matrix()
+        M.create(self.rsrc)
+&gt;       M.upload_CSR(cp.sparse.csr_matrix(
+            scipy.sparse.csr_matrix(
+                np.array([[1., 2.], [3., 4]])
+            )
+        ))
+E       AttributeError: module 'cupy' has no attribute 'sparse'
+
+ecosystem/pyamgx/upstream/tests/test_matrix.py:72: AttributeError</failure></testcase><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_CSR_rectangular" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_zero_rows" time="0.000"><failure message="AttributeError: module 'cupy' has no attribute 'sparse'">self = &lt;test_matrix.TestMatrix object at 0xf037e16bb650&gt;
+
+    def test_upload_zero_rows(self):
+        M = pyamgx.Matrix()
+        M.create(self.rsrc)
+&gt;       matrix = cp.sparse.csr_matrix(scipy.sparse.csr_matrix(np.array([[1., 2., 0.], [3., 4., 0.], [0., 0., 0.]])))
+E       AttributeError: module 'cupy' has no attribute 'sparse'
+
+ecosystem/pyamgx/upstream/tests/test_matrix.py:90: AttributeError</failure></testcase><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_CSR_zero_rows" time="0.001"><failure message="AttributeError: module 'cupy' has no attribute 'sparse'">self = &lt;test_matrix.TestMatrix object at 0xf037e16bb7a0&gt;
+
+    def test_upload_CSR_zero_rows(self):
+        M = pyamgx.Matrix()
+        M.create(self.rsrc)
+&gt;       M.upload_CSR(cp.sparse.csr_matrix(
+            scipy.sparse.csr_matrix(
+                np.array([[1., 2., 0.], [3., 4., 0.], [0., 0., 0.]])
+            )
+        ))
+E       AttributeError: module 'cupy' has no attribute 'sparse'
+
+ecosystem/pyamgx/upstream/tests/test_matrix.py:107: AttributeError</failure></testcase><testcase classname="tests.test_matrix.TestMatrix" name="test_upload_CSR_singular" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_get_sizes" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_get_nnz" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_replace_coefficients" time="0.001" /><testcase classname="tests.test_matrix.TestMatrix" name="test_replace_coefficients_device" time="0.021" /><testcase classname="tests.test_resources.TestResources" name="test_create_and_destroy" time="0.073" /><testcase classname="tests.test_solver.TestSolver" name="test_create_and_destroy" time="0.054" /><testcase classname="tests.test_solver.TestSolver" name="test_solve_defaults" time="0.035" /><testcase classname="tests.test_solver.TestSolver" name="test_solve_matrix_rhs_dim_mismatch" time="0.005" /><testcase classname="tests.test_solver.TestSolver" name="test_solve_rhs_solution_dim_mismatch" time="0.005" /><testcase classname="tests.test_solver.TestSolver" name="test_solve_matrix_rectangular" time="0.005" /><testcase classname="tests.test_solver.TestSolver" name="test_solve_no_setup" time="0.004" /><testcase classname="tests.test_solver.TestSolver" name="test_solve_0_initial_guess" time="0.009" /><testcase classname="tests.test_solver.TestSolver" name="test_get_status" time="0.010" /><testcase classname="tests.test_solver.TestSolver" name="test_get_iterations_number" time="0.010" /><testcase classname="tests.test_solver.TestSolver" name="test_get_residual" time="0.032" /><testcase classname="tests.test_system.TestSystem" name="test_pin_unpin_memory" time="0.002" /><testcase classname="tests.test_system.TestSystem" name="test_register_print_callback" time="0.004" /><testcase classname="tests.test_utilities.TestUtilities" name="test_get_api_version" time="0.001" /><testcase classname="tests.test_utilities.TestUtilities" name="test_get_error_string" time="0.001" /><testcase classname="tests.test_vector.TestVector" name="test_create_and_destroy" time="0.048" /><testcase classname="tests.test_vector.TestVector" name="test_upload_download" time="0.001" /><testcase classname="tests.test_vector.TestVector" name="test_upload_download_device" time="0.001" /><testcase classname="tests.test_vector.TestVector" name="test_upload_raw" time="0.000" /><testcase classname="tests.test_vector.TestVector" name="test_download_raw" time="0.000" /><testcase classname="tests.test_vector.TestVector" name="test_get_size" time="0.001" /><testcase classname="tests.test_vector.TestVector" name="test_set_zero" time="0.030" /></testsuite></testsuites>

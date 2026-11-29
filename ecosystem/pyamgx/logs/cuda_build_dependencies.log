@@ -1,0 +1,9 @@
+Collecting setuptools
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Requirement already satisfied: packaging>=24.0 in ./ecosystem/pyamgx/.venv/lib/python3.12/site-packages (from wheel) (26.4)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Installing collected packages: wheel, setuptools
+Successfully installed setuptools-84.2.1 wheel-0.48.0

@@ -1,0 +1,66 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-7.4.4, pluggy-1.7.0 -- D:\AMGX-Lab\pyamgx-lab\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\AMGX-Lab\pyamgx-lab\pyamgx-src
+collecting ... collected 18 items / 17 deselected / 1 selected
+
+pyamgx-src\tests\test_solver.py::TestSolver::test_solve_defaults FAILEDAMGX version 2.5.0
+Built on Nov 30 2026, 01:34:17
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+Caught amgx exception: Allocating memory buffer of size 0!!!
+ at: D:/AMGX-Lab/source/src/global_thread_handle.cu:125
+Stack trace:
+
+!!! detected some memory leaks in the code: trying to free non-empty temporary device pool !!!
+ptr:   0000002B0A403000 size: 4096
+ptr:   0000002B0A400000 size: 4096
+ptr:   0000002B0A404000 size: 4096
+ptr:   0000002B0A405000 size: 4096
+ptr:   0000002B0A406000 size: 4096
+ptr:   0000002B0A402000 size: 4096
+ptr:   0000002B0A401000 size: 4096
+ptr:   0000002B0A407000 size: 4096
+ptr:   0000002B0A408000 size: 4096
+ptr:   0000002B0A40B000 size: 4096
+ptr:   0000002B0A40C000 size: 4096
+ptr:   0000002B0A40D000 size: 4096
+ptr:   0000002B0A40E000 size: 4096
+ptr:   0000002B0A409000 size: 4096
+ptr:   0000002B0A40A000 size: 4096
+
+
+================================== FAILURES ===================================
+_______________________ TestSolver.test_solve_defaults ________________________
+
+self = <test_solver.TestSolver object at 0x0000016E7BF058E0>
+
+    def test_solve_defaults(self):
+        M = pyamgx.Matrix().create(self.rsrc)
+        x = pyamgx.Vector().create(self.rsrc)
+        b = pyamgx.Vector().create(self.rsrc)
+        M.upload(
+            np.array([0, 1, 2, 3], dtype=np.int32),
+            np.array([0, 1, 2], dtype=np.int32),
+            np.array([1., 1., 1.]))
+        x.upload(np.zeros(3, dtype=np.float64))
+        b.upload(np.array([1., 2., 4.], dtype=np.float64))
+    
+        solver = pyamgx.Solver().create(self.rsrc, self.cfg)
+>       solver.setup(M)
+
+pyamgx-src\tests\test_solver.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pyamgx/Solver.pyx:46: in pyamgx.Solver.setup
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   ???
+E   pyamgx.AMGXError: Incorrect parameters for amgx call.
+
+pyamgx/Errors.pyx:62: AMGXError
+------ generated xml file: D:\AMGX-Lab\pyamgx-lab\solver_diagnostic.xml -------
+=========================== short test summary info ===========================
+FAILED pyamgx-src\tests\test_solver.py::TestSolver::test_solve_defaults - pya...
+====================== 1 failed, 17 deselected in 0.51s =======================
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.

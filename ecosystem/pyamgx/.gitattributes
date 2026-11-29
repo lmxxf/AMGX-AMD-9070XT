@@ -1,0 +1,6 @@
+# Preserve original subprocess/JUnit output, including Windows line endings.
+logs/** -text -whitespace
+*.xml -text -whitespace
+*.patch -text -whitespace
+*.json text eol=lf
+*.lock text eol=lf

@@ -1,0 +1,16 @@
+Collecting pytest==7.4.4
+  Downloading pytest-7.4.4-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: iniconfig in d:\amgx-lab\pyamgx-lab\.venv\lib\site-packages (from pytest==7.4.4) (2.3.1)
+Requirement already satisfied: packaging in d:\amgx-lab\pyamgx-lab\.venv\lib\site-packages (from pytest==7.4.4) (26.4)
+Requirement already satisfied: pluggy<2.0,>=0.12 in d:\amgx-lab\pyamgx-lab\.venv\lib\site-packages (from pytest==7.4.4) (1.7.0)
+Requirement already satisfied: colorama in d:\amgx-lab\pyamgx-lab\.venv\lib\site-packages (from pytest==7.4.4) (0.4.6)
+Downloading pytest-7.4.4-py3-none-any.whl (325 kB)
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 9.2.0
+    Uninstalling pytest-9.2.0:
+      Successfully uninstalled pytest-9.2.0
+Successfully installed pytest-9.2.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: D:\AMGX-Lab\pyamgx-lab\.venv\Scripts\python.exe -m pip install --upgrade pip

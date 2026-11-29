@@ -64,6 +64,8 @@ void run()
     }
 
 // matrix manipulations
+    // A.diag stores integer offsets, not floating point diagonal values. The
+    // generated CSR matrix keeps its diagonal inside, so pass no external data.
     UNITTEST_ASSERT_NEQUAL(AMGX_read_system(CA, Cb, Csoln, "nonexisting_file.mtx"), AMGX_RC_OK);
     UNITTEST_ASSERT_EQUAL(AMGX_read_system(CA, Cb, Csoln, filename.c_str()), AMGX_RC_OK);
     UNITTEST_ASSERT_TRUE(read_system(filename.c_str(), A, b, x, true));
@@ -73,17 +75,17 @@ void run()
     UNITTEST_ASSERT_EQUAL(A.get_block_dimx(), blockdimx);
     UNITTEST_ASSERT_EQUAL(A.get_block_dimy(), blockdimy);
 
-    UNITTEST_ASSERT_EQUAL(AMGX_matrix_upload_all(CA, nrows, A.get_num_nz(), blockdimx, blockdimy, (int *)(A.row_offsets.raw()), (int *)(A.col_indices.raw()), (void *)(A.values.raw()), (void *)(A.diag.raw())), AMGX_RC_OK);
-    UNITTEST_ASSERT_NEQUAL(AMGX_matrix_upload_all(CA, -1, A.get_num_nz(), blockdimx, blockdimy, (int *)(A.row_offsets.raw()), (int *)(A.col_indices.raw()), (void *)(A.values.raw()), (void *)(A.diag.raw())), AMGX_RC_OK);
+    UNITTEST_ASSERT_EQUAL(AMGX_matrix_upload_all(CA, nrows, A.get_num_nz(), blockdimx, blockdimy, (int *)(A.row_offsets.raw()), (int *)(A.col_indices.raw()), (void *)(A.values.raw()), (A.hasProps(DIAG) ? (void *)(A.values.raw() + A.get_num_nz()*A.get_block_size()) : NULL)), AMGX_RC_OK);
+    UNITTEST_ASSERT_NEQUAL(AMGX_matrix_upload_all(CA, -1, A.get_num_nz(), blockdimx, blockdimy, (int *)(A.row_offsets.raw()), (int *)(A.col_indices.raw()), (void *)(A.values.raw()), (A.hasProps(DIAG) ? (void *)(A.values.raw() + A.get_num_nz()*A.get_block_size()) : NULL)), AMGX_RC_OK);
     UNITTEST_ASSERT_EQUAL(AMGX_matrix_destroy(CA), AMGX_RC_OK);
     UNITTEST_ASSERT_EQUAL(AMGX_matrix_create(&CA, rsrc, AMGX_mode_dDDI), AMGX_RC_OK);
     UNITTEST_ASSERT_EQUAL(AMGX_read_system(CA, Cb, Csoln, filename.c_str()), AMGX_RC_OK);
-    UNITTEST_ASSERT_EQUAL( AMGX_matrix_replace_coefficients(CA, nrows, A.get_num_nz(), (void *)(NULL), (void *)(A.values.raw() + A.get_num_nz()*A.get_block_size()) ), AMGX_RC_OK ); // NULLs should be ok
+    UNITTEST_ASSERT_EQUAL( AMGX_matrix_replace_coefficients(CA, nrows, A.get_num_nz(), (void *)(NULL), (A.hasProps(DIAG) ? (void *)(A.values.raw() + A.get_num_nz()*A.get_block_size()) : NULL) ), AMGX_RC_OK ); // NULLs should be ok
     UNITTEST_ASSERT_EQUAL(AMGX_matrix_destroy(CA), AMGX_RC_OK);
     UNITTEST_ASSERT_NEQUAL(AMGX_read_system(CA, Cb, Csoln, filename.c_str()), AMGX_RC_OK);
     UNITTEST_ASSERT_EQUAL(AMGX_matrix_create(&CA, rsrc, AMGX_mode_dDDI), AMGX_RC_OK);
     UNITTEST_ASSERT_EQUAL(AMGX_read_system(CA, Cb, Csoln, filename.c_str()), AMGX_RC_OK);
-    UNITTEST_ASSERT_EQUAL(AMGX_matrix_replace_coefficients(CA, nrows, A.get_num_nz(), (void *)(A.values.raw()), (void *)(A.values.raw() + A.get_num_nz()*A.get_block_size()) ), AMGX_RC_OK );
+    UNITTEST_ASSERT_EQUAL(AMGX_matrix_replace_coefficients(CA, nrows, A.get_num_nz(), (void *)(A.values.raw()), (A.hasProps(DIAG) ? (void *)(A.values.raw() + A.get_num_nz()*A.get_block_size()) : NULL) ), AMGX_RC_OK );
     UNITTEST_ASSERT_NEQUAL(AMGX_write_system(CA, Cb, NULL, (const char *)(NULL)), AMGX_RC_OK);
     //UNITTEST_ASSERT_NEQUAL(AMGX_write_system(CA, (AMGX_vector_handle)(NULL), "test.mtx"), AMGX_RC_OK);
     UNITTEST_ASSERT_NEQUAL(AMGX_write_system(AMGX_matrix_handle(NULL), Cb, NULL, ".temp_matrix.mtx"), AMGX_RC_OK);

@@ -1,0 +1,4 @@
+{
+  "reason": "Debugger located blocking transform_reduce in reorderElementsDeviceCSR. Its row_length functor dereferences &argument+1, violating transform-reduce value semantics; correcting it to explicit offset-array indexing. No PASS inferred from the interrupted run.",
+  "time": 1795975965.4784546
+}

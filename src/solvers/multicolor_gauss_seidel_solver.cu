@@ -482,6 +482,12 @@ void multicolorGSSmoothCsrKernel_WarpPerRow(const IndexType *row_offsets, const 
         {
             bmAx += b[i];
             diatemp = nonzero_values[diag[i]];
+            // CSR traversal excludes an externally stored diagonal. Include it
+            // in the residual before applying x += omega * (b - A*x) / diag.
+            if (diag[i] < row_offsets[i] || diag[i] >= row_offsets[i + 1])
+            {
+                bmAx -= diatemp * x[i];
+            }
             dia = isNotCloseToZero(diatemp) ? diatemp : epsilon(diatemp);
             bmAx /= dia;
             xout[i] = xin + weight * bmAx;
@@ -540,6 +546,12 @@ void multicolorGSSmoothCsrKernel_nPerRow(const IndexType *row_offsets, const Ind
         if (me_in_row == 0)
         {
             diatemp = nonzero_values[diag[i]];
+            // CSR traversal excludes an externally stored diagonal. Include it
+            // in the residual before applying x += omega * (b - A*x) / diag.
+            if (diag[i] < row_offsets[i] || diag[i] >= row_offsets[i + 1])
+            {
+                bmAx -= diatemp * x[i];
+            }
             dia = isNotCloseToZero(diatemp) ? diatemp : epsilon(diatemp);
             bmAx += b[i];
             bmAx /= dia;

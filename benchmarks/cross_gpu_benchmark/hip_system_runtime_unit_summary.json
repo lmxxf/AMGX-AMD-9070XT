@@ -1,0 +1,13 @@
+{
+  "returncode": 23,
+  "timed_out": false,
+  "command": [
+    "D:\\AMGX-Lab\\utest-lab\\hip-build\\src\\amgx_tests_launcher.exe",
+    "--seed",
+    "42",
+    "--suppress_color",
+    "--all"
+  ],
+  "elapsed_seconds": 274.4825201034546,
+  "upstream_total_failed": "166 23"
+}

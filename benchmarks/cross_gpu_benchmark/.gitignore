@@ -1,0 +1,11 @@
+solutions/
+sync.tar
+__pycache__/
+*.mtx
+.utests*
+.temp*
+matrix_coloring_test_out.txt
+unit_work_*/
+unit_debug_*/
+sequence_probe
+logs/*.log

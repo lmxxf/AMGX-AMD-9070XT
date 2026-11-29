@@ -15,6 +15,7 @@
 #include <thrust/transform_reduce.h>
 #include <thrust/adjacent_difference.h>
 #include <type_traits>
+#include <error.h>
 #include <basic_types.h>
 #ifdef AMGX_USE_HIP
 #include <thrust/system/hip/execution_policy.h>
@@ -44,6 +45,37 @@ auto amgx_thrust_get_allocator(std::true_type)
 
 namespace thrust_wrapper
 {
+#if defined(__CUDACC_VER_MAJOR__) && __CUDACC_VER_MAJOR__ >= 13 && !defined(AMGX_USE_HIP)
+  // CCCL DeviceFor::Bulk can emit a null kernel launch for normal_iterator
+  // sequence instantiations in this shared-library build. Keep this simple
+  // operation independent of that dispatch, including nonzero starts and empty ranges.
+  template<class Iterator, class Difference, class T>
+  __global__ void sequence_kernel(Iterator first, Difference count, T init)
+  {
+      for (Difference i = blockIdx.x * blockDim.x + threadIdx.x; i < count;
+           i += Difference(blockDim.x) * gridDim.x)
+      {
+          first[i] = init + i;
+      }
+  }
+
+  template<class Iterator, class T>
+  inline void device_sequence(Iterator first, Iterator last, T init)
+  {
+      auto count = last - first;
+      if (count == 0) { return; }
+      auto needed = (count + 255) / 256;
+      unsigned blocks = static_cast<unsigned>(needed > 4096 ? 4096 : needed);
+      sequence_kernel<<<blocks, 256>>>(first, count, init);
+      cudaError_t status = cudaGetLastError();
+      if (status != cudaSuccess)
+      {
+          throw amgx::amgx_exception(cudaGetErrorString(status),
+              "thrust_wrapper::device_sequence", "", amgx::AMGX_ERR_CUDA_FAILURE);
+      }
+  }
+#endif
+
   template<int MemSpace, typename InputIterator, typename OutputIterator>
     inline typename std::enable_if<MemSpace == AMGX_host, void>::type 
     exclusive_scan(InputIterator first, InputIterator last, OutputIterator result)
@@ -210,7 +242,12 @@ namespace thrust_wrapper
       inline typename std::enable_if<MemSpace == AMGX_device, void>::type 
       sequence(ForwardIterator first, ForwardIterator last)
       {
+#if defined(__CUDACC_VER_MAJOR__) && __CUDACC_VER_MAJOR__ >= 13 && !defined(AMGX_USE_HIP)
+          using value_type = typename amgx::thrust::iterator_traits<ForwardIterator>::value_type;
+          device_sequence(first, last, value_type(0));
+#else
           amgx::thrust::sequence(amgx_thrust_get_allocator<ForwardIterator>(std::integral_constant<bool, MemSpace == AMGX_device>()), first, last);
+#endif
       }
 
   template<int MemSpace, typename ForwardIterator, typename T>
@@ -224,6 +261,10 @@ namespace thrust_wrapper
       inline typename std::enable_if<MemSpace == AMGX_device, void>::type 
       sequence(ForwardIterator first, ForwardIterator last, T init)
       {
+#if defined(__CUDACC_VER_MAJOR__) && __CUDACC_VER_MAJOR__ >= 13 && !defined(AMGX_USE_HIP)
+          device_sequence(first, last, init);
+#else
           amgx::thrust::sequence(amgx_thrust_get_allocator<ForwardIterator>(std::integral_constant<bool, MemSpace == AMGX_device>()), first, last, init);
+#endif
       }
 }

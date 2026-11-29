@@ -174,7 +174,7 @@ int UnitTestDriver::run_tests (const std::vector< std::pair<std::string, std::st
             if (first_try)
             {
                 // if first try - exit and launch same test in new process
-                exit(512);
+                exit(77);
             }
             else
             {
@@ -479,7 +479,7 @@ int UnitTestDriverFramework::run_tests(int &total, int &failed, const std::vecto
         }
         else
         {
-            ret_code = local_ret_code;
+            ret_code = WEXITSTATUS(local_ret_code);
         }
 
 #endif // win32
@@ -490,7 +490,7 @@ int UnitTestDriverFramework::run_tests(int &total, int &failed, const std::vecto
         // Actually this assuming is not always true.
 
         // segfault or something
-        if (ret_code > 0 && ret_code < 512)
+        if (ret_code != 0 && ret_code != 77)
         {
             std::cout << "[" << COLOR_RED << "FAILED" << COLOR_NONE << "]\n";
             std::cout.flush();
@@ -523,7 +523,7 @@ int UnitTestDriverFramework::run_tests(int &total, int &failed, const std::vecto
             }
         }
         // manual exit()
-        else if (ret_code == 512)
+        else if (ret_code == 77)
         {
             //do nothing, process made everything by himself
         }

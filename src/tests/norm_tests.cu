@@ -18,14 +18,16 @@ void test_get_norm(Vector_h &block_nrm, const Vector_h &vec, const NormType norm
 {
     UNITTEST_ASSERT_TRUE_DESC("Only L1 and L2 are supported in this unit test", norm_type == L1 || norm_type == L2);
     block_nrm.resize(bdim, ValueTypeB(0));
-    std::vector <typename Vector_h::value_type> norm(bdim, 0.l);
+    // A float serial sum is not a valid oracle for a 10,000-term parallel
+    // norm at a 1e-6 tolerance. Accumulate the reference in wider precision.
+    std::vector<long double> norm(bdim, 0.l);
 
     if (norm_type == L1)
     {
         for (int i = 0; i < (vec.size() / bdim); i++)
             for (int j = 0; j < bdim; j++)
             {
-                norm[j] += std::fabs(vec[(offset + i) * bdim + j]);
+                norm[j] += std::fabs(static_cast<long double>(vec[(offset + i) * bdim + j]));
             }
 
         for (int j = 0; j < bdim; j++)
@@ -38,7 +40,8 @@ void test_get_norm(Vector_h &block_nrm, const Vector_h &vec, const NormType norm
         for (int i = 0; i < (vec.size() / bdim); i++)
             for (int j = 0; j < bdim; j++)
             {
-                norm[j] += vec[(offset + i) * bdim + j] * vec[(offset + i) * bdim + j];
+                const long double value = static_cast<long double>(vec[(offset + i) * bdim + j]);
+                norm[j] += value * value;
             }
 
         for (int j = 0; j < bdim; j++)

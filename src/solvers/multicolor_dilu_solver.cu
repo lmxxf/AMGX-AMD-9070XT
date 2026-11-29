@@ -3884,7 +3884,12 @@ MulticolorDILUSolver<TemplateConfig<AMGX_device, V, M, I> >::MulticolorDILUSolve
     cudaDeviceProp properties;
     cudaGetDeviceProperties( &properties, device );
     cudaCheckError();
+#ifdef AMGX_USE_HIP
+    // This flag selects shuffle-based kernels, which HIP supports natively.
+    m_is_kepler = true;
+#else
     m_is_kepler = properties.major >= 3;
+#endif
 }
 
 template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I >

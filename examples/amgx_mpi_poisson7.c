@@ -6,7 +6,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <mpi.h>
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 #include "cuda_runtime.h"
+#endif
 
 /* CUDA error macro */
 #define CUDA_SAFE_CALL(call) do {                                 \

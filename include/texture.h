@@ -6,8 +6,12 @@
 
 #include <error.h>
 #include <cutil.h>
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 
 #include "cuda_runtime.h"
+#endif
 
 namespace amgx
 {

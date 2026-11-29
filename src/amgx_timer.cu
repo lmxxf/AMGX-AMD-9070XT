@@ -22,7 +22,7 @@ int nvtxRange::color_counter = 0;
 
 nvtxRange::nvtxRange(const char* name, int color)
 {
-#ifdef NVTX_RANGES
+#if defined(NVTX_RANGES) && !defined(AMGX_USE_HIP)
     static const uint32_t colors[] = { 0xff00ff00, 0xff0000ff, 0xffffff00, 0xffff00ff, 0xff00ffff, 0xffff0000, 0xffffffff };
     static const int num_colors = sizeof(colors)/sizeof(uint32_t);
 
@@ -45,7 +45,7 @@ nvtxRange::nvtxRange(const char* name, int color)
 
 nvtxRange::~nvtxRange()
 {
-#ifdef NVTX_RANGES
+#if defined(NVTX_RANGES) && !defined(AMGX_USE_HIP)
     nvtxRangePop();
 #endif
 }

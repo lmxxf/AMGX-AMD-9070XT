@@ -119,13 +119,13 @@ void my_findStrongestNeighbourBlockDiaCsr_NoMergeClean(
 
         if (valid_tid)
         {
-            is_unassigned = (__ldcs(partner_index + tid) == -1);
+            is_unassigned = (AMGX_LDCS(partner_index + tid) == -1);
         }
 
         if (is_unassigned) // Unaggregated row
         {
-            jmin = __ldca(row_offsets + tid);
-            jmax = __ldca(row_offsets + tid + 1);
+            jmin = AMGX_LDCA(row_offsets + tid);
+            jmax = AMGX_LDCA(row_offsets + tid + 1);
         }
 
         if (utils::any(is_unassigned))
@@ -249,17 +249,17 @@ void my_findStrongestNeighbourBlockDiaCsr_NoMerge(
 
             if (ALGORITHM == ALGORITHM_NOMERGE)
             {
-                if (valid_tid) { is_unassigned = (__ldcs(partner_index + tid) == -1); }
+                if (valid_tid) { is_unassigned = (AMGX_LDCS(partner_index + tid) == -1); }
             }
             else //ALGORITHM_STOREWEIGHTS or ALGORITHM_STOREWEIGHTS_2
             {
-                if (valid_tid) { is_unassigned = (__ldcs(aggregated + tid) == -1); }
+                if (valid_tid) { is_unassigned = (AMGX_LDCS(aggregated + tid) == -1); }
             }
 
             if (is_unassigned) // mind the else above
             {
                 jmin = __ldg(row_offsets + rowi);
-                jmax = __ldlu(row_offsets + rowi + 1);
+                jmax = AMGX_LDLU(row_offsets + rowi + 1);
             }
         }
 
@@ -540,7 +540,7 @@ __global__ void my_MatchEdgesWithCompaction(const int num_rows, int *partner_ind
 
                 if (potential_match != -1)
                 {
-                    potential_match_neighbour = __ldcs(strongest_neighbour + potential_match);
+                    potential_match_neighbour = AMGX_LDCS(strongest_neighbour + potential_match);
 
                     if ( potential_match_neighbour == row ) // we have a match
                     {
@@ -580,7 +580,7 @@ __global__ void my_MatchEdges(const int num_rows, int *partner_index, int *aggre
 
                 if (potential_match != -1)
                 {
-                    potential_match_neighbour = __ldcs(strongest_neighbour + potential_match);
+                    potential_match_neighbour = AMGX_LDCS(strongest_neighbour + potential_match);
 
                     if ( potential_match_neighbour == tid ) // we have a match
                     {
@@ -644,7 +644,7 @@ __global__ void my_matchAggregates(int *aggregates, int *aggregated, int *strong
 
                 if (potential_match != -1)
                 {
-                    potential_match_neighbour = __ldcs(strongest_neighbour + potential_match); //or global
+                    potential_match_neighbour = AMGX_LDCS(strongest_neighbour + potential_match); //or global
                     my_aggregate = aggregates[tid];
 
                     if (potential_match_neighbour == my_aggregate) // we have a match
@@ -680,7 +680,7 @@ __global__ void my_matchAggregatesSize4(int *aggregates, int *aggregated, int *s
 
                 if (potential_match != -1)
                 {
-                    potential_match_neighbour = __ldcs(strongest_neighbour + potential_match);
+                    potential_match_neighbour = AMGX_LDCS(strongest_neighbour + potential_match);
                     my_aggregate = aggregates[tid];
 
                     if (potential_match_neighbour == my_aggregate) // we have a match

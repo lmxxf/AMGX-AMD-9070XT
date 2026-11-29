@@ -72,7 +72,7 @@ struct subwarp<32>
     }
     static __device__ __forceinline__ unsigned int mask()
     {
-        return 31;
+        return 0xffffffffu;
     }
     static __device__ __forceinline__ int subwarp_id()
     {

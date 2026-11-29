@@ -4,11 +4,13 @@
 
 #pragma once
 
+#include "amgx_hip_compat.h"
+
 #include <thrust/version.h>
 
 // CCCL 3 removed the legacy thrust::tuple API in favor of cuda::std::tuple.
 // Keep the existing wrapped Thrust namespace usable by AMGX and CUSP.
-#if THRUST_MAJOR_VERSION >= 3
+#if THRUST_MAJOR_VERSION >= 3 && !defined(AMGX_USE_HIP)
 #include <cuda/std/tuple>
 namespace amgx
 {
@@ -35,7 +37,11 @@ using ::cuda::std::tuple_size;
 #include <cstdio>
 #include <amgx_config.h>
 #include <cusp/memory.h>
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 #include <cuComplex.h>
+#endif
 
 #if ( defined( _MSC_VER ) && ( _MSC_VER < 1600 ) )
 

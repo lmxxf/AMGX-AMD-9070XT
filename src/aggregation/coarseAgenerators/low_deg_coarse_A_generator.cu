@@ -317,7 +317,7 @@ void fill_A_kernel_1x1( const int  R_num_rows,
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 template< typename Value_type, int CTA_SIZE, int SMEM_SIZE, int WARP_SIZE, bool HAS_DIAG >
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 700
+#if (defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 700) || defined(__HIP_DEVICE_COMPILE__)
 __global__ __launch_bounds__( CTA_SIZE, 8 )
 #else 
 __global__ __launch_bounds__( CTA_SIZE, 8 )
@@ -490,7 +490,7 @@ void fill_A_kernel_4x4( const int  R_num_rows, // same as num_aggregates.
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 template< typename Value_type, int N, int CTA_SIZE, int SMEM_SIZE, int WARP_SIZE, bool HAS_DIAG, bool FORCE_DETERMINISM >
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 700
+#if (defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 700) || defined(__HIP_DEVICE_COMPILE__)
 __global__ __launch_bounds__( CTA_SIZE, 8 )
 #else
 __global__ __launch_bounds__( CTA_SIZE, 8 )
@@ -666,7 +666,7 @@ void fill_A_kernel_NxN( const int  R_num_rows, // same as num_aggregates.
 
 // when blocksize is larger than warp size
 template< typename Value_type, int N, int CTA_SIZE, int SMEM_SIZE, int WARP_SIZE, bool HAS_DIAG, bool FORCE_DETERMINISM, int NUM_BLOCK_ITERS_PER_WARP>
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 700
+#if (defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 700) || defined(__HIP_DEVICE_COMPILE__)
 __global__ __launch_bounds__( CTA_SIZE, 8 )
 #else
 __global__ __launch_bounds__( CTA_SIZE, 8 )

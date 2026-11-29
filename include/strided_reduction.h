@@ -147,7 +147,7 @@ template<> struct warp_loader<int, 4> : public  loader_base< warp_loader<int, 4>
     {
         int4 i;
         {
-            i = __ldcg((int4 *  ) (in + i0));
+            i = AMGX_LDCG((int4 *  ) (in + i0));
             out[0] = i.x;
             out[1] = i.y;
             out[2] = i.z;
@@ -166,7 +166,7 @@ template<> struct warp_loader<float, 4> : public  loader_base< warp_loader<float
     {
         float4 i;
         {
-            i = __ldcg((float4 *  ) (in + i0));
+            i = AMGX_LDCG((float4 *  ) (in + i0));
             out[0] = i.x;
             out[1] = i.y;
             out[2] = i.z;
@@ -185,7 +185,7 @@ template<> struct warp_loader<int, 2> : public  loader_base< warp_loader<int, 2>
     {
         int2 i;
         {
-            i = __ldcg((int2 *  ) (in + i0));
+            i = AMGX_LDCG((int2 *  ) (in + i0));
             out[0] = i.x;
             out[1] = i.y;
         }
@@ -202,7 +202,7 @@ template<> struct warp_loader<float, 2> : public  loader_base< warp_loader<float
     {
         float2 i;
         {
-            i = __ldcg((float2 *  ) (in + i0));
+            i = AMGX_LDCG((float2 *  ) (in + i0));
             out[0] = i.x;
             out[1] = i.y;
         }

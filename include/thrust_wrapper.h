@@ -16,6 +16,12 @@
 #include <thrust/adjacent_difference.h>
 #include <type_traits>
 #include <basic_types.h>
+#ifdef AMGX_USE_HIP
+#include <thrust/system/hip/execution_policy.h>
+#define AMGX_THRUST_DEVICE_PAR amgx::thrust::hip::par
+#else
+#define AMGX_THRUST_DEVICE_PAR amgx::thrust::cuda::par_nosync
+#endif
 
 template <class T>
 using amgx_thrust_host_allocator = amgx::thrust_amgx_allocator<typename amgx::thrust::iterator_traits<T>::value_type, AMGX_host>;
@@ -33,7 +39,7 @@ auto amgx_thrust_get_allocator(std::false_type)
 template<class InputIterator>
 auto amgx_thrust_get_allocator(std::true_type)
 {
-    return amgx::thrust::cuda::par_nosync(amgx_thrust_device_allocator<InputIterator>());
+    return AMGX_THRUST_DEVICE_PAR(amgx_thrust_device_allocator<InputIterator>());
 }
 
 namespace thrust_wrapper
@@ -163,7 +169,7 @@ namespace thrust_wrapper
             if(sync_default) {
                 cudaStreamSynchronize(0);
             }
-            OutputIterator res = amgx::thrust::copy(amgx::thrust::cuda::par_nosync.on(stream), first, last, result);
+            OutputIterator res = amgx::thrust::copy(AMGX_THRUST_DEVICE_PAR.on(stream), first, last, result);
             cudaStreamSynchronize(stream);
             return res;
         }

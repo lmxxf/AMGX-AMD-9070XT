@@ -9,7 +9,12 @@
 #include <amgx_cusparse.h>
 #include <thrust_wrapper.h>
 
+#ifdef AMGX_USE_HIP
+// ROCm exposes the two-buffer Generic SpGEMM workflow, without estimateMemory.
+#define CUSPARSE_SPGEMM_ALG_CHOICE HIPSPARSE_SPGEMM_DEFAULT
+#else
 #define CUSPARSE_SPGEMM_ALG_CHOICE CUSPARSE_SPGEMM_ALG2
+#endif
 
 namespace amgx
 {
@@ -316,8 +321,16 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
                                       (void*)B.row_offsets.raw(), (void*)B.col_indices.raw(), (void*)B.values.raw(),
                                       indType, indType,
                                       CUSPARSE_INDEX_BASE_ZERO, matType) );
+#ifdef AMGX_USE_HIP
+    // hipSPARSE's CSR descriptor requires row storage even before nnz is known.
+    C.set_initialized(0);
+    C.row_offsets.resize(A.get_num_rows() + 1);
+    void *cRowOffsets = C.row_offsets.raw();
+#else
+    void *cRowOffsets = NULL;
+#endif
     cusparseCheckError( cusparseCreateCsr(&matC, A.get_num_rows(), B.get_num_cols(), 0,
-                                      NULL, NULL, NULL,
+                                      cRowOffsets, NULL, NULL,
                                       indType, indType,
                                       CUSPARSE_INDEX_BASE_ZERO, matType) );
 
@@ -349,6 +362,7 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
                                   computeType, CUSPARSE_SPGEMM_ALG_CHOICE,
                                   spgemmDesc, &bufferSize1, dBuffer1));
 
+    #ifndef AMGX_USE_HIP
     if (CUSPARSE_SPGEMM_ALG_CHOICE == CUSPARSE_SPGEMM_ALG3 || CUSPARSE_SPGEMM_ALG_CHOICE == CUSPARSE_SPGEMM_ALG2) {
         // chunk fraction used by ALG3 only
         auto chunk_fraction = 0.5f;
@@ -373,7 +387,9 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
         amgx::memory::cudaFreeAsync(dBuffer3);  // dBuffer3 can be safely freed to
                                                 // save more memory
     }
-    else {
+    else
+    #endif
+    {
         // ask bufferSize2 bytes for external memory
         cusparseCheckError( cusparseSpGEMM_compute(handle, opA, opB,
                     &alpha, matA, matB, &beta, matC,

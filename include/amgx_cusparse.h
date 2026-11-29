@@ -4,6 +4,123 @@
 
 #pragma once
 
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#ifndef AMGX_USE_HIP
+#define AMGX_USE_HIP 1
+#endif
+#endif
+
+#ifdef AMGX_USE_HIP
+#include <hip/hip_runtime.h>
+#include <hipsparse/hipsparse.h>
+
+// Keep the AMGX interface shared; these names bind only to the HIP library.
+#define CUSPARSE_ACTION_NUMERIC HIPSPARSE_ACTION_NUMERIC
+#define CUSPARSE_CSR2CSC_ALG1 HIPSPARSE_CSR2CSC_ALG1
+#define CUSPARSE_CSRMV_ALG1 HIPSPARSE_CSRMV_ALG1
+#define CUSPARSE_CSRMV_ALG2 HIPSPARSE_CSRMV_ALG2
+#define CUSPARSE_DIRECTION_COLUMN HIPSPARSE_DIRECTION_COLUMN
+#define CUSPARSE_DIRECTION_ROW HIPSPARSE_DIRECTION_ROW
+#define CUSPARSE_INDEX_32I HIPSPARSE_INDEX_32I
+#define CUSPARSE_INDEX_64I HIPSPARSE_INDEX_64I
+#define CUSPARSE_INDEX_BASE_ZERO HIPSPARSE_INDEX_BASE_ZERO
+#define CUSPARSE_OPERATION_NON_TRANSPOSE HIPSPARSE_OPERATION_NON_TRANSPOSE
+#define CUSPARSE_ORDER_COL HIPSPARSE_ORDER_COL
+#define CUSPARSE_SPGEMM_ALG1 HIPSPARSE_SPGEMM_ALG1
+#define CUSPARSE_SPGEMM_ALG2 HIPSPARSE_SPGEMM_ALG2
+#define CUSPARSE_SPGEMM_ALG3 HIPSPARSE_SPGEMM_ALG3
+#define CUSPARSE_SPGEMM_DEFAULT HIPSPARSE_SPGEMM_DEFAULT
+#define CUSPARSE_SPMM_ALG_DEFAULT HIPSPARSE_SPMM_ALG_DEFAULT
+#define CUSPARSE_SPMV_CSR_ALG1 HIPSPARSE_SPMV_CSR_ALG1
+#define CUSPARSE_SPMV_CSR_ALG2 HIPSPARSE_SPMV_CSR_ALG2
+#define CUSPARSE_STATUS_ALLOC_FAILED HIPSPARSE_STATUS_ALLOC_FAILED
+#define CUSPARSE_STATUS_ARCH_MISMATCH HIPSPARSE_STATUS_ARCH_MISMATCH
+#define CUSPARSE_STATUS_EXECUTION_FAILED HIPSPARSE_STATUS_EXECUTION_FAILED
+#define CUSPARSE_STATUS_INTERNAL_ERROR HIPSPARSE_STATUS_INTERNAL_ERROR
+#define CUSPARSE_STATUS_INVALID_VALUE HIPSPARSE_STATUS_INVALID_VALUE
+#define CUSPARSE_STATUS_MAPPING_ERROR HIPSPARSE_STATUS_MAPPING_ERROR
+#define CUSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED
+#define CUSPARSE_STATUS_NOT_INITIALIZED HIPSPARSE_STATUS_NOT_INITIALIZED
+#define CUSPARSE_STATUS_SUCCESS HIPSPARSE_STATUS_SUCCESS
+#define cusparseCbsrmv hipsparseCbsrmv
+#define cusparseCbsrxmv hipsparseCbsrxmv
+#define cusparseCreate hipsparseCreate
+#define cusparseCreateCsr hipsparseCreateCsr
+#define cusparseCreateDnMat hipsparseCreateDnMat
+#define cusparseCreateDnVec hipsparseCreateDnVec
+#define cusparseCreateMatDescr hipsparseCreateMatDescr
+#define cusparseCsr2cscEx2 hipsparseCsr2cscEx2
+#define cusparseCsr2cscEx2_bufferSize hipsparseCsr2cscEx2_bufferSize
+#define cusparseCsrSetPointers hipsparseCsrSetPointers
+#define cusparseDbsrmv hipsparseDbsrmv
+#define cusparseDbsrxmv hipsparseDbsrxmv
+#define cusparseDestroy hipsparseDestroy
+#define cusparseDestroyDnMat hipsparseDestroyDnMat
+#define cusparseDestroyDnVec hipsparseDestroyDnVec
+#define cusparseDestroyMatDescr hipsparseDestroyMatDescr
+#define cusparseDestroySpMat hipsparseDestroySpMat
+#define cusparseDirection_t hipsparseDirection_t
+#define cusparseDnMatDescr_t hipsparseDnMatDescr_t
+#define cusparseDnVecDescr_t hipsparseDnVecDescr_t
+#define cusparseGetMatDiagType hipsparseGetMatDiagType
+#define cusparseGetMatFillMode hipsparseGetMatFillMode
+#define cusparseGetMatIndexBase hipsparseGetMatIndexBase
+#define cusparseGetMatType hipsparseGetMatType
+#define cusparseHandle_t hipsparseHandle_t
+#define cusparseIndexType_t hipsparseIndexType_t
+#define cusparseMatDescr_t hipsparseMatDescr_t
+#define cusparseOperation_t hipsparseOperation_t
+#define cusparseSbsrmv hipsparseSbsrmv
+#define cusparseSbsrxmv hipsparseSbsrxmv
+#define cusparseSetMatDiagType hipsparseSetMatDiagType
+#define cusparseSetMatFillMode hipsparseSetMatFillMode
+#define cusparseSetMatIndexBase hipsparseSetMatIndexBase
+#define cusparseSetMatType hipsparseSetMatType
+#define cusparseSetStream hipsparseSetStream
+#define cusparseSpGEMMAlg_t hipsparseSpGEMMAlg_t
+#define cusparseSpGEMMDescr_t hipsparseSpGEMMDescr_t
+#define cusparseSpGEMM_compute hipsparseSpGEMM_compute
+#define cusparseSpGEMM_copy hipsparseSpGEMM_copy
+#define cusparseSpGEMM_createDescr hipsparseSpGEMM_createDescr
+#define cusparseSpGEMM_destroyDescr hipsparseSpGEMM_destroyDescr
+#define cusparseSpGEMM_workEstimation hipsparseSpGEMM_workEstimation
+#define cusparseSpMM hipsparseSpMM
+#define cusparseSpMM_bufferSize hipsparseSpMM_bufferSize
+#define cusparseSpMV hipsparseSpMV
+#define cusparseSpMVAlg_t hipsparseSpMVAlg_t
+#define cusparseSpMV_bufferSize hipsparseSpMV_bufferSize
+#define cusparseSpMatDescr_t hipsparseSpMatDescr_t
+#define cusparseSpMatGetSize hipsparseSpMatGetSize
+#define cusparseZbsrmv hipsparseZbsrmv
+#define cusparseZbsrxmv hipsparseZbsrxmv
+#ifndef cudaStream_t
+#define cudaStream_t hipStream_t
+#endif
+#ifndef cuComplex
+#define cuComplex hipFloatComplex
+#endif
+#ifndef cuDoubleComplex
+#define cuDoubleComplex hipDoubleComplex
+#endif
+#ifndef cudaDataType
+#define cudaDataType hipDataType
+#endif
+#ifndef CUDA_R_32F
+#define CUDA_R_32F HIP_R_32F
+#endif
+#ifndef CUDA_R_64F
+#define CUDA_R_64F HIP_R_64F
+#endif
+#ifndef CUDA_C_32F
+#define CUDA_C_32F HIP_C_32F
+#endif
+#ifndef CUDA_C_64F
+#define CUDA_C_64F HIP_C_64F
+#endif
+#else
+#include <cusparse_v2.h>
+#endif
+
 namespace amgx
 {
 
@@ -36,7 +153,6 @@ class Cusparse;
 } // namespace amgx
 
 
-#include <cusparse_v2.h>
 #include <error.h>
 #include <matrix.h>
 #include <vector.h>

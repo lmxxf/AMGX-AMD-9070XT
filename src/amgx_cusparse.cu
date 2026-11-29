@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <cusparse_v2.h>
+#include <amgx_cusparse.h>
 #include <error.h>
 #include <matrix.h>
 #include <vector.h>
@@ -12,15 +12,13 @@
 #include <sm_utils.inl>
 #include <device_properties.h>
 
-#include <amgx_cusparse.h>
-
 #include <amgx_types/util.h>
 
-#if CUDART_VERSION < 11000
+#if !defined(AMGX_USE_HIP) && CUDART_VERSION < 11000
 #define CUSPARSE_SPMM_ALG_DEFAULT CUSPARSE_MM_ALG_DEFAULT
 #endif
 
-#if CUDART_VERSION >= 12000
+#if !defined(AMGX_USE_HIP) && CUDART_VERSION >= 12000
 #define CUSPARSE_CSRMV_ALG1 CUSPARSE_SPMV_CSR_ALG1
 #define CUSPARSE_CSRMV_ALG2 CUSPARSE_SPMV_CSR_ALG2
 #endif
@@ -1085,6 +1083,11 @@ inline void generic_SpMV(cusparseHandle_t handle, cusparseOperation_t trans,
             }
         }
 
+#ifdef AMGX_USE_HIP
+        // ROCm's CSR algorithms analyze descriptor state before computation.
+        cusparseCheckError(hipsparseSpMV_preprocess(handle, trans, alpha, matA_descr,
+                          vecX_descr, beta, vecY_descr, matType, spmv_alg, dBuffer));
+#endif
         cusparseCheckError(cusparseSpMV(handle, trans, alpha, matA_descr, vecX_descr, beta, vecY_descr, matType, spmv_alg, dBuffer) );
 
         cusparseCheckError(cusparseDestroySpMat(matA_descr));
@@ -1612,6 +1615,12 @@ generic_SpMM(cusparseHandle_t handle, cusparseOperation_t transA,
             FatalError("cudaMallocAsync failed in generic_SpMM", AMGX_ERR_CUDA_FAILURE);
         }
     }
+
+#ifdef AMGX_USE_HIP
+    cusparseCheckError(hipsparseSpMM_preprocess(handle, transA, CUSPARSE_OPERATION_NON_TRANSPOSE,
+                      alpha, matA_descr, matB_descr, beta, matC_descr, matType,
+                      CUSPARSE_SPMM_ALG_DEFAULT, dBuffer));
+#endif
 
     // Compute the sparse matrix - dense matrix product
     cusparseCheckError(

@@ -12,7 +12,7 @@ template <class T_Config> class Operator;
 #include <operators/pagerank_operator.h>
 #include <blas.h>
 #include <amgx_cusparse.h>
-#include <cublas_v2.h>
+#include <amgx_cublas.h>
 
 //#define PR_VERBOSE 1
 namespace amgx

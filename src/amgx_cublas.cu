@@ -405,13 +405,13 @@ cublasStatus_t cublas_scal(cublasHandle_t handle, int n,
 void Cublas::set_pointer_mode_device()
 {
     cublasHandle_t handle = Cublas::get_handle();
-    cublasSetPointerMode(handle, CUBLAS_POINTER_MODE_DEVICE);
+    cublasCheckError(cublasSetPointerMode(handle, CUBLAS_POINTER_MODE_DEVICE));
 }
 
 void Cublas::set_pointer_mode_host()
 {
     cublasHandle_t handle = Cublas::get_handle();
-    cublasSetPointerMode(handle, CUBLAS_POINTER_MODE_HOST);
+    cublasCheckError(cublasSetPointerMode(handle, CUBLAS_POINTER_MODE_HOST));
 }
 
 template <class TConfig>

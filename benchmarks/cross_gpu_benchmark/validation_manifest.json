@@ -19,7 +19,22 @@
   "hip_launcher_sha256": "35ae0af48fa2218941ccc1f17845f8eab5d3ff208a366b68bf442f4c525f494c",
   "canonical_artifact_sha256": {
     "cross_gpu_results.json": "93b81e320147b1f4300ed51461ab2ef13e6c6aa389e879d93a3129c772629e2d",
-    "unit_comparison.json": "561f085c15882936598d21aae1304dce7640271617b216079a936c4f37f18e57",
+    "unit_comparison.json": "213b4214da35e42d8da08952bd32ff7908cc5e8afcee958067a58d63da4b68cb",
     "complex_solutions.npz": "0fbc6fc6bac920946c41ecec1abd0577459296ad9c6eca436e4d68e9b079185f"
-  }
+  },
+  "final_compilation": {
+    "scope": "CUDA and HIP build validation only; no additional runtime tests after zero-byte guard, per closing instruction",
+    "cuda_library_sha256": "ff9a97bfb970dc9e6eb62d17a8ce1b4d6ae735bb19ee1472d8961356a7df340a",
+    "cuda_launcher_sha256": "72226b1fec2d01b9843c2152844e9695a326a5b900a4b3d22574ae695e81001f",
+    "hip_files": {
+      "D:\\AMGX-Lab\\utest-lab\\hip-build\\amgxsh.dll": "fc400e6635c97b3c47e5097734855a8f47640c483de52a4ee8f70801fa1422fa",
+      "D:\\AMGX-Lab\\utest-lab\\hip-build\\src\\amgx_tests_launcher.exe": "3548648c824040b0567046f6fa1dd4c7fb14dd976e51cd50541a8d03c9f7400e",
+      "D:\\AMGX-Lab\\utest-lab\\hip-build\\src\\amdhip64_7.dll": "344386dd39b2bba7060d62720054b9375401f23f2bcd29d730dd8d43019683cd"
+    },
+    "closing_source_sha256": {
+      "src/global_thread_handle.cu": "ff0c46e8a2fa6c4ae0fad873127b778fc4fa9e63192bd04afeec01659b931afd",
+      "src/CMakeLists.txt": "16aae9f9cda03050bbfd48144cdb7fe67e3d409ce69c09e545bbe4330c622a47"
+    }
+  },
+  "historical_retry_note": "Pre-guard HIP DenseLUSolverTest_Factorization_Id_32 dDDI had a first-attempt process error and passed on retry; retained explicitly in unit_comparison.json. Not rerun after the final guard patch."
 }

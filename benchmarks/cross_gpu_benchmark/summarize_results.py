@@ -16,6 +16,7 @@ def main():
    complex_key=key
  c=data['comparisons'][complex_key];a=data['cuda']['runs'][complex_key];b=data['hip']['runs'][complex_key]
  lines+=['',f"Maximum measured true relative residual across the 15 real cases: CUDA {real_res['cuda']:.6e}, HIP {real_res['hip']:.6e} (official tolerance 1e-6).",'',f"Complex full-vector relative L2 difference: **{c['relative_solution_difference_l2']:.6e}**, required <1e-11. Relative error to the manufactured exact solution: CUDA {a['relative_error_to_manufactured_solution']:.6e}, HIP {b['relative_error_to_manufactured_solution']:.6e}.",'', 'The complete complex vectors are retained in `complex_solutions.npz` (keys `cuda`, `hip`), allowing an independent full-vector comparison without rerunning GPU solvers. Full raw real vectors are reproducible local artifacts excluded from git.','', 'Canonical results are `cross_gpu_results.json` and `unit_comparison.json`. Files labelled `pre_fix`, `pre_complex`, `validation`, or diagnostic/probe logs retain the investigation history and are not additional final measurements.']
+ lines += ['', 'Full-suite counts above use the final framework status. The pre-guard HIP log contains a Dense LU first-attempt process error followed by PASS on retry; see attempt histories and the final zero-byte closure notes. The closing guard patch received compilation validation only.']
  section='\n'.join(lines)+'\n';p=HERE/'README.md';text=p.read_text();marker='<!-- MEASURED_RESULTS -->'
  if marker in text:text=text.split(marker)[0]
  p.write_text(text+'\n'+marker+'\n'+section)

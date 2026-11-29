@@ -38,6 +38,20 @@ target_link_libraries(amgx_tests_library amgx)
 
 add_executable(amgx_tests_launcher utest.cu $<TARGET_OBJECTS:amgx_tests_libs>)
 
+# Native Windows loading searches System32 before PATH. Keep the test launcher
+# on the same SDK HIP runtime as the headers, import libraries and ctypes runs.
+if(AMGX_BACKEND STREQUAL "HIP" AND WIN32)
+  file(GLOB amgx_test_hip_runtime "${AMGX_ROCM_ROOT}/bin/amdhip64*.dll")
+  list(LENGTH amgx_test_hip_runtime amgx_test_hip_runtime_count)
+  if(NOT amgx_test_hip_runtime_count EQUAL 1)
+    message(FATAL_ERROR "Expected one SDK HIP runtime DLL, found: ${amgx_test_hip_runtime}")
+  endif()
+  add_custom_command(TARGET amgx_tests_launcher POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+      "${amgx_test_hip_runtime}" "$<TARGET_FILE_DIR:amgx_tests_launcher>"
+    VERBATIM)
+endif()
+
 # Register test translation units on the executable: Windows must retain their
 # static registration objects even when no ordinary symbols reference them.
 option(AMGX_BUILD_SELF_CONTAINED_TESTS "Build official tests without external matrix fixtures" OFF)

@@ -164,6 +164,39 @@ construction can change the iteration count (for example 14 or 15 for the large
 HIP W-cycle); all per-repetition iteration counts and residuals remain in JSON.
 The reported timing is the time of the actual converged solve.
 
+
+
+## Final zero-byte allocation closure
+
+The final memory-wrapper patch returns `NULL` and success for zero-byte host or
+device allocation, and returns success immediately for freeing `NULL`. These
+checks precede memory-manager access and the native async allocation path, so
+small pyamgx buffers cannot reach `MemoryPool::allocate(0)` and its line-125
+FatalError. CUDA and HIP final builds validate this patch; no additional runtime
+tests were run after it, as requested in the closing instruction.
+
+The recorded full-suite counts are final statuses after the upstream framework's
+retry policy. The HIP pre-guard history includes one first-attempt process error
+in `DenseLUSolverTest_Factorization_Id_32 dDDI`, followed by a successful retry.
+It is retained explicitly in `successful_after_failed_attempt` and the per-case
+attempt histories. A 400-execution standalone Dense LU stress run did not
+reproduce that failure. The SDK query confirmed zero workspace for sizes 2 and
+32, whereas size 256 requires nonzero workspace; the memory pool rejects zero
+requests without the final guard. A causal stack trace for the historical
+process error was unavailable, so it is not presented as a clean first-attempt
+PASS or as a post-patch runtime verification.
+
+The native Windows launcher now stages the exact SDK HIP runtime beside its
+executable. The loaded parent/worker module paths are captured in
+`hip_test_loaded_runtime.log.gz`. This aligns native loading with the SDK used by
+the benchmark, without modifying System32 or the shared AMGX build directories.
+
+The 16-case performance data and complex-vector comparison remain the measured
+`1bcf4bc` library snapshot. Final compilation hashes for the closing allocation
+patch are recorded separately in `validation_manifest.json`; historical timing
+samples are not relabelled as measurements of that later build.
+
+
 <!-- MEASURED_RESULTS -->
 ## Measured results
 
@@ -197,3 +230,5 @@ Complex full-vector relative L2 difference: **4.512786e-16**, required <1e-11. R
 The complete complex vectors are retained in `complex_solutions.npz` (keys `cuda`, `hip`), allowing an independent full-vector comparison without rerunning GPU solvers. Full raw real vectors are reproducible local artifacts excluded from git.
 
 Canonical results are `cross_gpu_results.json` and `unit_comparison.json`. Files labelled `pre_fix`, `pre_complex`, `validation`, or diagnostic/probe logs retain the investigation history and are not additional final measurements.
+
+Full-suite counts above use the final framework status. The pre-guard HIP log contains a Dense LU first-attempt process error followed by PASS on retry; see attempt histories and the final zero-byte closure notes. The closing guard patch received compilation validation only.

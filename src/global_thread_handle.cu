@@ -783,6 +783,12 @@ void cudaHostRegister(void *ptr, int size)
 
 cudaError_t cudaMallocHost(void **ptr, size_t size)
 {
+    if ( size == 0 )
+    {
+        *ptr = NULL;
+        return cudaSuccess;
+    }
+
     MemoryManager &manager = MemoryManager::get_instance();
     _thread_id thread_id = getCurrentThreadId();
     PinnedMemoryPool *pool = manager.m_main_pinned_pool;
@@ -823,6 +829,11 @@ cudaError_t cudaMallocHost(void **ptr, size_t size)
 
 cudaError_t cudaFreeHost(void *ptr)
 {
+    if ( ptr == NULL )
+    {
+        return cudaSuccess;
+    }
+
     MemoryManager &manager = MemoryManager::get_instance();
     _thread_id thread_id = getCurrentThreadId();
     PinnedMemoryPool *pool = manager.m_main_pinned_pool;
@@ -851,6 +862,12 @@ cudaError_t cudaFreeHost(void *ptr)
 
 cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream)
 {
+    if ( size == 0 )
+    {
+        *ptr = NULL;
+        return cudaSuccess;
+    }
+
     MemoryManager &manager = MemoryManager::get_instance();
 
 #ifdef USE_CUDAMALLOCASYNC
@@ -969,6 +986,11 @@ cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream)
 
 cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream)
 {
+    if ( ptr == NULL )
+    {
+        return cudaSuccess;
+    }
+
     MemoryManager &manager = MemoryManager::get_instance();
 
 #ifdef USE_CUDAMALLOCASYNC
@@ -993,12 +1015,6 @@ cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream)
     }
 
 #endif
-
-    // We accept NULL pointers and we do nothing.
-    if ( ptr == NULL )
-    {
-        return cudaSuccess;
-    }
 
     _thread_id thread_id = getCurrentThreadId();
 #ifdef AMGX_PRINT_MEMORY_INFO

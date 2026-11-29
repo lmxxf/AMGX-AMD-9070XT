@@ -1,0 +1,2 @@
+{"cpu_blockMesh_wall_seconds": 0.6256986289999986, "cpu_icoFoam_wall_seconds": 8.522212351999997}
+{"cpu_blockMesh_wall_seconds": 0.6256986289999986, "cpu_icoFoam_wall_seconds": 8.522212351999997, "gpu_blockMesh_wall_seconds": 0.5274618540000233, "gpu_icoFoam_wall_seconds": 16.738821545000008}

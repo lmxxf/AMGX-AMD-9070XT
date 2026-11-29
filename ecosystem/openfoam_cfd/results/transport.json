@@ -1,0 +1,13 @@
+[
+  {
+    "host": "127.0.0.1",
+    "success": false,
+    "error": "[Errno 111] Connection refused"
+  },
+  {
+    "host": "172.29.192.1",
+    "success": true,
+    "rtt_us_median": 62.698,
+    "rtt_us_min": 51.24
+  }
+]

@@ -13,7 +13,7 @@ namespace utils
 {
 
 #if 1
-#define DEFAULT_MASK 0xffffffff
+#define DEFAULT_MASK 0xffffffffu
 #else
 // cannot use as default parameter to functions
 #define DEFAULT_MASK activemask()
@@ -62,23 +62,39 @@ static __device__ __forceinline__ int atomic_CAS(int* address, int compare, int 
 
 static __device__ __forceinline__ int bfe( int src, int num_bits )
 {
+#ifdef AMGX_USE_HIP
+    // PTX uses the low eight bits of the bit count and clamps to the word.
+    const unsigned bits = static_cast<unsigned>(num_bits) & 0xffu;
+    return bits >= 32 ? src : static_cast<int>(static_cast<unsigned>(src) & ((1u << bits) - 1u));
+#else
     unsigned mask;
     asm( "bfe.u32 %0, %1, 0, %2;" : "=r"(mask) : "r"(src), "r"(num_bits) );
     return mask;
+#endif
 }
 
 static __device__ __forceinline__ int bfind( int src )
 {
+#ifdef AMGX_USE_HIP
+    // Original PTX is unsigned even for the int overload: negative int -> bit 31.
+    return src == 0 ? -1 : 31 - __clz(src);
+#else
     int msb;
     asm( "bfind.u32 %0, %1;" : "=r"(msb) : "r"(src) );
     return msb;
+#endif
 }
 
 static __device__ __forceinline__ int bfind( unsigned long long src )
 {
+#ifdef AMGX_USE_HIP
+    // Preserve bfind.u64: zero -> -1, highest bit set -> 63.
+    return src == 0 ? -1 : 63 - __clzll(src);
+#else
     int msb;
     asm( "bfind.u64 %0, %1;" : "=r"(msb) : "l"(src) );
     return msb;
+#endif
 }
 
 static __device__ __forceinline__ unsigned long long brev( unsigned long long src )
@@ -92,22 +108,39 @@ static __device__ __forceinline__ unsigned long long brev( unsigned long long sr
 
 static __device__ __forceinline__ int lane_id()
 {
+#ifdef AMGX_USE_HIP
+    return __lane_id() & 31;
+#else
     int id;
     asm( "mov.u32 %0, %%laneid;" : "=r"(id) );
     return id;
+#endif
 }
 
 static __device__ __forceinline__ int lane_mask_lt()
 {
+#ifdef AMGX_USE_HIP
+    return static_cast<int>((1u << lane_id()) - 1u);
+#else
     int mask;
     asm( "mov.u32 %0, %%lanemask_lt;" : "=r"(mask) );
     return mask;
+#endif
 }
 
 static __device__ __forceinline__ int warp_id()
 {
     return threadIdx.x >> 5;
 }
+
+#ifdef AMGX_USE_HIP
+// Locate the current logical warp within the hardware wave.
+// On Wave32 the shift is zero; on Wave64 each half-wave remains independent.
+static __device__ __forceinline__ int logical_warp_offset()
+{
+    return warpSize == 32 ? 0 : (__lane_id() & ~31u);
+}
+#endif
 
 // ====================================================================================================================
 // Loads.
@@ -130,30 +163,30 @@ struct Ld<LD_CG>
 {
     static __device__ __forceinline__ int load( const int *ptr )
     {
-        return __ldcg(ptr);
+        return AMGX_LDCG(ptr);
     }
 
     static __device__ __forceinline__ float load( const float *ptr )
     {
-        return __ldcg(ptr);
+        return AMGX_LDCG(ptr);
     }
 
     static __device__ __forceinline__ double load( const double *ptr )
     {
-        return __ldcg(ptr);
+        return AMGX_LDCG(ptr);
     }
 
     static __device__ __forceinline__ cuComplex load( const cuComplex *ptr )
     {
         float2* vptr = (float2*) ptr;
-        float2 ret = __ldcg(vptr);
+        float2 ret = AMGX_LDCG(vptr);
         return make_cuComplex(ret.x, ret.y);
     }
 
     static __device__ __forceinline__ cuDoubleComplex load( const cuDoubleComplex *ptr )
     {
         double2* vptr = (double2*) ptr;
-        double2 ret = __ldcg(vptr);
+        double2 ret = AMGX_LDCG(vptr);
         return make_cuDoubleComplex(ret.x, ret.y);
     }
 
@@ -164,30 +197,30 @@ struct Ld<LD_CA>
 {
     static __device__ __forceinline__ int load( const int *ptr )
     {
-        return __ldca(ptr);
+        return AMGX_LDCA(ptr);
     }
 
     static __device__ __forceinline__ float load( const float *ptr )
     {
-        return __ldca(ptr);
+        return AMGX_LDCA(ptr);
     }
 
     static __device__ __forceinline__ double load( const double *ptr )
     {
-        return __ldca(ptr);
+        return AMGX_LDCA(ptr);
     }
 
     static __device__ __forceinline__ cuComplex load( const cuComplex *ptr )
     {
         float2* vptr = (float2*) ptr;
-        float2 ret = __ldca(vptr);
+        float2 ret = AMGX_LDCA(vptr);
         return make_cuComplex(ret.x, ret.y);
     }
 
     static __device__ __forceinline__ cuDoubleComplex load( const cuDoubleComplex *ptr )
     {
         double2* vptr = (double2*) ptr;
-        double2 ret = __ldca(vptr);
+        double2 ret = AMGX_LDCA(vptr);
         return make_cuDoubleComplex(ret.x, ret.y);
     }
 };
@@ -207,7 +240,7 @@ struct Ld<LD_NC>
 static __device__ __forceinline__ void load_vec2( float (&u)[2], const float *ptr )
 {
     float2* vptr = (float2*) ptr;
-    float2 ret = __ldcg(vptr);
+    float2 ret = AMGX_LDCG(vptr);
     u[0] = ret.x;
     u[1] = ret.y;
 }
@@ -215,7 +248,7 @@ static __device__ __forceinline__ void load_vec2( float (&u)[2], const float *pt
 static __device__ __forceinline__ void load_vec2( double (&u)[2], const double *ptr )
 {
     double2* vptr = (double2*) ptr;
-    double2 ret = __ldcg(vptr);
+    double2 ret = AMGX_LDCG(vptr);
     u[0] = ret.x;
     u[1] = ret.y;
 }
@@ -223,7 +256,7 @@ static __device__ __forceinline__ void load_vec2( double (&u)[2], const double *
 static __device__ __forceinline__ void load_vec4( float (&u)[4], const float *ptr )
 {
     float4 * vptr = (float4 *) ptr;
-    float4 ret = __ldcg(vptr);
+    float4 ret = AMGX_LDCG(vptr);
     u[0] = ret.x;
     u[1] = ret.y;
     u[2] = ret.z;
@@ -233,11 +266,11 @@ static __device__ __forceinline__ void load_vec4( float (&u)[4], const float *pt
 static __device__ __forceinline__ void load_vec4( double (&u)[4], const double *ptr )
 {
     double2 * vptr = (double2 *) ptr;
-    double2 ret = __ldcg(vptr);
+    double2 ret = AMGX_LDCG(vptr);
     u[0] = ret.x;
     u[1] = ret.y;
     vptr = (double2 *) (ptr+2);
-    ret = __ldcg(vptr);
+    ret = AMGX_LDCG(vptr);
     u[2] = ret.x;
     u[3] = ret.y;
 }
@@ -247,7 +280,9 @@ static __device__ __forceinline__ void load_vec4( double (&u)[4], const double *
 // ====================================================================================================================
 static __device__ __forceinline__ unsigned int ballot(int p, unsigned int mask = DEFAULT_MASK)
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return static_cast<unsigned int>(__ballot(p) >> logical_warp_offset()) & mask;
+#elif CUDART_VERSION >= 9000
     return __ballot_sync(mask, p);
 #else
     return __ballot(p);   
@@ -256,7 +291,9 @@ static __device__ __forceinline__ unsigned int ballot(int p, unsigned int mask =
 
 static __device__ __forceinline__ unsigned int any(int p, unsigned int mask = DEFAULT_MASK)
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return ballot(p, mask) != 0;
+#elif CUDART_VERSION >= 9000
     return __any_sync(mask, p);
 #else
     return __any(p);   
@@ -265,7 +302,10 @@ static __device__ __forceinline__ unsigned int any(int p, unsigned int mask = DE
 
 static __device__ __forceinline__ unsigned int all(int p, unsigned int mask = DEFAULT_MASK)
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    const unsigned int active = static_cast<unsigned int>(__activemask() >> logical_warp_offset());
+    return ballot(p, mask) == (active & mask);
+#elif CUDART_VERSION >= 9000
     return __all_sync(mask, p);
 #else
     return __all(p);   
@@ -274,7 +314,9 @@ static __device__ __forceinline__ unsigned int all(int p, unsigned int mask = DE
 
 static __device__ __forceinline__ unsigned int activemask()
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return static_cast<unsigned int>(__activemask() >> logical_warp_offset());
+#elif CUDART_VERSION >= 9000
     return __activemask();
 #else
     return 0xffffffff;
@@ -283,7 +325,9 @@ static __device__ __forceinline__ unsigned int activemask()
 
 static __device__ __forceinline__ void syncwarp(unsigned int mask = 0xffffffff)
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    __syncwarp();
+#elif CUDART_VERSION >= 9000
     return __syncwarp(mask);
 #else
     return;
@@ -292,10 +336,15 @@ static __device__ __forceinline__ void syncwarp(unsigned int mask = 0xffffffff)
 
 // ====================================================================================================================
 // Shuffle.
+// HIP waves have no independent lane scheduling. Native width-limited shuffles
+// implement the CUDA logical-warp contract directly, without the sync builtins'
+// mask-partition waterfall. Vote masks are applied explicitly above.
 // ====================================================================================================================
-static __device__ __forceinline__ int shfl( int r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ int shfl( int r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl( r, lane, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_sync( mask, r, lane, bound );
 #else
     return __shfl( r, lane, bound );
@@ -303,18 +352,22 @@ static __device__ __forceinline__ int shfl( int r, int lane, int bound = warpSiz
 }
 
 
-static __device__ __forceinline__ float shfl( float r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ float shfl( float r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl( r, lane, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_sync( mask, r, lane, bound );
 #else
     return __shfl( r, lane, bound );
 #endif
 }
 
-static __device__ __forceinline__ double shfl( double r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ double shfl( double r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl( r, lane, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_sync(mask, r, lane, bound );
 #else
     int hi = __shfl( __double2hiint(r), lane, bound );
@@ -323,9 +376,13 @@ static __device__ __forceinline__ double shfl( double r, int lane, int bound = w
 #endif
 }
 
-static __device__ __forceinline__ cuComplex shfl( cuComplex r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuComplex shfl( cuComplex r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    float re = __shfl( cuCrealf(r), lane, bound );
+    float im = __shfl( cuCimagf(r), lane, bound );
+    return make_cuComplex(re, im);
+#elif CUDART_VERSION >= 9000
     float re = __shfl_sync( mask, cuCrealf(r), lane, bound );
     float im = __shfl_sync( mask, cuCimagf(r), lane, bound );
     return make_cuComplex(re, im);
@@ -336,16 +393,18 @@ static __device__ __forceinline__ cuComplex shfl( cuComplex r, int lane, int bou
 #endif
 }
 
-static __device__ __forceinline__ cuDoubleComplex shfl( cuDoubleComplex r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuDoubleComplex shfl( cuDoubleComplex r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-    double re = shfl( cuCreal(r), lane, mask, bound );
-    double im = shfl( cuCimag(r), lane, mask, bound );
+    double re = shfl( cuCreal(r), lane, bound, mask );
+    double im = shfl( cuCimag(r), lane, bound, mask );
     return make_cuDoubleComplex( re, im );
 }
 
-static __device__ __forceinline__ int shfl_xor( int r, int lane_mask, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ int shfl_xor( int r, int lane_mask, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_xor( r, lane_mask, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_xor_sync( mask, r, lane_mask, bound );
 #else
     return __shfl_xor( r, lane_mask, bound );
@@ -353,18 +412,22 @@ static __device__ __forceinline__ int shfl_xor( int r, int lane_mask, int bound 
 }
 
 
-static __device__ __forceinline__ float shfl_xor( float r, int lane_mask, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ float shfl_xor( float r, int lane_mask, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_xor( r, lane_mask, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_xor_sync( mask, r, lane_mask, bound );
 #else
     return __shfl_xor( r, lane_mask, bound );
 #endif
 }
 
-static __device__ __forceinline__ double shfl_xor( double r, int lane_mask, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ double shfl_xor( double r, int lane_mask, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_xor( r, lane_mask, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_xor_sync( mask, r, lane_mask, bound );
 #else
     int hi = __shfl_xor( __double2hiint(r), lane_mask, bound );
@@ -373,9 +436,13 @@ static __device__ __forceinline__ double shfl_xor( double r, int lane_mask, int 
 #endif
 }
 
-static __device__ __forceinline__ cuComplex shfl_xor( cuComplex r, int lane_mask, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuComplex shfl_xor( cuComplex r, int lane_mask, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    float re = __shfl_xor( cuCrealf(r), lane_mask, bound );
+    float im = __shfl_xor( cuCimagf(r), lane_mask, bound );
+    return make_cuComplex(re, im);
+#elif CUDART_VERSION >= 9000
     float re = __shfl_xor_sync( mask, cuCrealf(r), lane_mask, bound );
     float im = __shfl_xor_sync( mask, cuCimagf(r), lane_mask, bound );
     return make_cuComplex(re, im);
@@ -386,34 +453,40 @@ static __device__ __forceinline__ cuComplex shfl_xor( cuComplex r, int lane_mask
 #endif
 }
 
-static __device__ __forceinline__ cuDoubleComplex shfl_xor( cuDoubleComplex r, int lane_mask, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuDoubleComplex shfl_xor( cuDoubleComplex r, int lane_mask, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-    double re = shfl_xor( cuCreal(r), lane_mask, mask, bound );
-    double im = shfl_xor( cuCimag(r), lane_mask, mask, bound );
+    double re = shfl_xor( cuCreal(r), lane_mask, bound, mask );
+    double im = shfl_xor( cuCimag(r), lane_mask, bound, mask );
     return make_cuDoubleComplex( re, im );
 }
 
-static __device__ __forceinline__ int shfl_down( int r, int offset, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ int shfl_down( int r, int offset, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_down( r, offset, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_down_sync( mask, r, offset, bound );
 #else
     return __shfl_down( r, offset, bound );
 #endif
 }
 
-static __device__ __forceinline__ float shfl_down( float r, int offset, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ float shfl_down( float r, int offset, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_down( r, offset, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_down_sync( mask, r, offset, bound );
 #else
     return __shfl_down( r, offset, bound );
 #endif
 }
 
-static __device__ __forceinline__ double shfl_down( double r, int offset, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ double shfl_down( double r, int offset, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_down( r, offset, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_down_sync( mask, r, offset, bound );
 #else
     int hi = __shfl_down( __double2hiint(r), offset, bound );
@@ -422,9 +495,13 @@ static __device__ __forceinline__ double shfl_down( double r, int offset, int bo
 #endif
 }
 
-static __device__ __forceinline__ cuComplex shfl_down( cuComplex r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuComplex shfl_down( cuComplex r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    float re = __shfl_down( cuCrealf(r), lane, bound );
+    float im = __shfl_down( cuCimagf(r), lane, bound );
+    return make_cuComplex(re, im);
+#elif CUDART_VERSION >= 9000
     float re = __shfl_down_sync( mask, cuCrealf(r), lane, bound );
     float im = __shfl_down_sync( mask, cuCimagf(r), lane, bound );
     return make_cuComplex(re, im);
@@ -435,35 +512,41 @@ static __device__ __forceinline__ cuComplex shfl_down( cuComplex r, int lane, in
 #endif
 }
 
-static __device__ __forceinline__ cuDoubleComplex shfl_down( cuDoubleComplex r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuDoubleComplex shfl_down( cuDoubleComplex r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-    double re = shfl_down( cuCreal(r), lane, bound );
-    double im = shfl_down( cuCimag(r), lane, bound );
+    double re = shfl_down( cuCreal(r), lane, bound, mask );
+    double im = shfl_down( cuCimag(r), lane, bound, mask );
     return make_cuDoubleComplex( re, im );
 }
 
 
-static __device__ __forceinline__ int shfl_up( int r, int offset, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ int shfl_up( int r, int offset, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_up( r, offset, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_up_sync( mask, r, offset, bound );
 #else
     return __shfl_up( r, offset, bound );
 #endif
 }
 
-static __device__ __forceinline__ float shfl_up( float r, int offset, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ float shfl_up( float r, int offset, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_up( r, offset, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_up_sync( mask, r, offset, bound );
 #else
     return __shfl_up( r, offset, bound );
 #endif
 }
 
-static __device__ __forceinline__ double shfl_up( double r, int offset, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ double shfl_up( double r, int offset, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    return __shfl_up( r, offset, bound );
+#elif CUDART_VERSION >= 9000
     return __shfl_up_sync( mask, r, offset, bound );
 #else
     int hi = __shfl_up( __double2hiint(r), offset, bound );
@@ -472,9 +555,13 @@ static __device__ __forceinline__ double shfl_up( double r, int offset, int boun
 #endif
 }
 
-static __device__ __forceinline__ cuComplex shfl_up( cuComplex r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuComplex shfl_up( cuComplex r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-#if CUDART_VERSION >= 9000
+#if defined(AMGX_USE_HIP)
+    float re = __shfl_up( cuCrealf(r), lane, bound );
+    float im = __shfl_up( cuCimagf(r), lane, bound );
+    return make_cuComplex(re, im);
+#elif CUDART_VERSION >= 9000
     float re = __shfl_up_sync( mask, cuCrealf(r), lane, bound );
     float im = __shfl_up_sync( mask, cuCimagf(r), lane, bound );
     return make_cuComplex(re, im);
@@ -485,10 +572,10 @@ static __device__ __forceinline__ cuComplex shfl_up( cuComplex r, int lane, int 
 #endif
 }
 
-static __device__ __forceinline__ cuDoubleComplex shfl_up( cuDoubleComplex r, int lane, int bound = warpSize, unsigned int mask = DEFAULT_MASK )
+static __device__ __forceinline__ cuDoubleComplex shfl_up( cuDoubleComplex r, int lane, int bound = 32, unsigned int mask = DEFAULT_MASK )
 {
-    double re = shfl_up( cuCreal(r), lane, bound );
-    double im = shfl_up( cuCimag(r), lane, bound );
+    double re = shfl_up( cuCreal(r), lane, bound, mask );
+    double im = shfl_up( cuCimag(r), lane, bound, mask );
     return make_cuDoubleComplex( re, im );
 }
 

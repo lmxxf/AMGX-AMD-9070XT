@@ -4,9 +4,7 @@
 
 #pragma once
 
-#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
 #include "amgx_hip_compat.h"
-#endif
 
 #include <thrust/version.h>
 

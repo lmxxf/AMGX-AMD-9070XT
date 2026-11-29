@@ -475,7 +475,7 @@ void multicolorGSSmoothCsrKernel_WarpPerRow(const IndexType *row_offsets, const 
         #pragma unroll
         for (int offset = 32 >> 1 ; offset > 0; offset = offset >> 1) 
         {
-            bmAx  += __shfl_down_sync(full_mask, bmAx, offset);
+            bmAx  += utils::shfl_down(bmAx, offset, 32, full_mask);
         }
         
         if (lane_id == 0)
@@ -534,7 +534,7 @@ void multicolorGSSmoothCsrKernel_nPerRow(const IndexType *row_offsets, const Ind
         #pragma unroll
         for (int offset = n_per_row >> 1 ; offset > 0; offset = offset >> 1) 
         {
-            bmAx  += __shfl_down_sync(full_mask, bmAx, offset);
+            bmAx  += utils::shfl_down(bmAx, offset, 32, full_mask);
         }
 
         if (me_in_row == 0)
@@ -1016,7 +1016,7 @@ void MulticolorGaussSeidelSolver<TemplateConfig<AMGX_device, t_vecPrec, t_matPre
     }
 
     // try to keep 'x' in L2 cache, if at least Ampere & CUDA 11
-#if CUDART_VERSION >= 11000
+#if CUDART_VERSION >= 11000 && !defined(AMGX_USE_HIP)
     cudaStreamAttrValue stream_attribute;
     if (arch >= 80 && use_l2_hint == 1)
     {
@@ -1126,7 +1126,7 @@ void MulticolorGaussSeidelSolver<TemplateConfig<AMGX_device, t_vecPrec, t_matPre
     }
 
     // reset persisting L2 cache
-#if CUDART_VERSION >= 11000
+#if CUDART_VERSION >= 11000 && !defined(AMGX_USE_HIP)
     if (arch >= 80 && use_l2_hint == 1)
     {        
         stream_attribute.accessPolicyWindow.num_bytes = 0;                                          // Setting the window size to 0 disable it

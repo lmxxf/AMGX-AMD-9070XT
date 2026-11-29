@@ -3,12 +3,32 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #pragma once
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 
 #include <cuda.h>
+#endif
 #include <cusp/complex.h>
 #include <cusp/exception.h>
 #include <cusp/detail/device/utils.h>
 
+#ifdef AMGX_USE_HIP
+// HIP kernels cache through their explicit input pointer, so binding is unnecessary.
+template<typename T> inline void bind_x(const T *) {}
+template<typename T> inline void unbind_x(const T *) {}
+template<bool UseCache, typename T>
+__device__ inline T fetch_x(const int &i, const T *x)
+{
+    return UseCache ? __ldg(x + i) : x[i];
+}
+template<bool UseCache, typename T>
+__device__ inline cusp::complex<T> fetch_x(const int &i, const cusp::complex<T> *x)
+{
+    const T *parts = reinterpret_cast<const T *>(x + i);
+    return UseCache ? cusp::complex<T>(__ldg(parts), __ldg(parts + 1)) : x[i];
+}
+#else
 #ifdef CUSP_USE_TEXTURE_MEMORY    
 // These textures are (optionally) used to cache the 'x' vector in y += A*x
 texture<float,1> tex_x_float;
@@ -147,10 +167,12 @@ __inline__ __device__ cusp::complex<double> fetch_x(const int& i, const cusp::co
       {
 	int2 vr = tex1Dfetch(tex_x_double, i*2);
 	int2 vi = tex1Dfetch(tex_x_double, i*2+1);
-        return cusp::complex<double<(__hiloint2double(vr.y, vr.x),__hiloint2double(vr.y, vr.x));
+        return cusp::complex<double>(__hiloint2double(vr.y, vr.x),__hiloint2double(vi.y, vi.x));
     }
     else
 #endif // CUSP_USE_TEXTURE_MEMORY
         return x[i];
 }
 
+
+#endif // AMGX_USE_HIP

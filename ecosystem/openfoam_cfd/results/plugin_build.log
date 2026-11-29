@@ -1,0 +1,13 @@
+built wmake-bin (linux64Gcc)
+wmake libso (plugin)
+    ln: ./lnInclude
+Making dependency list for source file amgxFoamSolver.C
+g++ -std=c++11 -pthread -DOPENFOAM=1912 -DWM_DP -DWM_LABEL_SIZE=32 -Wall -Wextra -Wold-style-cast -Wnon-virtual-dtor -Wno-unused-parameter -Wno-invalid-offsetof -Wno-attributes -Wno-unknown-pragmas -g -O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/opt/amgx-openfoam-lab/project/plugin=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection  -O3  -DNoRepository -ftemplate-depth-100 -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OpenFOAM/lnInclude -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OSspecific/POSIX/lnInclude -IlnInclude -I. -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OpenFOAM/lnInclude -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OSspecific/POSIX/lnInclude   -fPIC -c amgxFoamSolver.C -o Make/linux64GccDPInt32Opt/amgxFoamSolver.o
+amgxFoamSolver.C: In member function ‘void Foam::{anonymous}::Bridge::connect()’:
+amgxFoamSolver.C:36:81: warning: use of old-style cast to ‘struct sockaddr*’ [-Wold-style-cast]
+   36 |         if(::inet_pton(AF_INET,host,&a.sin_addr)!=1 || ::connect(fd,(sockaddr*)&a,sizeof(a)))
+      |                                                                                 ^
+      |                                                                     -------------
+      |                                                                     reinterpret_cast<sockaddr*> (&a)
+g++ -std=c++11 -pthread -DOPENFOAM=1912 -DWM_DP -DWM_LABEL_SIZE=32 -Wall -Wextra -Wold-style-cast -Wnon-virtual-dtor -Wno-unused-parameter -Wno-invalid-offsetof -Wno-attributes -Wno-unknown-pragmas -g -O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/opt/amgx-openfoam-lab/project/plugin=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection  -O3  -DNoRepository -ftemplate-depth-100 -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OpenFOAM/lnInclude -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OSspecific/POSIX/lnInclude -IlnInclude -I. -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OpenFOAM/lnInclude -I/opt/amgx-openfoam-lab/openfoam-1912.200626/src/OSspecific/POSIX/lnInclude   -fPIC -shared -Xlinker --add-needed -Xlinker --no-as-needed Make/linux64GccDPInt32Opt/amgxFoamSolver.o -L/opt/amgx-openfoam-lab/openfoam-1912.200626/platforms/linux64GccDPInt32Opt/lib \
+    -L/usr/lib -lOpenFOAM  -o /opt/amgx-openfoam-lab/lib/libamgxFoamSolver.so

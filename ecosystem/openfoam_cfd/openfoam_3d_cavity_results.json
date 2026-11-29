@@ -1,0 +1,679 @@
+{
+  "case": {
+    "cells": [
+      64,
+      64,
+      64
+    ],
+    "n_cells": 262144,
+    "nu": 0.01,
+    "lid_velocity": [
+      1,
+      0,
+      0
+    ],
+    "length": 1,
+    "Re": 100,
+    "deltaT": 0.005,
+    "steps": 20,
+    "endTime": 0.1,
+    "PISO_correctors": 2,
+    "pressure_tolerance": 1e-07,
+    "pressure_relTol": 0,
+    "velocity_tolerance": 1e-08
+  },
+  "fields": {
+    "U": {
+      "relative_l2": 4.773224430128071e-09,
+      "max_component_abs_error": 5.090717693001973e-09,
+      "max_cell_euclidean_error": 5.312961190113656e-09,
+      "cpu_l2": 66.29347060211026,
+      "gpu_l2": 66.29347061429037,
+      "cpu_sha256_f64le": "49336855cc488cf36aa54ec7352fa7665cf81bdd47bafbe5b338a8d6bc2fb68a",
+      "gpu_sha256_f64le": "5427368bef0424efb662fdd49c148f5c2b57c88d2abdde0ddae58bd45ada0c4e",
+      "cpu_file_sha256": "0d56a7eed729b924b0baa171738dc8bafc7e02afc6a2f6480ad3628677a5957a",
+      "gpu_file_sha256": "74e75084f26514dc1afce3c50ba580144f5f8e3fef044f040f4842e132177e82",
+      "samples": {
+        "0": {
+          "cpu": [
+            2.6725456886927713e-06,
+            -2.6032304402807984e-06,
+            -7.372688937567353e-08
+          ],
+          "gpu": [
+            2.6740710552185486e-06,
+            -2.6008846885797702e-06,
+            -7.444806381517104e-08
+          ]
+        },
+        "63": {
+          "cpu": [
+            2.588714048005363e-06,
+            2.5599076764530264e-06,
+            2.2672779618031736e-08
+          ],
+          "gpu": [
+            2.5887124403666875e-06,
+            2.5599010919227866e-06,
+            2.2671654391693136e-08
+          ]
+        },
+        "64": {
+          "cpu": [
+            -1.3801552543799218e-06,
+            4.370314703976209e-06,
+            -3.781696036636076e-06
+          ],
+          "gpu": [
+            -1.3818726698330003e-06,
+            4.373205271869616e-06,
+            -3.782131472521173e-06
+          ]
+        },
+        "4096": {
+          "cpu": [
+            2.297750905809194e-06,
+            -2.106778409495071e-06,
+            -3.56362486620511e-07
+          ],
+          "gpu": [
+            2.300252313258502e-06,
+            -2.1035735108623e-06,
+            -3.529420857472416e-07
+          ]
+        },
+        "131072": {
+          "cpu": [
+            7.3659257902639226e-06,
+            -7.436430049100656e-06,
+            1.1266286007309119e-07
+          ],
+          "gpu": [
+            7.3659062285283e-06,
+            -7.436443371540074e-06,
+            1.1258425692317576e-07
+          ]
+        },
+        "133152": {
+          "cpu": [
+            -0.03192851014504724,
+            -0.00036028523333096,
+            -1.0685854064255048e-07
+          ],
+          "gpu": [
+            -0.031928510769832136,
+            -0.0003602859551503734,
+            -1.0696627963000876e-07
+          ]
+        },
+        "262143": {
+          "cpu": [
+            0.21525851278366587,
+            -0.10572776036446319,
+            0.0030993575593701358
+          ],
+          "gpu": [
+            0.21525851277931327,
+            -0.10572776032684852,
+            0.0030993575904469843
+          ]
+        }
+      }
+    },
+    "p": {
+      "relative_l2": 5.941760103138848e-06,
+      "max_component_abs_error": 7.618165261957799e-07,
+      "max_cell_euclidean_error": 7.618165261957799e-07,
+      "cpu_l2": 54.552692717252306,
+      "gpu_l2": 54.55276641000494,
+      "cpu_sha256_f64le": "f83e7d8e660a67c4e16617b934205d0a0cf536c550db90192029ef575cbf461f",
+      "gpu_sha256_f64le": "4c8993f7abcfdd813b54d4b8332067c8c79d94a21f1fd405347364a1ee350f3e",
+      "cpu_file_sha256": "1e318c409203754f87e14648065767c5cffb6a3ad5aee90e098ffd2900f2dfdc",
+      "gpu_file_sha256": "d49c56e6232487ae027a5988768f472a8deb02592f5fdad2caff7b7de090f55e",
+      "samples": {
+        "0": {
+          "cpu": [
+            -7.038218045720539e-09
+          ],
+          "gpu": [
+            2.413185756306639e-10
+          ]
+        },
+        "63": {
+          "cpu": [
+            0.04268325501410325
+          ],
+          "gpu": [
+            0.04268385881084297
+          ]
+        },
+        "64": {
+          "cpu": [
+            3.518941269226713e-05
+          ],
+          "gpu": [
+            3.5399220834843106e-05
+          ]
+        },
+        "4096": {
+          "cpu": [
+            -2.0022161075819822e-07
+          ],
+          "gpu": [
+            5.118959925134772e-08
+          ]
+        },
+        "131072": {
+          "cpu": [
+            9.336178656341362e-05
+          ],
+          "gpu": [
+            9.384808119421833e-05
+          ]
+        },
+        "133152": {
+          "cpu": [
+            0.021372235032994753
+          ],
+          "gpu": [
+            0.02137286749875516
+          ]
+        },
+        "262143": {
+          "cpu": [
+            1.9499226245338064
+          ],
+          "gpu": [
+            1.9499233802145275
+          ]
+        }
+      },
+      "gauge_alignment_applied": false
+    }
+  },
+  "timing": {
+    "cpu_icoFoam_wall_seconds": 8.522212351999997,
+    "gpu_icoFoam_wall_seconds": 16.738821545000008,
+    "gpu_solve_ms_all": {
+      "count": 40,
+      "min": 162.311,
+      "median": 252.074,
+      "mean": 250.801225,
+      "p95": 280.6321,
+      "max": 399.449
+    },
+    "gpu_solve_ms_warm_excluding_first": {
+      "count": 39,
+      "min": 162.311,
+      "median": 251.979,
+      "mean": 246.98974358974354,
+      "p95": 274.8363,
+      "max": 283.142
+    },
+    "gpu_upload_ms": {
+      "count": 40,
+      "min": 0.5487,
+      "median": 1.58225,
+      "mean": 2.061125,
+      "p95": 2.198345,
+      "max": 20.7978
+    },
+    "gpu_setup_ms_nonzero": {
+      "count": 20,
+      "min": 58.0171,
+      "median": 65.43465,
+      "mean": 67.42011500000001,
+      "p95": 75.09501500000003,
+      "max": 112.189
+    },
+    "end_to_end_cpu_over_gpu_ratio": 0.5091285744990593
+  },
+  "cpu_pressure_solves": [
+    {
+      "initial": 1.0,
+      "final": 9.996211858807591e-08,
+      "iterations": 16
+    },
+    {
+      "initial": 0.31946539881237895,
+      "final": 7.138227307813962e-08,
+      "iterations": 14
+    },
+    {
+      "initial": 0.16832668074591037,
+      "final": 4.589118625198378e-08,
+      "iterations": 15
+    },
+    {
+      "initial": 0.0639974119287617,
+      "final": 4.174003996850248e-08,
+      "iterations": 15
+    },
+    {
+      "initial": 0.08931139576974123,
+      "final": 6.467390462280244e-08,
+      "iterations": 15
+    },
+    {
+      "initial": 0.03837200015546597,
+      "final": 5.170539673193445e-08,
+      "iterations": 12
+    },
+    {
+      "initial": 0.06256903423764483,
+      "final": 7.697578139826432e-08,
+      "iterations": 12
+    },
+    {
+      "initial": 0.026101971920879492,
+      "final": 6.216864479393609e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.045995923770648005,
+      "final": 6.072076411841418e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.018689235219854373,
+      "final": 3.71231204695834e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.03671667099136518,
+      "final": 6.362263977898728e-08,
+      "iterations": 12
+    },
+    {
+      "initial": 0.014347840931336894,
+      "final": 8.895401687831668e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.0280286142612551,
+      "final": 6.123274668081645e-08,
+      "iterations": 12
+    },
+    {
+      "initial": 0.011260466505349152,
+      "final": 5.11508447947346e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.022644550323571988,
+      "final": 6.731739585425746e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.009162003395660359,
+      "final": 5.348112617628131e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.017747364562217524,
+      "final": 9.174887325138377e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.007449663457875981,
+      "final": 3.790863108837033e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.01529231133974027,
+      "final": 8.852915962507489e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.006459145199618335,
+      "final": 4.0661814228284337e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.013344347853490915,
+      "final": 7.729116043103067e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.0056898297278992205,
+      "final": 6.793764629744173e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.011750113147815901,
+      "final": 6.246683142267129e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.005069522233094736,
+      "final": 8.134294029328506e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.010508855955932558,
+      "final": 5.50636449704507e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.00457962863183669,
+      "final": 8.016302444622034e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.009553001762699978,
+      "final": 4.0130741067951396e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.00418669322746475,
+      "final": 4.24180369513601e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.008755362390572693,
+      "final": 8.911920438019541e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.003873353844917946,
+      "final": 9.395570703764097e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.008069606457982414,
+      "final": 7.564825726547526e-08,
+      "iterations": 11
+    },
+    {
+      "initial": 0.0035998139795501596,
+      "final": 9.934859076913746e-08,
+      "iterations": 8
+    },
+    {
+      "initial": 0.007489701928096326,
+      "final": 6.700591316068988e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.0033577701322636978,
+      "final": 4.2131630822746664e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.006988951976542489,
+      "final": 6.34984609211253e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.003147719443859837,
+      "final": 7.592355092962122e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.006629183868994938,
+      "final": 4.24248952923413e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.002989897750478898,
+      "final": 7.861815980611827e-08,
+      "iterations": 9
+    },
+    {
+      "initial": 0.006184295584516754,
+      "final": 4.7866117082453014e-08,
+      "iterations": 10
+    },
+    {
+      "initial": 0.002799773539098249,
+      "final": 6.009189408923814e-08,
+      "iterations": 10
+    }
+  ],
+  "cpu_final_continuity": "time step continuity errors : sum local = 8.141157161451858e-12, global = 3.9177836454823173e-21, cumulative = 3.3738694819266321e-20",
+  "gpu_pressure_solves": [
+    {
+      "initial": 1.0,
+      "final": 9.353033394127262e-08,
+      "iterations": 65
+    },
+    {
+      "initial": 0.31946539932717977,
+      "final": 7.21297708736322e-08,
+      "iterations": 62
+    },
+    {
+      "initial": 0.16832667686093733,
+      "final": 8.296271870886125e-08,
+      "iterations": 59
+    },
+    {
+      "initial": 0.0639974092722143,
+      "final": 9.509766610379672e-08,
+      "iterations": 57
+    },
+    {
+      "initial": 0.08931138392834403,
+      "final": 7.223923420572819e-08,
+      "iterations": 58
+    },
+    {
+      "initial": 0.03837199879677506,
+      "final": 9.841924933186639e-08,
+      "iterations": 56
+    },
+    {
+      "initial": 0.06256903540213085,
+      "final": 8.03300556033017e-08,
+      "iterations": 57
+    },
+    {
+      "initial": 0.026101960725195782,
+      "final": 6.526182005552284e-08,
+      "iterations": 56
+    },
+    {
+      "initial": 0.04599592178739749,
+      "final": 9.256382614466559e-08,
+      "iterations": 56
+    },
+    {
+      "initial": 0.018689230537196646,
+      "final": 7.509471336883404e-08,
+      "iterations": 55
+    },
+    {
+      "initial": 0.03671666971764776,
+      "final": 6.577660444123725e-08,
+      "iterations": 56
+    },
+    {
+      "initial": 0.014347844339701831,
+      "final": 8.824845111699728e-08,
+      "iterations": 54
+    },
+    {
+      "initial": 0.028028626416117735,
+      "final": 8.143478238405467e-08,
+      "iterations": 55
+    },
+    {
+      "initial": 0.011260472953819009,
+      "final": 6.507816951717013e-08,
+      "iterations": 54
+    },
+    {
+      "initial": 0.02264455337131663,
+      "final": 6.172437467588021e-08,
+      "iterations": 55
+    },
+    {
+      "initial": 0.009162006232377456,
+      "final": 8.496764846022147e-08,
+      "iterations": 53
+    },
+    {
+      "initial": 0.017747380903179635,
+      "final": 7.940106990774841e-08,
+      "iterations": 54
+    },
+    {
+      "initial": 0.0074496722728456645,
+      "final": 6.582025035230403e-08,
+      "iterations": 53
+    },
+    {
+      "initial": 0.015292319839677883,
+      "final": 6.352167920169917e-08,
+      "iterations": 54
+    },
+    {
+      "initial": 0.006459172306647322,
+      "final": 8.208644110842669e-08,
+      "iterations": 52
+    },
+    {
+      "initial": 0.013344370866469796,
+      "final": 8.694207684998528e-08,
+      "iterations": 53
+    },
+    {
+      "initial": 0.005689864754988589,
+      "final": 6.755699591640237e-08,
+      "iterations": 52
+    },
+    {
+      "initial": 0.011750157437659205,
+      "final": 7.266103324053732e-08,
+      "iterations": 53
+    },
+    {
+      "initial": 0.005069567830295747,
+      "final": 8.948278933826053e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.010508900930399313,
+      "final": 9.709684541709128e-08,
+      "iterations": 52
+    },
+    {
+      "initial": 0.0045796631814801056,
+      "final": 7.729711410400896e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.009553040313191142,
+      "final": 8.406178604357756e-08,
+      "iterations": 52
+    },
+    {
+      "initial": 0.004186723182791649,
+      "final": 6.781847516324688e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.008755361312816725,
+      "final": 7.38079373776707e-08,
+      "iterations": 52
+    },
+    {
+      "initial": 0.0038733815951516553,
+      "final": 6.032404705350414e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.0080696885838941,
+      "final": 6.563425500420601e-08,
+      "iterations": 52
+    },
+    {
+      "initial": 0.003599884989854556,
+      "final": 9.062362295906925e-08,
+      "iterations": 50
+    },
+    {
+      "initial": 0.007489757843306615,
+      "final": 9.946857353180867e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.0033578196231487632,
+      "final": 8.239186348852496e-08,
+      "iterations": 50
+    },
+    {
+      "initial": 0.006988979755972002,
+      "final": 9.075063227511222e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.0031477524025729803,
+      "final": 7.549651388790693e-08,
+      "iterations": 50
+    },
+    {
+      "initial": 0.006629240398606157,
+      "final": 8.360534890968767e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.0029899430258370093,
+      "final": 6.981854528577754e-08,
+      "iterations": 50
+    },
+    {
+      "initial": 0.006184347417857897,
+      "final": 7.658517410809431e-08,
+      "iterations": 51
+    },
+    {
+      "initial": 0.0027998229026846705,
+      "final": 6.424375729072355e-08,
+      "iterations": 50
+    }
+  ],
+  "gpu_final_continuity": "time step continuity errors : sum local = 8.7005045361100738e-12, global = 1.3403952108681071e-22, cumulative = 2.4819395081716902e-20",
+  "matrix_actions": {
+    "initial_setup": 1,
+    "coefficient_replace_resetup": 19,
+    "rhs_x_only": 20
+  },
+  "environment": {
+    "OpenFOAM": "Ubuntu noble 1912.200626-2build3; DP/Int32",
+    "GPU": "RX 9070 XT gfx1201",
+    "ROCm": "Windows 10.2 SDK; existing amgxsh.dll",
+    "CPU_solver": "GAMG",
+    "GPU_solver": "PCG + aggregation AMG + BLOCK_JACOBI",
+    "transport": "WSL2 NAT host gateway TCP; persistent connection",
+    "matrix_compare": "Exact CSR pattern and float64 coefficient equality every call",
+    "stopping": "AMGX L1 ABSOLUTE 1e-7 on b/normFactor and x0/normFactor, then x multiplied by normFactor; verified using OpenFOAM true normalized L1 residual",
+    "timing_isolation": "Not exclusive. Another amgx_tests_launcher.exe and other AMGX Python workloads were observed on the host around reproduction. Timings are observed integration timings, not an isolated throughput benchmark.",
+    "dll_sha256": "D2915C37623D8AE949E51F8AB948EB879C5B7832A3C1E24DC06B40A0B1579070",
+    "reported_HIP_runtime_driver": "7.17 (AMGX daemon runtime banner); ROCm SDK distribution 10.2"
+  },
+  "lifecycle": {
+    "dll_sha256_before": "D2915C37623D8AE949E51F8AB948EB879C5B7832A3C1E24DC06B40A0B1579070",
+    "dll_sha256_after": "D2915C37623D8AE949E51F8AB948EB879C5B7832A3C1E24DC06B40A0B1579070",
+    "daemon_processes_after_shutdown": 0,
+    "host_gateway": "172.29.192.1"
+  },
+  "transport_probe": [
+    {
+      "host": "127.0.0.1",
+      "success": false,
+      "error": "[Errno 111] Connection refused"
+    },
+    {
+      "host": "172.29.192.1",
+      "success": true,
+      "rtt_us_median": 62.698,
+      "rtt_us_min": 51.24
+    }
+  ],
+  "field_artifacts": {
+    "cpu": "/opt/amgx-openfoam-lab/cases/cpu/0.1/{p,U}",
+    "gpu": "/opt/amgx-openfoam-lab/cases/gpu/0.1/{p,U}",
+    "note": "Complete uncompressed ASCII fields retained on amd9070 WSL; every internal cell compared, hashes and samples committed."
+  }
+}

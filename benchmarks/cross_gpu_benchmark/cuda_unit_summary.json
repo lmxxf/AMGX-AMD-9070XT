@@ -1,0 +1,13 @@
+{
+  "returncode": 23,
+  "timed_out": false,
+  "command": [
+    "/tmp/amgx-cuda-utest-build/src/amgx_tests_launcher",
+    "--seed",
+    "42",
+    "--suppress_color",
+    "--all"
+  ],
+  "elapsed_seconds": 66.97052454948425,
+  "upstream_total_failed": "166 23"
+}

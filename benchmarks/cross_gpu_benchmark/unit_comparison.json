@@ -1,0 +1,437 @@
+{
+  "registered_instances": 166,
+  "passed_on_both": [
+    "AggregatesCoarseGeneratorTest dDDI",
+    "AggregatesCoarseGeneratorTest dDFI",
+    "AggregatesCoarseGeneratorTest dFFI",
+    "AggregatesCoarseningFactor dDDI",
+    "AggregatesCoarseningFactor dDFI",
+    "AggregatesCoarseningFactor dFFI",
+    "AggregatesDeterminism dDDI",
+    "AggregatesDeterminism dDFI",
+    "AggregatesDeterminism dFFI",
+    "AggregatesDiagonalOutside dDDI",
+    "AggregatesDiagonalOutside dDFI",
+    "AggregatesDiagonalOutside dFFI",
+    "AmgLevelsReuse dDDI",
+    "CAPIFailure dDDI",
+    "CAPIVersionCheck dDDI",
+    "ClassicalStrengthAffinityTest dDDI",
+    "ClassicalStrengthAffinityTest dDFI",
+    "ClassicalStrengthAffinityTest dFFI",
+    "ClassicalStrengthTest hDDI",
+    "ClassicalStrengthTest hDFI",
+    "ClassicalStrengthTest hFFI",
+    "ClassicalStrengthTest dDDI",
+    "ClassicalStrengthTest dDFI",
+    "ClassicalStrengthTest dFFI",
+    "ConfigStringParsing hDDI",
+    "CsrMultiplyTests_Poisson27_100_100 dDDI",
+    "CsrMultiplyTests_Poisson27_100_100 dFFI",
+    "CsrMultiplyTests_Poisson27_10_10 dDDI",
+    "CsrMultiplyTests_Poisson27_10_10 dFFI",
+    "CsrMultiplyTests_Poisson5_100_100 dDDI",
+    "CsrMultiplyTests_Poisson5_100_100 dFFI",
+    "CsrMultiplyTests_Poisson5_10_10 dDDI",
+    "CsrMultiplyTests_Poisson5_10_10 dFFI",
+    "CsrMultiplyTests_Poisson7_100_100 dDDI",
+    "CsrMultiplyTests_Poisson7_100_100 dFFI",
+    "CsrMultiplyTests_Poisson7_10_10 dDDI",
+    "CsrMultiplyTests_Poisson7_10_10 dFFI",
+    "CsrMultiplyTests_Poisson9_100_100 dDDI",
+    "CsrMultiplyTests_Poisson9_100_100 dFFI",
+    "CsrMultiplyTests_Poisson9_10_10 dDDI",
+    "CsrMultiplyTests_Poisson9_10_10 dFFI",
+    "CsrSparsityILU1Tests_Poisson27_100_100 dDDI",
+    "CsrSparsityILU1Tests_Poisson27_10_10 dDDI",
+    "CsrSparsityILU1Tests_Poisson5_100_100 dDDI",
+    "CsrSparsityILU1Tests_Poisson5_10_10 dDDI",
+    "CsrSparsityILU1Tests_Poisson7_100_100 dDDI",
+    "CsrSparsityILU1Tests_Poisson7_10_10 dDDI",
+    "CsrSparsityILU1Tests_Poisson9_100_100 dDDI",
+    "CsrSparsityILU1Tests_Poisson9_10_10 dDDI",
+    "CsrSparsityTests_Poisson27_100_100 dDDI",
+    "CsrSparsityTests_Poisson27_10_10 dDDI",
+    "CsrSparsityTests_Poisson5_100_100 dDDI",
+    "CsrSparsityTests_Poisson5_10_10 dDDI",
+    "CsrSparsityTests_Poisson7_100_100 dDDI",
+    "CsrSparsityTests_Poisson7_10_10 dDDI",
+    "CsrSparsityTests_Poisson9_100_100 dDDI",
+    "CsrSparsityTests_Poisson9_10_10 dDDI",
+    "DenseLUSolverTest_Factorization_Id_256 dDDI",
+    "DenseLUSolverTest_Factorization_Id_256 dFFI",
+    "DenseLUSolverTest_Factorization_Id_32 dDDI",
+    "DenseLUSolverTest_Factorization_Id_32 dFFI",
+    "DenseLUSolverTest_Solve_Id_256 dDDI",
+    "DenseLUSolverTest_Solve_Id_256 dFFI",
+    "DenseLUSolverTest_Solve_Id_32 dDDI",
+    "DenseLUSolverTest_Solve_Id_32 dFFI",
+    "DenseLUSolverTest_Solve_Poisson3D dDDI",
+    "DiagonalMatrix dDDI",
+    "DiagonalMatrix dDFI",
+    "DiagonalMatrix dFFI",
+    "FGMRESConvergencePoisson dDDI",
+    "FGMRESConvergencePoisson dFFI",
+    "FGMRESZeroInitialResidual dDDI",
+    "FGMRESZeroInitialResidual dFFI",
+    "FactoriesTest hDDI",
+    "FactoriesTest hDFI",
+    "FactoriesTest hFFI",
+    "FactoriesTest dDDI",
+    "FactoriesTest dDFI",
+    "FactoriesTest dFFI",
+    "GenericSpMVTest hDDI",
+    "GenericSpMVTest hFFI",
+    "GenericSpMVTest dDDI",
+    "GenericSpMVTest dFFI",
+    "IDRConvergencePoisson dDDI",
+    "IDRConvergencePoisson dFFI",
+    "IDRmsyncConvergencePoisson dDDI",
+    "IDRmsyncConvergencePoisson dFFI",
+    "LargeMatricesSupport dDDI",
+    "LargeMatricesSupport dDFI",
+    "LargeMatricesSupport dFFI",
+    "LowDegDeterminism dDDI",
+    "LowDegDeterminism dDFI",
+    "LowDegDeterminism dFFI",
+    "MatrixTests hDDI",
+    "MatrixTests hDFI",
+    "MatrixTests hFFI",
+    "MatrixTests dDDI",
+    "MatrixTests dDFI",
+    "MatrixTests dFFI",
+    "MatrixVectorMultiplyTests hDDI",
+    "MatrixVectorMultiplyTests hFFI",
+    "MatrixVectorMultiplyTests dDDI",
+    "MatrixVectorMultiplyTests dFFI",
+    "MinMaxColoringTest dDDI",
+    "MinMaxColoringTest dFFI",
+    "NestedSolvers dDDI",
+    "Nested_AMG_equivalence dDDI",
+    "NormTests hDDI",
+    "NormTests hDFI",
+    "NormTests hFFI",
+    "NormTests dDDI",
+    "NormTests dDFI",
+    "NormTests dFFI",
+    "ObjectDestructionSequence dDDI",
+    "ObjectDestructionSequence dDFI",
+    "ObjectDestructionSequence dFFI",
+    "PermuteTests dDDI",
+    "RandomMatrix hDDI",
+    "ScalarSmootherPoisson dDDI",
+    "ScalarSmootherPoisson dFFI",
+    "SmootherBlockPoissonTest dDDI",
+    "SmootherBlockPoissonTest dDFI",
+    "SmootherBlockPoissonTest dFFI",
+    "SmootherBlocksizes dDDI",
+    "SmootherBlocksizes dFFI",
+    "SmootherCusparse dDDI",
+    "SmootherCusparse dFFI",
+    "SmootherNaNRandom dDDI",
+    "SmootherNaNRandom dFFI",
+    "TemplateConfigTest hDDI",
+    "TemplateConfigTest hDFI",
+    "TemplateConfigTest hFFI",
+    "TemplateConfigTest dDDI",
+    "TemplateConfigTest dDFI",
+    "TemplateConfigTest dFFI",
+    "TemplateTest dDDI",
+    "VectorTests hDDI",
+    "VectorTests hDFI",
+    "VectorTests hFFI",
+    "VectorTests dDDI",
+    "VectorTests dDFI",
+    "VectorTests dFFI",
+    "truncateCountTest dDDI"
+  ],
+  "baseline_failures_excluded_from_backend_pass_gate": {
+    "BlockConversionTest hDDI": {
+      "reason": "Upstream host block conversion compares structural nnz after block densification; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "BlockConversionTest hDDI: [ASSERT]  in test BlockConversionTest at /tmp/amgx-wt-utest/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426\nComparison info: Matrix comparison: Different number of nnz: 2 and 5\nMatrix equality"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "BlockConversionTest hDDI: [ASSERT]  in test BlockConversionTest at D:/AMGX-Lab/utest-lab/source/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426\nComparison info: Matrix comparison: Different number of nnz: 91 and 362\nMatrix equality"
+      }
+    },
+    "BlockConversionTest hDFI": {
+      "reason": "Upstream host block conversion compares structural nnz after block densification; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "BlockConversionTest hDFI: [ASSERT]  in test BlockConversionTest at /tmp/amgx-wt-utest/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426\nComparison info: Matrix comparison: Different number of nnz: 2 and 5\nMatrix equality"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "BlockConversionTest hDFI: [ASSERT]  in test BlockConversionTest at D:/AMGX-Lab/utest-lab/source/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426\nComparison info: Matrix comparison: Different number of nnz: 91 and 362\nMatrix equality"
+      }
+    },
+    "BlockConversionTest hFFI": {
+      "reason": "Upstream host block conversion compares structural nnz after block densification; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "BlockConversionTest hFFI: [ASSERT]  in test BlockConversionTest at /tmp/amgx-wt-utest/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426\nComparison info: Matrix comparison: Different number of nnz: 2 and 5\nMatrix equality"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "BlockConversionTest hFFI: [ASSERT]  in test BlockConversionTest at D:/AMGX-Lab/utest-lab/source/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426\nComparison info: Matrix comparison: Different number of nnz: 91 and 362\nMatrix equality"
+      }
+    },
+    "CAPIUploadCudaHostRegister dDDI": {
+      "reason": "Distributed-upload API is unavailable in this CMAKE_NO_MPI build; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaHostRegister dDDI: [ASSERT]  in test CAPIUploadCudaHostRegister at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 205 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaHostRegister dDDI: [ASSERT]  in test CAPIUploadCudaHostRegister at D:/AMGX-Lab/utest-lab/source/src/tests/capi_upload_tests.cu lineno: 205 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      }
+    },
+    "CAPIUploadCudaMalloc dDDI": {
+      "reason": "Distributed-upload API is unavailable in this CMAKE_NO_MPI build; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaMalloc dDDI: [ASSERT]  in test CAPIUploadCudaMalloc at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 112 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaMalloc dDDI: [ASSERT]  in test CAPIUploadCudaMalloc at D:/AMGX-Lab/utest-lab/source/src/tests/capi_upload_tests.cu lineno: 112 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      }
+    },
+    "CAPIUploadCudaMallocHost dDDI": {
+      "reason": "Distributed-upload API is unavailable in this CMAKE_NO_MPI build; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaMallocHost dDDI: [ASSERT]  in test CAPIUploadCudaMallocHost at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 239 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaMallocHost dDDI: [ASSERT]  in test CAPIUploadCudaMallocHost at D:/AMGX-Lab/utest-lab/source/src/tests/capi_upload_tests.cu lineno: 239 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      }
+    },
+    "CAPIUploadCudaMallocManaged dDDI": {
+      "reason": "Distributed-upload API is unavailable in this CMAKE_NO_MPI build; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaMallocManaged dDDI: [ASSERT]  in test CAPIUploadCudaMallocManaged at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 151 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "CAPIUploadCudaMallocManaged dDDI: [ASSERT]  in test CAPIUploadCudaMallocManaged at D:/AMGX-Lab/utest-lab/source/src/tests/capi_upload_tests.cu lineno: 151 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      }
+    },
+    "CAPIUploadNew dDDI": {
+      "reason": "Distributed-upload API is unavailable in this CMAKE_NO_MPI build; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "CAPIUploadNew dDDI: [ASSERT]  in test CAPIUploadNew at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 178 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "CAPIUploadNew dDDI: [ASSERT]  in test CAPIUploadNew at D:/AMGX-Lab/utest-lab/source/src/tests/capi_upload_tests.cu lineno: 178 last rand seed: 1\nComparison info:     _val1 = 1    val2 = 0"
+      }
+    },
+    "ExplicitZeroValues dDDI": {
+      "reason": "Factory sweep invokes CF_JACOBI without AMG C/F separation metadata; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "ExplicitZeroValues dDDI: [EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at /tmp/amgx-wt-utest/src/solvers/cf_jacobi_solver.cu:281"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "ExplicitZeroValues dDDI: [EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at D:/AMGX-Lab/utest-lab/source/src/solvers/cf_jacobi_solver.cu:281"
+      }
+    },
+    "ExplicitZeroValues dDFI": {
+      "reason": "Factory sweep invokes CF_JACOBI without AMG C/F separation metadata; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "ExplicitZeroValues dDFI: [EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at /tmp/amgx-wt-utest/src/solvers/cf_jacobi_solver.cu:281"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "ExplicitZeroValues dDFI: [EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at D:/AMGX-Lab/utest-lab/source/src/solvers/cf_jacobi_solver.cu:281"
+      }
+    },
+    "ExplicitZeroValues dFFI": {
+      "reason": "Factory sweep invokes CF_JACOBI without AMG C/F separation metadata; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "ExplicitZeroValues dFFI: [EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at /tmp/amgx-wt-utest/src/solvers/cf_jacobi_solver.cu:281"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "ExplicitZeroValues dFFI: [EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at D:/AMGX-Lab/utest-lab/source/src/solvers/cf_jacobi_solver.cu:281"
+      }
+    },
+    "GeneratedMatrixDistributedIOTest hDDI": {
+      "reason": "Upstream generated IO round-trip assertions fail on the original CUDA path too; raw mismatch retained.",
+      "cuda": {
+        "status": "failed",
+        "detail": "GeneratedMatrixDistributedIOTest hDDI: [ASSERT]  in test GeneratedMatrixDistributedIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_distributed_io.cu lineno: 93 last rand seed: 1795977434\nComparison info:     dval1 = -0.50176572799683    val2 = -0.5017656981945    tol = 1e-12"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "GeneratedMatrixDistributedIOTest hDDI: [ASSERT]  in test GeneratedMatrixDistributedIOTest at D:/AMGX-Lab/utest-lab/source/src/tests/generated_matrix_distributed_io.cu lineno: 93 last rand seed: 1795976796\nComparison info:     dval1 = -0.96972560882568    val2 = -0.96972563862801    tol = 1e-12"
+      }
+    },
+    "GeneratedMatrixDistributedIOTest hDFI": {
+      "reason": "Upstream generated IO round-trip assertions fail on the original CUDA path too; raw mismatch retained.",
+      "cuda": {
+        "status": "failed",
+        "detail": "GeneratedMatrixDistributedIOTest hDFI: [ASSERT]  in test GeneratedMatrixDistributedIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_distributed_io.cu lineno: 105 last rand seed: 1795977435\nComparison info:     dval1 = -0.92015254497528    val2 = -0.9201525747776    tol = 1e-12"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "GeneratedMatrixDistributedIOTest hDFI: [ASSERT]  in test GeneratedMatrixDistributedIOTest at D:/AMGX-Lab/utest-lab/source/src/tests/generated_matrix_distributed_io.cu lineno: 104 last rand seed: 1795976800\nComparison info:     dval1 = -0.7195348739624    val2 = -0.71953490376472    tol = 1e-12"
+      }
+    },
+    "GeneratedMatrixDistributedIOTest hFFI": {
+      "reason": "Upstream generated IO round-trip assertions fail on the original CUDA path too; raw mismatch retained.",
+      "cuda": {
+        "status": "failed",
+        "detail": "GeneratedMatrixDistributedIOTest hFFI: [ASSERT]  in test GeneratedMatrixDistributedIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_distributed_io.cu lineno: 104 last rand seed: 1795977437\nComparison info:     fval1 = 0    val2 = 0.3577095    tol = 1e-06"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "GeneratedMatrixDistributedIOTest hFFI: [ASSERT]  in test GeneratedMatrixDistributedIOTest at D:/AMGX-Lab/utest-lab/source/src/tests/generated_matrix_distributed_io.cu lineno: 104 last rand seed: 1795976803\nComparison info:     fval1 = 0    val2 = 0.5007172    tol = 1e-06"
+      }
+    },
+    "GeneratedMatrixIOTest hDDI": {
+      "reason": "Upstream generated IO round-trip assertions fail on the original CUDA path too; raw mismatch retained.",
+      "cuda": {
+        "status": "failed",
+        "detail": "GeneratedMatrixIOTest hDDI: [ASSERT]  in test GeneratedMatrixIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_io.cu lineno: 94 last rand seed: 65\nComparison info:     dval1 = 0.88209140300751    val2 = 0.035963535308838    tol = 1e-10   index = 0\nSave initial guess equality"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "GeneratedMatrixIOTest hDDI: [ASSERT]  in test GeneratedMatrixIOTest at D:/AMGX-Lab/utest-lab/source/src/tests/generated_matrix_io.cu lineno: 87 last rand seed: 65\n1x1 full system matrix i/o equality"
+      }
+    },
+    "GeneratedMatrixIOTest hDFI": {
+      "reason": "Upstream generated IO round-trip assertions fail on the original CUDA path too; raw mismatch retained.",
+      "cuda": {
+        "status": "failed",
+        "detail": "GeneratedMatrixIOTest hDFI: [ASSERT]  in test GeneratedMatrixIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_io.cu lineno: 94 last rand seed: 65\nComparison info:     dval1 = 0.88209140300751    val2 = 0.035963535308838    tol = 1e-10   index = 0\nSave initial guess equality"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "GeneratedMatrixIOTest hDFI: [ASSERT]  in test GeneratedMatrixIOTest at D:/AMGX-Lab/utest-lab/source/src/tests/generated_matrix_io.cu lineno: 87 last rand seed: 65\n1x1 full system matrix i/o equality"
+      }
+    },
+    "GeneratedMatrixIOTest hFFI": {
+      "reason": "Upstream generated IO round-trip assertions fail on the original CUDA path too; raw mismatch retained.",
+      "cuda": {
+        "status": "failed",
+        "detail": "GeneratedMatrixIOTest hFFI: [ASSERT]  in test GeneratedMatrixIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_io.cu lineno: 94 last rand seed: 65\nComparison info:     fval1 = 0.8820914    val2 = 0.03596354    tol = 1e-10   index = 0\nSave initial guess equality"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "GeneratedMatrixIOTest hFFI: [ASSERT]  in test GeneratedMatrixIOTest at D:/AMGX-Lab/utest-lab/source/src/tests/generated_matrix_io.cu lineno: 87 last rand seed: 65\n1x1 full system matrix i/o equality"
+      }
+    },
+    "ImplicitZeroInDiagonal dDDI": {
+      "reason": "Factory sweep invokes CF_JACOBI without AMG C/F separation metadata; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "ImplicitZeroInDiagonal dDDI: [EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at /tmp/amgx-wt-utest/src/solvers/cf_jacobi_solver.cu:281"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "ImplicitZeroInDiagonal dDDI: [EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at D:/AMGX-Lab/utest-lab/source/src/solvers/cf_jacobi_solver.cu:281"
+      }
+    },
+    "ImplicitZeroInDiagonal dDFI": {
+      "reason": "Factory sweep invokes CF_JACOBI without AMG C/F separation metadata; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "ImplicitZeroInDiagonal dDFI: [EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at /tmp/amgx-wt-utest/src/solvers/cf_jacobi_solver.cu:281"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "ImplicitZeroInDiagonal dDFI: [EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at D:/AMGX-Lab/utest-lab/source/src/solvers/cf_jacobi_solver.cu:281"
+      }
+    },
+    "ImplicitZeroInDiagonal dFFI": {
+      "reason": "Factory sweep invokes CF_JACOBI without AMG C/F separation metadata; fails on CUDA too.",
+      "cuda": {
+        "status": "failed",
+        "detail": "ImplicitZeroInDiagonal dFFI: [EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at /tmp/amgx-wt-utest/src/solvers/cf_jacobi_solver.cu:281"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "ImplicitZeroInDiagonal dFFI: [EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer\n at D:/AMGX-Lab/utest-lab/source/src/solvers/cf_jacobi_solver.cu:281"
+      }
+    },
+    "SmootherBlocksizes dDFI": {
+      "reason": "Original CUDA path explicitly throws NOT_IMPLEMENTED for this mixed-precision sparse operation.",
+      "cuda": {
+        "status": "failed",
+        "detail": "SmootherBlocksizes dDFI: [EXCEPTION] in test SmootherBlocksizes :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later.\n at /tmp/amgx-wt-utest/src/amgx_cusparse.cu:1195"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "SmootherBlocksizes dDFI: [EXCEPTION] in test SmootherBlocksizes :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later.\n at D:/AMGX-Lab/utest-lab/source/src/amgx_cusparse.cu:1195"
+      }
+    },
+    "SmootherCusparse dDFI": {
+      "reason": "Original CUDA path explicitly throws NOT_IMPLEMENTED for this mixed-precision sparse operation.",
+      "cuda": {
+        "status": "failed",
+        "detail": "SmootherCusparse dDFI: [EXCEPTION] in test SmootherCusparse :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later.\n at /tmp/amgx-wt-utest/src/amgx_cusparse.cu:1195"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "SmootherCusparse dDFI: [EXCEPTION] in test SmootherCusparse :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later.\n at D:/AMGX-Lab/utest-lab/source/src/amgx_cusparse.cu:1195"
+      }
+    },
+    "SmootherNaNRandom dDFI": {
+      "reason": "Original CUDA path explicitly throws NOT_IMPLEMENTED for this mixed-precision sparse operation.",
+      "cuda": {
+        "status": "failed",
+        "detail": "SmootherNaNRandom dDFI: [EXCEPTION] in test SmootherNaNRandom :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later.\n at /tmp/amgx-wt-utest/src/amgx_cusparse.cu:1195"
+      },
+      "hip": {
+        "status": "failed",
+        "detail": "SmootherNaNRandom dDFI: [EXCEPTION] in test SmootherNaNRandom :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later.\n at D:/AMGX-Lab/utest-lab/source/src/amgx_cusparse.cu:1195"
+      }
+    }
+  },
+  "backend_differences": {},
+  "cuda": {
+    "returncode": 23,
+    "timed_out": false,
+    "command": [
+      "/tmp/amgx-cuda-utest-build/src/amgx_tests_launcher",
+      "--seed",
+      "42",
+      "--suppress_color",
+      "--all"
+    ],
+    "elapsed_seconds": 66.97052454948425,
+    "upstream_total_failed": "166 23"
+  },
+  "hip": {
+    "returncode": 23,
+    "timed_out": false,
+    "command": [
+      "D:\\AMGX-Lab\\utest-lab\\hip-build\\src\\amgx_tests_launcher.exe",
+      "--seed",
+      "42",
+      "--suppress_color",
+      "--all"
+    ],
+    "elapsed_seconds": 274.4825201034546,
+    "upstream_total_failed": "166 23"
+  },
+  "known_empty_loop_instances": [
+    "LargeMatricesSupport dDDI",
+    "LargeMatricesSupport dDFI",
+    "LargeMatricesSupport dFFI"
+  ],
+  "passed_instances_excluding_known_empty_loops": 140,
+  "disabled_upstream_pmis_probe": "classical_pmis.cu has no active upstream registrations; explicitly enabling its three device cases failed on CUDA; patch and raw probe logs retained, no PASS credited."
+}

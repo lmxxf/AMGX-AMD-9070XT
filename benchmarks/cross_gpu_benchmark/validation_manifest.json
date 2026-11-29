@@ -1,0 +1,25 @@
+{
+  "numeric_source_commit": "1bcf4bc34ec6b788104cd498092fac2ceb6ade8f",
+  "worktree": "/tmp/amgx-wt-utest",
+  "branch": "drone-utest-benchmark",
+  "cuda_architectures": [
+    "120",
+    "121"
+  ],
+  "hip_architectures": [
+    "gfx1201"
+  ],
+  "remote_lab": "D:/AMGX-Lab/utest-lab",
+  "cuda_library_sha256": "7aedb2e3729beec3e14569e724a669e6285c4eaab0edfde444ac6cd9961beaa3",
+  "cuda_launcher_sha256": "72226b1fec2d01b9843c2152844e9695a326a5b900a4b3d22574ae695e81001f",
+  "hip_library_sha256": "a1a7453546c4fb4dacb63eec4d31eb63ba905c78ed3961c76b8cafdf76134b58",
+  "hip_loaded_runtime_path": "C:\\Strata-Lab\\Strata\\.rocm-win\\Lib\\site-packages\\_rocm_sdk_devel\\bin\\amdhip64_7.dll",
+  "hip_loaded_runtime_sha256": "344386dd39b2bba7060d62720054b9375401f23f2bcd29d730dd8d43019683cd",
+  "final_cases_per_backend": 16,
+  "hip_launcher_sha256": "35ae0af48fa2218941ccc1f17845f8eab5d3ff208a366b68bf442f4c525f494c",
+  "canonical_artifact_sha256": {
+    "cross_gpu_results.json": "93b81e320147b1f4300ed51461ab2ef13e6c6aa389e879d93a3129c772629e2d",
+    "unit_comparison.json": "561f085c15882936598d21aae1304dce7640271617b216079a936c4f37f18e57",
+    "complex_solutions.npz": "0fbc6fc6bac920946c41ecec1abd0577459296ad9c6eca436e4d68e9b079185f"
+  }
+}

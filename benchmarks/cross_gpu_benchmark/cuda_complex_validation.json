@@ -1,0 +1,127 @@
+{
+  "backend": "cuda",
+  "host": "spark-3a10",
+  "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+  "library": "/tmp/amgx-cuda-utest-build/libamgxsh.so",
+  "runs": {
+    "HELMHOLTZ_COMPLEX_GMRES_32": {
+      "case": "HELMHOLTZ_COMPLEX_GMRES",
+      "n": 32,
+      "rows": 32768,
+      "nnz": 223232,
+      "mode": "dZZI",
+      "config": {
+        "config_version": 2,
+        "solver": {
+          "scope": "main",
+          "solver": "GMRES",
+          "preconditioner": {
+            "solver": "NOSOLVER"
+          },
+          "gmres_n_restart": 100,
+          "max_iters": 1000,
+          "monitor_residual": 1,
+          "store_res_history": 1,
+          "convergence": "ABSOLUTE",
+          "tolerance": 1e-11,
+          "norm": "L2",
+          "use_scalar_norm": 1,
+          "print_solve_stats": 0
+        }
+      },
+      "warmups": [
+        {
+          "setup_ms": 1.140565,
+          "solve_ms": 320.527982,
+          "total_ms": 321.668547,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        },
+        {
+          "setup_ms": 0.851733,
+          "solve_ms": 304.63763,
+          "total_ms": 305.489363,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        },
+        {
+          "setup_ms": 0.791156,
+          "solve_ms": 305.353537,
+          "total_ms": 306.144693,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        }
+      ],
+      "samples": [
+        {
+          "setup_ms": 0.817156,
+          "solve_ms": 304.811215,
+          "total_ms": 305.628371,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        },
+        {
+          "setup_ms": 0.82002,
+          "solve_ms": 303.950395,
+          "total_ms": 304.770415,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        },
+        {
+          "setup_ms": 0.817268,
+          "solve_ms": 304.501262,
+          "total_ms": 305.31853,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        },
+        {
+          "setup_ms": 0.8165,
+          "solve_ms": 304.93896,
+          "total_ms": 305.75546,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        },
+        {
+          "setup_ms": 0.821733,
+          "solve_ms": 304.26886,
+          "total_ms": 305.090593,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.621267185227658e-14,
+          "final_residual_api": 9.96812121408852e-12
+        }
+      ],
+      "median_setup_ms": 0.817268,
+      "median_solve_ms": 304.501262,
+      "median_total_ms": 305.31853,
+      "matrix_sha256": "4983a91bb22f2a7975a20d413ad1afcec4a464b9a79d55517507ced08bff735a",
+      "rhs_sha256": "3c2c1170136010d73770931168d6fa8930e6ca56351a506f565373fb2e171dff",
+      "solution_l2": 107.4662896817813,
+      "solution_sha256": "4baa61480c4fc49c99eb50e567517115326f716b68cf9077ee3d386f030d04eb",
+      "relative_error_to_manufactured_solution": 2.896177800749327e-13
+    }
+  },
+  "library_sha256": "7aedb2e3729beec3e14569e724a669e6285c4eaab0edfde444ac6cd9961beaa3",
+  "source_revision": "pending-complex-fix",
+  "runtime_version_api": 13000,
+  "protocol": {
+    "warmups": 3,
+    "measured_repetitions": 5,
+    "fresh_matrix_per_repetition": true,
+    "synchronized_wall_time": true
+  }
+}

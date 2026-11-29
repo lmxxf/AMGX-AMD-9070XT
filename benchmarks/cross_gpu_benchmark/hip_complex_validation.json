@@ -1,0 +1,127 @@
+{
+  "backend": "hip",
+  "host": "desktop-2026",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "library": "D:/AMGX-Lab/utest-lab/hip-build/amgxsh.dll",
+  "runs": {
+    "HELMHOLTZ_COMPLEX_GMRES_32": {
+      "case": "HELMHOLTZ_COMPLEX_GMRES",
+      "n": 32,
+      "rows": 32768,
+      "nnz": 223232,
+      "mode": "dZZI",
+      "config": {
+        "config_version": 2,
+        "solver": {
+          "scope": "main",
+          "solver": "GMRES",
+          "preconditioner": {
+            "solver": "NOSOLVER"
+          },
+          "gmres_n_restart": 100,
+          "max_iters": 1000,
+          "monitor_residual": 1,
+          "store_res_history": 1,
+          "convergence": "ABSOLUTE",
+          "tolerance": 1e-11,
+          "norm": "L2",
+          "use_scalar_norm": 1,
+          "print_solve_stats": 0
+        }
+      },
+      "warmups": [
+        {
+          "setup_ms": 6.1898,
+          "solve_ms": 1109.1043,
+          "total_ms": 1115.2941,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        },
+        {
+          "setup_ms": 5.9801,
+          "solve_ms": 1024.159,
+          "total_ms": 1030.1391,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        },
+        {
+          "setup_ms": 5.8362,
+          "solve_ms": 1019.4402,
+          "total_ms": 1025.2764,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        }
+      ],
+      "samples": [
+        {
+          "setup_ms": 6.1458,
+          "solve_ms": 1015.4134,
+          "total_ms": 1021.5592,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        },
+        {
+          "setup_ms": 5.753,
+          "solve_ms": 1011.9262,
+          "total_ms": 1017.6792,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        },
+        {
+          "setup_ms": 5.9926,
+          "solve_ms": 1012.3929,
+          "total_ms": 1018.3855,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        },
+        {
+          "setup_ms": 5.9967,
+          "solve_ms": 1010.6748,
+          "total_ms": 1016.6715,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        },
+        {
+          "setup_ms": 6.043,
+          "solve_ms": 1010.7558,
+          "total_ms": 1016.7988,
+          "iterations": 246,
+          "status": 0,
+          "true_relative_residual_l2": 1.6214318016111026e-14,
+          "final_residual_api": 9.96811956446418e-12
+        }
+      ],
+      "median_setup_ms": 5.9967,
+      "median_solve_ms": 1011.9262,
+      "median_total_ms": 1017.6792,
+      "matrix_sha256": "4983a91bb22f2a7975a20d413ad1afcec4a464b9a79d55517507ced08bff735a",
+      "rhs_sha256": "3c2c1170136010d73770931168d6fa8930e6ca56351a506f565373fb2e171dff",
+      "solution_l2": 107.46628968178105,
+      "solution_sha256": "5874501b57115d34a879104afa953a7932044eafa6e25760830ce3a1dcfcee3a",
+      "relative_error_to_manufactured_solution": 2.896194662007275e-13
+    }
+  },
+  "library_sha256": "a1a7453546c4fb4dacb63eec4d31eb63ba905c78ed3961c76b8cafdf76134b58",
+  "source_revision": "pending-complex-fix",
+  "runtime_version_api": 71726391,
+  "protocol": {
+    "warmups": 3,
+    "measured_repetitions": 5,
+    "fresh_matrix_per_repetition": true,
+    "synchronized_wall_time": true
+  }
+}

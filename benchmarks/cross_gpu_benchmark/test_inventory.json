@@ -1,0 +1,530 @@
+[
+  {
+    "file": "src/tests/IDR_Convergence_Poisson.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "IDRConvergencePoisson"
+    ]
+  },
+  {
+    "file": "src/tests/IDRmsync_Convergence_Poisson.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "IDRmsyncConvergencePoisson"
+    ]
+  },
+  {
+    "file": "src/tests/aggregates_coarse_generator.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "AggregatesCoarseGeneratorTest"
+    ]
+  },
+  {
+    "file": "src/tests/aggregates_coarsening_factor.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "AggregatesCoarseningFactor"
+    ]
+  },
+  {
+    "file": "src/tests/aggregates_determinism_test.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "AggregatesDeterminism"
+    ]
+  },
+  {
+    "file": "src/tests/aggregates_diagonal_outside_test.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "AggregatesDiagonalOutside"
+    ]
+  },
+  {
+    "file": "src/tests/amg_levels_reuse.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "AmgLevelsReuse"
+    ]
+  },
+  {
+    "file": "src/tests/block_conversion.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "BlockConversionTest"
+    ]
+  },
+  {
+    "file": "src/tests/capi_graceful_failure.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "CAPIFailure"
+    ]
+  },
+  {
+    "file": "src/tests/capi_upload_tests.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "CAPIUploadCudaMalloc",
+      "CAPIUploadCudaMallocManaged",
+      "CAPIUploadNew",
+      "CAPIUploadCudaHostRegister",
+      "CAPIUploadCudaMallocHost"
+    ]
+  },
+  {
+    "file": "src/tests/classical_pmis.cu",
+    "selected": true,
+    "reason": "Self-generated graph; selected for compile coverage, with upstream registrations disabled (see note).",
+    "test_classes": [
+      "ClassicalPMISTest"
+    ],
+    "note": "All upstream registrations are commented out. An explicit GPU registration probe was attempted in dDDI/dDFI/dFFI; all three failed on CUDA (two conflicting rows). Retained as a disabled upstream test; probe patch/logs preserved. Not counted as a PASS. PMIS is exercised by the official Classical benchmark configurations."
+  },
+  {
+    "file": "src/tests/classical_strength.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ClassicalStrengthTest"
+    ]
+  },
+  {
+    "file": "src/tests/classical_strength_affinity.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ClassicalStrengthAffinityTest"
+    ]
+  },
+  {
+    "file": "src/tests/config_parsing.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ConfigStringParsing"
+    ]
+  },
+  {
+    "file": "src/tests/csr_multiply.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "CsrMultiplyTests_Base",
+      "CsrMultiplyTests_Poisson5_10_10",
+      "CsrMultiplyTests_Poisson5_100_100",
+      "CsrMultiplyTests_Poisson7_10_10",
+      "CsrMultiplyTests_Poisson7_100_100",
+      "CsrMultiplyTests_Poisson9_10_10",
+      "CsrMultiplyTests_Poisson9_100_100",
+      "CsrMultiplyTests_Poisson27_10_10",
+      "CsrMultiplyTests_Poisson27_100_100"
+    ]
+  },
+  {
+    "file": "src/tests/csr_sparsity.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "CsrSparsityTests_Base",
+      "CsrSparsityTests_Poisson5_10_10",
+      "CsrSparsityTests_Poisson5_100_100",
+      "CsrSparsityTests_Poisson7_10_10",
+      "CsrSparsityTests_Poisson7_100_100",
+      "CsrSparsityTests_Poisson9_10_10",
+      "CsrSparsityTests_Poisson9_100_100",
+      "CsrSparsityTests_Poisson27_10_10",
+      "CsrSparsityTests_Poisson27_100_100"
+    ]
+  },
+  {
+    "file": "src/tests/csr_sparsity_ilu1.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "CsrSparsityILU1Tests_Base",
+      "CsrSparsityILU1Tests_Poisson5_10_10",
+      "CsrSparsityILU1Tests_Poisson5_100_100",
+      "CsrSparsityILU1Tests_Poisson7_10_10",
+      "CsrSparsityILU1Tests_Poisson7_100_100",
+      "CsrSparsityILU1Tests_Poisson9_10_10",
+      "CsrSparsityILU1Tests_Poisson9_100_100",
+      "CsrSparsityILU1Tests_Poisson27_10_10",
+      "CsrSparsityILU1Tests_Poisson27_100_100"
+    ]
+  },
+  {
+    "file": "src/tests/custom_memory_use.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "TestMemoryUse"
+    ]
+  },
+  {
+    "file": "src/tests/dense_lu.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "DenseLUSolverTest_Base",
+      "DenseLUSolverTest_Factorization_Id_32",
+      "DenseLUSolverTest_Factorization_Id_256",
+      "DenseLUSolverTest_Solve_Poisson3D",
+      "DenseLUSolverTest_Solve_Id_32",
+      "DenseLUSolverTest_Solve_Id_256"
+    ]
+  },
+  {
+    "file": "src/tests/eigensolver_test.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "EigenSolverTest_Base",
+      "EigenSolverTest_PowerIteration",
+      "EigenSolverTest_InverseIteration"
+    ]
+  },
+  {
+    "file": "src/tests/energymin_algorithm.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "EnergyminAlgorithmTest"
+    ]
+  },
+  {
+    "file": "src/tests/factories.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "FactoriesTest"
+    ]
+  },
+  {
+    "file": "src/tests/fgmres_convergence_poisson.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "FGMRESConvergencePoisson"
+    ]
+  },
+  {
+    "file": "src/tests/fgmres_zero_initial_residual.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "FGMRESZeroInitialResidual"
+    ]
+  },
+  {
+    "file": "src/tests/generated_matrix_distributed_io.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "GeneratedMatrixDistributedIOTest"
+    ]
+  },
+  {
+    "file": "src/tests/generated_matrix_io.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "GeneratedMatrixIOTest"
+    ]
+  },
+  {
+    "file": "src/tests/generic_spmv.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "GenericSpMVTest"
+    ]
+  },
+  {
+    "file": "src/tests/ilu1_coloringA.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "ILU1_coloringA"
+    ]
+  },
+  {
+    "file": "src/tests/ilu1_in_vs_out_diag.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "ILU1_in_vs_out_diag"
+    ]
+  },
+  {
+    "file": "src/tests/ilu_dilu_equivalence.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "ILU_DILU_equivalence"
+    ]
+  },
+  {
+    "file": "src/tests/large_matrices_support.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "LargeMatricesSupport"
+    ],
+    "note": "Upstream run() loop is bsize=1; bsize<1: no active numerical coverage. Retained unchanged and not credited as large-matrix validation."
+  },
+  {
+    "file": "src/tests/low_deg_determinism.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "LowDegDeterminism"
+    ]
+  },
+  {
+    "file": "src/tests/matrix_coloring_test.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "MatrixColoringTest_Base",
+      "MatrixColoringTestatmosmodj",
+      "MatrixColoringTestatmosmodl",
+      "MatrixColoringTestpoisson"
+    ]
+  },
+  {
+    "file": "src/tests/matrix_tests.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "MatrixTests"
+    ]
+  },
+  {
+    "file": "src/tests/matrix_vector_multiply_tests.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "MatrixVectorMultiplyTests"
+    ]
+  },
+  {
+    "file": "src/tests/memory_use.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "Memory_Use_Base",
+      "Memory_Use_DILU",
+      "Memory_Use_DILU2",
+      "Memory_Use_DILU3",
+      "Memory_Use_ILU",
+      "Memory_Use_ILU2",
+      "Memory_Use_ILU3",
+      "Memory_Use_ILU4",
+      "Memory_Use_atmosmodd_pressure"
+    ]
+  },
+  {
+    "file": "src/tests/multi_pairwise_test.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "MultiPairwise"
+    ]
+  },
+  {
+    "file": "src/tests/nested_amg_equivalence.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "Nested_AMG_equivalence"
+    ]
+  },
+  {
+    "file": "src/tests/nested_solvers.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "NestedSolvers"
+    ]
+  },
+  {
+    "file": "src/tests/norm_tests.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "NormTests"
+    ]
+  },
+  {
+    "file": "src/tests/object_destruction.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ObjectDestructionSequence"
+    ]
+  },
+  {
+    "file": "src/tests/permute_tests.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "PermuteTests"
+    ]
+  },
+  {
+    "file": "src/tests/preconditioner_usage.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "PreconditionerUsage"
+    ]
+  },
+  {
+    "file": "src/tests/profile_test.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "ProfileTest"
+    ]
+  },
+  {
+    "file": "src/tests/random_matrix_generation.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "RandomMatrix"
+    ]
+  },
+  {
+    "file": "src/tests/row_maj_vs_col_maj.cu",
+    "selected": false,
+    "reason": "Registered cases read external Public/ or Internal/ matrix fixtures.",
+    "test_classes": [
+      "RowMajorVsColMajor"
+    ]
+  },
+  {
+    "file": "src/tests/scalar_smoother_poisson.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ScalarSmootherPoisson"
+    ]
+  },
+  {
+    "file": "src/tests/smoother_block_poisson.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "SmootherBlockPoissonTest"
+    ]
+  },
+  {
+    "file": "src/tests/smoother_blocksizes.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "SmootherBlocksizes"
+    ]
+  },
+  {
+    "file": "src/tests/smoother_cusparse.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "SmootherCusparse"
+    ]
+  },
+  {
+    "file": "src/tests/smoother_nan_random.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "SmootherNaNRandom"
+    ]
+  },
+  {
+    "file": "src/tests/template_config.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "TemplateConfigTest"
+    ]
+  },
+  {
+    "file": "src/tests/template_test.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "TemplateTest"
+    ]
+  },
+  {
+    "file": "src/tests/truncate_count_test.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "truncateCountTest"
+    ]
+  },
+  {
+    "file": "src/tests/valid_coloring.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "MinMaxColoringTest"
+    ]
+  },
+  {
+    "file": "src/tests/vector_tests.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "VectorTests"
+    ]
+  },
+  {
+    "file": "src/tests/version_test.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "CAPIVersionCheck"
+    ]
+  },
+  {
+    "file": "src/tests/zero_in_diagonal_handling.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ImplicitZeroInDiagonal"
+    ]
+  },
+  {
+    "file": "src/tests/zero_off_diagonal_handling.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "DiagonalMatrix"
+    ]
+  },
+  {
+    "file": "src/tests/zero_values_handling.cu",
+    "selected": true,
+    "reason": "Registered cases generate their own data (file readers in CSR base helpers are unused by registered Poisson cases).",
+    "test_classes": [
+      "ExplicitZeroValues"
+    ]
+  }
+]

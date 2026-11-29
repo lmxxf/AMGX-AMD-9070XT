@@ -1,0 +1,22 @@
+{
+  "FGMRES_AGGREGATION": {
+    "returncode": 0,
+    "passed": true
+  },
+  "PCG_AGGREGATION_JACOBI": {
+    "returncode": 0,
+    "passed": true
+  },
+  "PBICGSTAB_AGGREGATION_W_JACOBI": {
+    "returncode": 0,
+    "passed": true
+  },
+  "PBICGSTAB_CLASSICAL_JACOBI": {
+    "returncode": 0,
+    "passed": true
+  },
+  "FGMRES_CLASSICAL_AGGRESSIVE_PMIS": {
+    "returncode": 0,
+    "passed": true
+  }
+}

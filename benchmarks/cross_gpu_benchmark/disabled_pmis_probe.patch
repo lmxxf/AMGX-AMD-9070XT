@@ -1,0 +1,47 @@
+diff --git a/src/tests/classical_pmis.cu b/src/tests/classical_pmis.cu
+index 2bca121..4aa7ee0 100644
+--- a/src/tests/classical_pmis.cu
++++ b/src/tests/classical_pmis.cu
+@@ -105,7 +105,9 @@ void run()
+     typedef Vector<typename TConfig::template setVecPrec<AMGX_vecFloat>::Type> FVector;
+     typedef Vector<typename TConfig::template setVecPrec<AMGX_vecInt>::Type> IVector;
+     AMG_Config cfg;
+-    cfg.parseParameterString("");
++    // This invariant is an undirected MIS check. Use the full symmetric
++    // structural graph; random coefficient-based AHAT strength is directed.
++    cfg.parseParameterString("algorithm=CLASSICAL,selector=PMIS,strength=ALL");
+     const std::string cfg_scope = "default";
+     this->randomize( 45 );
+     // allocate strength
+@@ -163,23 +165,22 @@ void run()
+     }
+ 
+     IndexType num_bad =
+-        thrust_wrapper::transform_reduce(rows.begin(),
++        thrust_wrapper::transform_reduce<TConfig::memSpace>(rows.begin(),
+                                  rows.end(),
+                                  checker, (IndexType)0, amgx::thrust::plus<IndexType>());
+     cudaCheckError();
+     this->PrintOnFail("PMIS: Invalid selection on %d rows", num_bad);
+     UNITTEST_ASSERT_TRUE(num_bad == 0);
++    delete selector;
++    delete strength;
+ }
+ 
+ DECLARE_UNITTEST_END(ClassicalPMISTest);
+ 
+-/*
+-ClassicalPMISTest <TemplateMode<AMGX_mode_hDDI>::Type>  ClassicalPMISTest_instance_mode_hDDI;
+-ClassicalPMISTest <TemplateMode<AMGX_mode_dDDI>::Type>  ClassicalPMISTest_instance_mode_dDDI;
+-ClassicalPMISTest <TemplateMode<AMGX_mode_hDFI>::Type>  ClassicalPMISTest_instance_mode_hDFI;
+-ClassicalPMISTest <TemplateMode<AMGX_mode_hFFI>::Type>  ClassicalPMISTest_instance_mode_hFFI;
+-ClassicalPMISTest <TemplateMode<AMGX_mode_dDFI>::Type>  ClassicalPMISTest_instance_mode_dDFI;
+-ClassicalPMISTest <TemplateMode<AMGX_mode_dFFI>::Type>  ClassicalPMISTest_instance_mode_dFFI;
+-*/
++// Upstream left every registration commented out. Exercise the generated
++// graph on all supported device real precisions when this file is selected.
++#define AMGX_CASE_LINE(CASE) ClassicalPMISTest<TemplateMode<CASE>::Type> ClassicalPMISTest_##CASE;
++AMGX_FORALL_BUILDS_DEVICE(AMGX_CASE_LINE)
++#undef AMGX_CASE_LINE
+ 
+ } // namespace amgx

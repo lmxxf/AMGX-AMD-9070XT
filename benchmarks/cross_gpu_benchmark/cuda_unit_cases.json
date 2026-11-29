@@ -1,0 +1,666 @@
+{
+  "AggregatesCoarseGeneratorTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesCoarseGeneratorTest dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesCoarseGeneratorTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesCoarseningFactor dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesCoarseningFactor dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesCoarseningFactor dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesDeterminism dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesDeterminism dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesDeterminism dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesDiagonalOutside dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesDiagonalOutside dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AggregatesDiagonalOutside dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "AmgLevelsReuse dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "BlockConversionTest hDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test BlockConversionTest at /tmp/amgx-wt-utest/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426"
+  },
+  "BlockConversionTest hDFI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test BlockConversionTest at /tmp/amgx-wt-utest/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426"
+  },
+  "BlockConversionTest hFFI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test BlockConversionTest at /tmp/amgx-wt-utest/src/tests/block_conversion.cu lineno: 33 last rand seed: 8426"
+  },
+  "CAPIFailure dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CAPIUploadCudaHostRegister dDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test CAPIUploadCudaHostRegister at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 205 last rand seed: 1"
+  },
+  "CAPIUploadCudaMalloc dDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test CAPIUploadCudaMalloc at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 112 last rand seed: 1"
+  },
+  "CAPIUploadCudaMallocHost dDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test CAPIUploadCudaMallocHost at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 239 last rand seed: 1"
+  },
+  "CAPIUploadCudaMallocManaged dDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test CAPIUploadCudaMallocManaged at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 151 last rand seed: 1"
+  },
+  "CAPIUploadNew dDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test CAPIUploadNew at /tmp/amgx-wt-utest/src/tests/capi_upload_tests.cu lineno: 178 last rand seed: 1"
+  },
+  "CAPIVersionCheck dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthAffinityTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthAffinityTest dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthAffinityTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthTest hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthTest hDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthTest hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthTest dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ClassicalStrengthTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ConfigStringParsing hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson27_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson27_100_100 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson27_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson27_10_10 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson5_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson5_100_100 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson5_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson5_10_10 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson7_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson7_100_100 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson7_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson7_10_10 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson9_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson9_100_100 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson9_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrMultiplyTests_Poisson9_10_10 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson27_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson27_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson5_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson5_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson7_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson7_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson9_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityILU1Tests_Poisson9_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson27_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson27_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson5_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson5_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson7_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson7_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson9_100_100 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "CsrSparsityTests_Poisson9_10_10 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Factorization_Id_256 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Factorization_Id_256 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Factorization_Id_32 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Factorization_Id_32 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Solve_Id_256 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Solve_Id_256 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Solve_Id_32 dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Solve_Id_32 dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DenseLUSolverTest_Solve_Poisson3D dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DiagonalMatrix dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DiagonalMatrix dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "DiagonalMatrix dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ExplicitZeroValues dDDI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer"
+  },
+  "ExplicitZeroValues dDFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer"
+  },
+  "ExplicitZeroValues dFFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test ExplicitZeroValues :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer"
+  },
+  "FGMRESConvergencePoisson dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FGMRESConvergencePoisson dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FGMRESZeroInitialResidual dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FGMRESZeroInitialResidual dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FactoriesTest hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FactoriesTest hDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FactoriesTest hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FactoriesTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FactoriesTest dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "FactoriesTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "GeneratedMatrixDistributedIOTest hDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test GeneratedMatrixDistributedIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_distributed_io.cu lineno: 93 last rand seed: 1795976057"
+  },
+  "GeneratedMatrixDistributedIOTest hDFI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test GeneratedMatrixDistributedIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_distributed_io.cu lineno: 105 last rand seed: 1795976058"
+  },
+  "GeneratedMatrixDistributedIOTest hFFI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test GeneratedMatrixDistributedIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_distributed_io.cu lineno: 104 last rand seed: 1795976059"
+  },
+  "GeneratedMatrixIOTest hDDI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test GeneratedMatrixIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_io.cu lineno: 94 last rand seed: 65"
+  },
+  "GeneratedMatrixIOTest hDFI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test GeneratedMatrixIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_io.cu lineno: 94 last rand seed: 65"
+  },
+  "GeneratedMatrixIOTest hFFI": {
+    "status": "failed",
+    "detail": "[ASSERT]  in test GeneratedMatrixIOTest at /tmp/amgx-wt-utest/src/tests/generated_matrix_io.cu lineno: 94 last rand seed: 65"
+  },
+  "GenericSpMVTest hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "GenericSpMVTest hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "GenericSpMVTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "GenericSpMVTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "IDRConvergencePoisson dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "IDRConvergencePoisson dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "IDRmsyncConvergencePoisson dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "IDRmsyncConvergencePoisson dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ImplicitZeroInDiagonal dDDI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer"
+  },
+  "ImplicitZeroInDiagonal dDFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer"
+  },
+  "ImplicitZeroInDiagonal dFFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test ImplicitZeroInDiagonal :Caught amgx exception No info from AMG level was found for C-F separation, use different smoother or drink 1 beer"
+  },
+  "LargeMatricesSupport dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "LargeMatricesSupport dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "LargeMatricesSupport dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "LowDegDeterminism dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "LowDegDeterminism dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "LowDegDeterminism dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixTests hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixTests hDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixTests hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixTests dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixTests dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixTests dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixVectorMultiplyTests hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixVectorMultiplyTests hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixVectorMultiplyTests dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MatrixVectorMultiplyTests dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MinMaxColoringTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "MinMaxColoringTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NestedSolvers dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "Nested_AMG_equivalence dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NormTests hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NormTests hDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NormTests hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NormTests dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NormTests dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "NormTests dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ObjectDestructionSequence dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ObjectDestructionSequence dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ObjectDestructionSequence dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "PermuteTests dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "RandomMatrix hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ScalarSmootherPoisson dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "ScalarSmootherPoisson dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherBlockPoissonTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherBlockPoissonTest dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherBlockPoissonTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherBlocksizes dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherBlocksizes dDFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test SmootherBlocksizes :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later."
+  },
+  "SmootherBlocksizes dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherCusparse dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherCusparse dDFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test SmootherCusparse :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later."
+  },
+  "SmootherCusparse dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherNaNRandom dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "SmootherNaNRandom dDFI": {
+    "status": "failed",
+    "detail": "[EXCEPTION] in test SmootherNaNRandom :Caught amgx exception Mixed precision modes not currently supported for CUDA 10.1 or later."
+  },
+  "SmootherNaNRandom dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateConfigTest hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateConfigTest hDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateConfigTest hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateConfigTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateConfigTest dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateConfigTest dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "TemplateTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "VectorTests hDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "VectorTests hDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "VectorTests hFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "VectorTests dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "VectorTests dDFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "VectorTests dFFI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  },
+  "truncateCountTest dDDI": {
+    "status": "passed",
+    "detail": "[PASSED]"
+  }
+}

@@ -9,3 +9,4 @@ core/src/version.cu
 ci/docker/
 install
 Release
+.remote_sync_manifest.json

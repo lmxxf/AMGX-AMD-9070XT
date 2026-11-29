@@ -38,16 +38,70 @@ target_link_libraries(amgx_tests_library amgx)
 
 add_executable(amgx_tests_launcher utest.cu $<TARGET_OBJECTS:amgx_tests_libs>)
 
-# Upstream excludes src/tests from the library; opt in to real core tests.
+# Register test translation units on the executable: Windows must retain their
+# static registration objects even when no ordinary symbols reference them.
+option(AMGX_BUILD_SELF_CONTAINED_TESTS "Build official tests without external matrix fixtures" OFF)
 option(AMGX_BUILD_CORE_TESTS "Register official vector, norm, configuration and version tests" OFF)
-if(AMGX_BUILD_CORE_TESTS)
+if(AMGX_BUILD_SELF_CONTAINED_TESTS)
+  set(core_tests
+    tests/IDR_Convergence_Poisson.cu
+    tests/IDRmsync_Convergence_Poisson.cu
+    tests/aggregates_coarse_generator.cu
+    tests/aggregates_coarsening_factor.cu
+    tests/aggregates_determinism_test.cu
+    tests/aggregates_diagonal_outside_test.cu
+    tests/amg_levels_reuse.cu
+    tests/block_conversion.cu
+    tests/capi_graceful_failure.cu
+    tests/capi_upload_tests.cu
+    tests/classical_pmis.cu
+    tests/classical_strength.cu
+    tests/classical_strength_affinity.cu
+    tests/config_parsing.cu
+    tests/csr_multiply.cu
+    tests/csr_sparsity.cu
+    tests/csr_sparsity_ilu1.cu
+    tests/dense_lu.cu
+    tests/factories.cu
+    tests/fgmres_convergence_poisson.cu
+    tests/fgmres_zero_initial_residual.cu
+    tests/generated_matrix_distributed_io.cu
+    tests/generated_matrix_io.cu
+    tests/generic_spmv.cu
+    tests/large_matrices_support.cu
+    tests/low_deg_determinism.cu
+    tests/matrix_tests.cu
+    tests/matrix_vector_multiply_tests.cu
+    tests/nested_amg_equivalence.cu
+    tests/nested_solvers.cu
+    tests/norm_tests.cu
+    tests/object_destruction.cu
+    tests/permute_tests.cu
+    tests/random_matrix_generation.cu
+    tests/scalar_smoother_poisson.cu
+    tests/smoother_block_poisson.cu
+    tests/smoother_blocksizes.cu
+    tests/smoother_cusparse.cu
+    tests/smoother_nan_random.cu
+    tests/template_config.cu
+    tests/template_test.cu
+    tests/truncate_count_test.cu
+    tests/valid_coloring.cu
+    tests/vector_tests.cu
+    tests/version_test.cu
+    tests/zero_in_diagonal_handling.cu
+    tests/zero_off_diagonal_handling.cu
+    tests/zero_values_handling.cu
+  )
+elseif(AMGX_BUILD_CORE_TESTS)
   set(core_tests tests/vector_tests.cu tests/norm_tests.cu tests/config_parsing.cu tests/version_test.cu)
+endif()
+if(core_tests)
   if(AMGX_BACKEND STREQUAL "HIP")
     amgx_hip_sources(${core_tests})
   endif()
   target_sources(amgx_tests_launcher PRIVATE ${core_tests})
 endif()
-
 
 # CMAKE_CUDA_ARCHITECTURES automatically inherits to all targets
 # No need to set per-target properties

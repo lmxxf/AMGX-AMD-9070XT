@@ -4,16 +4,19 @@
 
 cmake_minimum_required (VERSION 3.18)
 
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../include" "${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES}")
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../include" ${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES})
 
 GET_FILENAME_COMPONENT(CMAKE_C_COMPILER_NAME "${CMAKE_C_COMPILER}" NAME)
-IF(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+if(AMGX_BACKEND STREQUAL "HIP")
+  set(libs_all amgx_hip)
+  set(dyn_libs amgxsh amgx_hip)
+ELSEIF(WIN32)
   set(libs_all CUDA::cusparse CUDA::cusolver)
   set(dyn_libs amgxsh CUDA::cudart CUDA::cublas)
-ELSE(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+ELSE()
   set(libs_all rt dl CUDA::cusparse CUDA::cusolver)
   set(dyn_libs amgxsh rt dl CUDA::cudart CUDA::cublas)
-ENDIF(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+ENDIF()
 
 ADD_EXECUTABLE(eigensolver eigensolver.c)
 

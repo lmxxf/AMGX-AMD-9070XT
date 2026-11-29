@@ -1,0 +1,181 @@
+{
+  "source_commit": "58174713ccb6b401e07bd04920d4dd490c244913",
+  "matrix": {
+    "n": 32,
+    "rows": 32768,
+    "nnz": 223232,
+    "sha256": "22b045a78d8f983bf5f994da7507f10d9655ece5ed3f22348b852949306bda9d",
+    "rhs": "ones",
+    "initial_guess": "zeros",
+    "boundary": "Dirichlet zero; diagonal 6; neighbors -1; x fastest"
+  },
+  "mode": "dDDI",
+  "runs": {
+    "FGMRES_AGGREGATION": {
+      "status": 0,
+      "iterations": 10,
+      "residual_history_api": [
+        181.01933598375618,
+        120.4864369785954,
+        32.72661510849867,
+        7.909414431531386,
+        1.1988307219220962,
+        0.18243931289254015,
+        0.03900765126924955,
+        0.007271797293504646,
+        0.001599336266136691,
+        0.00047933613070830054,
+        9.384372185319044e-05
+      ],
+      "setup_seconds": 0.03613310199943953,
+      "solve_seconds": 0.04093165400081489,
+      "solution_l2": 5150.403758337362,
+      "true_residual_l2": 9.384372183237935e-05,
+      "true_relative_residual_l2": 5.184182193707773e-07,
+      "solution_sha256": "7090c919c436742387467f7621a3c1aecb67c6cfd2d9e79424e3222fa53b2c82",
+      "samples": {
+        "0": 0.6863372152611452,
+        "1": 1.039341101939771,
+        "31": 0.6863372502070871,
+        "32": 1.0393410720550116,
+        "1024": 1.039341082878307,
+        "16384": 1.8647805699564235,
+        "16912": 61.005512359238246,
+        "32767": 0.686337226554106
+      },
+      "official_capi": {
+        "iterations": 10,
+        "final_residual_printed": 9.384372e-05,
+        "setup_seconds": 0.0263367,
+        "solve_seconds": 0.0432513
+      }
+    },
+    "PCG_AGGREGATION_JACOBI": {
+      "status": 0,
+      "iterations": 27,
+      "residual_history_api": [
+        181.01933598375618,
+        238.53147630530248,
+        106.94297163680007,
+        53.96301797395372,
+        14.280923484019485,
+        6.199422012952819,
+        2.795551607805841,
+        0.8432772759247091,
+        1.136433307585134,
+        0.6493669409611948,
+        0.264214521404927,
+        0.15104794020286824,
+        0.07887632967584761,
+        0.061537494608569346,
+        0.03066704715050351,
+        0.028661690528369876,
+        0.01869714633183157,
+        0.008340165383014821,
+        0.007125231418323242,
+        0.004885275616610239,
+        0.0024928355978216707,
+        0.0021841961852055993,
+        0.0013960784357134606,
+        0.001010978124952469,
+        0.0006553379577881758,
+        0.000300543144483843,
+        0.00019316100536487623,
+        0.00013745226976780083
+      ],
+      "setup_seconds": 0.013203264001276693,
+      "solve_seconds": 0.019301357000585995,
+      "solution_l2": 5150.404328378932,
+      "true_residual_l2": 0.0001374522697957702,
+      "true_relative_residual_l2": 7.593236879849372e-07,
+      "solution_sha256": "afbf09029a0564af170ffd403ca458a70c32e6f69ccfd0f21d42ab05b215b67c",
+      "samples": {
+        "0": 0.6863371966225323,
+        "1": 1.0393410257132616,
+        "31": 0.6863371298082249,
+        "32": 1.0393410236465794,
+        "1024": 1.0393409391802793,
+        "16384": 1.8647803857742293,
+        "16912": 61.00552596794038,
+        "32767": 0.6863371105907649
+      },
+      "official_capi": {
+        "iterations": 27,
+        "final_residual_printed": 0.0001374523,
+        "setup_seconds": 0.011828,
+        "solve_seconds": 0.0280602
+      }
+    },
+    "PBICGSTAB_CLASSICAL_JACOBI": {
+      "status": "failed",
+      "reason": "Official amgx_capi reported failure despite exit code 0; see log"
+    },
+    "FGMRES_CLASSICAL_AGGRESSIVE_PMIS": {
+      "status": "failed",
+      "reason": "Official amgx_capi reported failure despite exit code 0; see log"
+    },
+    "PBICGSTAB_AGGREGATION_W_JACOBI": {
+      "status": 0,
+      "iterations": 5,
+      "residual_history_api": [
+        181.01933598375618,
+        16.356927680848678,
+        0.8067963214219913,
+        0.03599247436174569,
+        0.0014182111628246988,
+        9.981130881637559e-05
+      ],
+      "setup_seconds": 0.007216370000605821,
+      "solve_seconds": 0.17654194100032328,
+      "solution_l2": 5150.404270349579,
+      "true_residual_l2": 9.981130889223725e-05,
+      "true_relative_residual_l2": 5.513847918500477e-07,
+      "solution_sha256": "ffae0368acec2318a515af4f11f8ba9980ea1aa7c10cf26eeb099298a0d2aad5",
+      "samples": {
+        "0": 0.6863370731707159,
+        "1": 1.039340927333506,
+        "31": 0.686337059365141,
+        "32": 1.0393409344467464,
+        "1024": 1.0393408959249433,
+        "16384": 1.86478058141544,
+        "16912": 61.00551587073295,
+        "32767": 0.6863370695301417
+      },
+      "official_capi": {
+        "iterations": 5,
+        "final_residual_printed": 9.981131e-05,
+        "setup_seconds": 0.017539,
+        "solve_seconds": 0.191783
+      }
+    }
+  },
+  "solution_hash_format": "SHA256 of little-endian float64 solution bytes; run-specific, compare numerically across backends",
+  "environment": {
+    "gpu": "NVIDIA GB10 (DGX Spark), native sm_121",
+    "cuda_toolkit": "13.0.88",
+    "driver": "580.142",
+    "cmake": "3.28.3",
+    "ninja": "1.11.1",
+    "build_architecture": 120,
+    "build_type": "Release",
+    "mpi": false
+  },
+  "tests": {
+    "original_launcher": {
+      "run": 0,
+      "failed": 0
+    },
+    "official_core_tests": {
+      "run": 14,
+      "failed": 0,
+      "seed": 42,
+      "log": "core_tests.log"
+    }
+  },
+  "baseline": {
+    "library_sources": "Unmodified at source_commit; initial build completed before CMake reconfiguration for core tests",
+    "core_tests": "Official sources registered by AMGX_BUILD_CORE_TESTS; library objects not rebuilt (5 build steps: 4 test objects + launcher link)",
+    "library_sha256": "e403ddc4c04d4be80d181c2d6869632a98d781d4bba5b712a2a4ec805ff81fe8"
+  },
+  "config_notes": "PBICGSTAB_CLASSICAL_AGGRESSIVE_PMIS.json does not exist upstream. Used official PBICGSTAB_CLASSICAL_JACOBI and FGMRES_CLASSICAL_AGGRESSIVE_PMIS; both fail on this unmodified CUDA baseline. No substituted success."
+}

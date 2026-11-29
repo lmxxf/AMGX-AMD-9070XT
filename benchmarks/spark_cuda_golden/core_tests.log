@@ -1,0 +1,37 @@
+Spawning new worker
+[   1/  14] CAPIVersionCheck	 dDDI : [[32mPASSED[0m]
+[   2/  14] ConfigStringParsing	 hDDI : [[32mPASSED[0m]
+[   3/  14] NormTests	 hDDI : [[32mPASSED[0m]
+[   4/  14] NormTests	 hDFI : [[32mPASSED[0m]
+[   5/  14] NormTests	 hFFI : [[32mPASSED[0m]
+[   6/  14] NormTests	 dDDI : [[32mPASSED[0m]
+[   7/  14] NormTests	 dDFI : [[32mPASSED[0m]
+[   8/  14] NormTests	 dFFI : [[32mPASSED[0m]
+[   9/  14] VectorTests	 hDDI : [[32mPASSED[0m]
+[  10/  14] VectorTests	 hDFI : [[32mPASSED[0m]
+[  11/  14] VectorTests	 hFFI : [[32mPASSED[0m]
+[  12/  14] VectorTests	 dDDI : [[32mPASSED[0m]
+[  13/  14] VectorTests	 dDFI : [[32mPASSED[0m]
+[  14/  14] VectorTests	 dFFI : [[32mPASSED[0m]
+Done!
+
+---------------------------------------------------------
+
+Unit test logs:
+CAPIVersionCheck dDDI: [PASSED]
+ConfigStringParsing hDDI: [PASSED]
+NormTests hDDI: [PASSED]
+NormTests hDFI: [PASSED]
+NormTests hFFI: [PASSED]
+NormTests dDDI: [PASSED]
+NormTests dDFI: [PASSED]
+NormTests dFFI: [PASSED]
+VectorTests hDDI: [PASSED]
+VectorTests hDFI: [PASSED]
+VectorTests hFFI: [PASSED]
+VectorTests dDDI: [PASSED]
+VectorTests dDFI: [PASSED]
+VectorTests dFFI: [PASSED]
+
+
+Total tests run: 14	 Failed tests: 0

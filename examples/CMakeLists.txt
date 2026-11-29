@@ -4,16 +4,19 @@
 
 cmake_minimum_required (VERSION 3.18)
 
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../include" "${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES}")
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../include" ${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES})
 
 GET_FILENAME_COMPONENT(CMAKE_C_COMPILER_NAME "${CMAKE_C_COMPILER}" NAME)
-IF(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+if(AMGX_BACKEND STREQUAL "HIP")
+  set(libs_all amgx_hip)
+  set(dyn_libs amgxsh amgx_hip)
+ELSEIF(WIN32)
   set(libs_all CUDA::cusparse CUDA::cusolver)
   set(dyn_libs amgxsh CUDA::cudart_static CUDA::cublas)
-ELSE(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+ELSE()
   set(libs_all CUDA::cusparse CUDA::cusolver rt dl)
   set(dyn_libs amgxsh rt dl CUDA::cudart_static CUDA::cublas)
-ENDIF(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+ENDIF()
 
 add_executable(amgx_capi amgx_capi.c)
 
@@ -31,14 +34,20 @@ ELSE(WIN32)
 ENDIF(WIN32)
 
 add_executable(generate_poisson generate_poisson.cu)
-target_compile_options(generate_poisson PUBLIC "-Xcompiler=-I$ENV{METIS_INSTALL_PATH}/include")
+if(AMGX_BACKEND STREQUAL "CUDA")
+  target_compile_options(generate_poisson PRIVATE "-Xcompiler=-I$ENV{METIS_INSTALL_PATH}/include")
+endif()
 target_link_libraries(generate_poisson amgx ${libs_all} )
 set_target_properties(generate_poisson PROPERTIES LINK_FLAGS "")
 target_include_directories(generate_poisson PUBLIC ${AMGX_INCLUDES})
 # CMAKE_CUDA_ARCHITECTURES automatically inherits to all targets
 
 add_executable(generate_poisson7_dist_renum generate_poisson7_dist_renum.cu)
-target_compile_options(generate_poisson7_dist_renum PUBLIC "-Xcompiler=-I$ENV{METIS_INSTALL_PATH}/include")
+if(AMGX_BACKEND STREQUAL "CUDA")
+  target_compile_options(generate_poisson7_dist_renum PRIVATE "-Xcompiler=-I$ENV{METIS_INSTALL_PATH}/include")
+else()
+  amgx_hip_sources(generate_poisson.cu generate_poisson7_dist_renum.cu)
+endif()
 target_link_libraries(generate_poisson7_dist_renum amgx ${libs_all} )
 set_target_properties(generate_poisson7_dist_renum PROPERTIES LINK_FLAGS "")
 target_include_directories(generate_poisson7_dist_renum PUBLIC ${AMGX_INCLUDES})

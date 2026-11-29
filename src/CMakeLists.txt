@@ -9,6 +9,9 @@ FILE(GLOB_RECURSE SRCS "*.cu")
 list(FILTER SRCS EXCLUDE REGEX "/src/tests/")
 list(FILTER SRCS EXCLUDE REGEX "/utest.cu")
 
+if(AMGX_BACKEND STREQUAL "HIP")
+  amgx_hip_sources(${SRCS} testframework.cu test_utils.cu unit_test.cu utest.cu)
+endif()
 target_sources(amgx_libs PRIVATE ${SRCS})
 
 target_include_directories(amgx_libs PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include)
@@ -23,13 +26,28 @@ target_include_directories(amgx_tests_libs PRIVATE ${AMGX_INCLUDES})
 
 add_library(amgx_tests_library STATIC $<TARGET_OBJECTS:amgx_tests_libs>)
 
-target_link_libraries(amgx_tests_libs Thrust)
+if(AMGX_BACKEND STREQUAL "HIP")
+  target_link_libraries(amgx_tests_libs PUBLIC amgx_hip)
+else()
+  target_link_libraries(amgx_tests_libs Thrust)
+endif()
 
 add_dependencies(amgx_tests_library amgx)
 
 target_link_libraries(amgx_tests_library amgx)
 
 add_executable(amgx_tests_launcher utest.cu $<TARGET_OBJECTS:amgx_tests_libs>)
+
+# Upstream excludes src/tests from the library; opt in to real core tests.
+option(AMGX_BUILD_CORE_TESTS "Register official vector, norm, configuration and version tests" OFF)
+if(AMGX_BUILD_CORE_TESTS)
+  set(core_tests tests/vector_tests.cu tests/norm_tests.cu tests/config_parsing.cu tests/version_test.cu)
+  if(AMGX_BACKEND STREQUAL "HIP")
+    amgx_hip_sources(${core_tests})
+  endif()
+  target_sources(amgx_tests_launcher PRIVATE ${core_tests})
+endif()
+
 
 # CMAKE_CUDA_ARCHITECTURES automatically inherits to all targets
 # No need to set per-target properties
@@ -43,7 +61,9 @@ target_include_directories(amgx_tests_launcher PRIVATE ${AMGX_INCLUDES})
 # create executables for host and device, scalar and block version
 
 GET_FILENAME_COMPONENT(CMAKE_C_COMPILER_NAME "${CMAKE_C_COMPILER}" NAME)
-IF(CMAKE_C_COMPILER_NAME MATCHES cl)
+if(AMGX_BACKEND STREQUAL "HIP")
+    set(libs_all amgx_hip)
+ELSEIF(WIN32)
     set(libs_all CUDA::cusparse CUDA::cublas)
 ELSE()
     set(libs_all CUDA::cusparse CUDA::cublas rt dl)
@@ -61,7 +81,7 @@ endif(NOT ${CMAKE_BUILD_TYPE} MATCHES "Release")
 
 #copy configs to build directory
 add_custom_target(copy_configs ALL)
-add_custom_command(TARGET copy_configs COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/configs" "${CMAKE_BINARY_DIR}/configs")
+add_custom_command(TARGET copy_configs POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/configs" "${CMAKE_BINARY_DIR}/configs")
 
 install(FILES 
     "${CMAKE_CURRENT_SOURCE_DIR}/configs/AGGREGATION_DILU.json"

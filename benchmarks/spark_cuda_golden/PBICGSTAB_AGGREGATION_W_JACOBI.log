@@ -1,0 +1,27 @@
+AMGX version 2.5.0
+Built on Nov 30 2026, 00:53:53
+Compiled with CUDA Runtime 13.0, using CUDA driver 13.0
+Reading data...
+RHS vector was not found. Using RHS b=[1,…,1]^T
+Solution vector was not found. Setting initial solution to x=[0,…,0]^T
+Finished reading
+Matrix A is scalar and has 32768 rows
+           iter      Mem Usage (GB)       residual           rate
+         ----------------------------------------------------------------------
+            Ini             16.0193   1.810193e+02
+              0             16.0193   1.635693e+01         0.0904
+              1             16.0193   8.067963e-01         0.0493
+              2             16.0193   3.599247e-02         0.0446
+              3             16.0193   1.418211e-03         0.0394
+              4             16.0193   9.981131e-05         0.0704
+         ----------------------------------------------------------------------
+         Total Iterations: 5
+         Avg Convergence Rate: 		         0.0560
+         Final Residual: 		   9.981131e-05
+         Total Reduction in Residual: 	   5.513848e-07
+         Maximum Memory Usage: 		         16.019 GB
+         ----------------------------------------------------------------------
+Total Time: 0.209322
+    setup: 0.017539 s
+    solve: 0.191783 s
+    solve(per iteration): 0.0383566 s

@@ -1,0 +1,39 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.41
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+-- The CXX compiler identification is Clang 24.0.0 with GNU-like command-line
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Strata-Lab/Strata/.rocm-win/Lib/site-packages/_rocm_sdk_devel/lib/llvm/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/AMGX-Lab/probe-build
+Change Dir: 'D:/AMGX-Lab/probe-build'
+
+Run Build Command(s): C:/Strata-Lab/Strata/.venv/Scripts/ninja.exe -v
+[1/4] C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\probe_main.dir\main.cpp.obj.rsp -MD -MT CMakeFiles/probe_main.dir/main.cpp.obj -MF CMakeFiles\probe_main.dir\main.cpp.obj.d -o CMakeFiles/probe_main.dir/main.cpp.obj -c D:/AMGX-Lab/probe/main.cpp
+[2/4] C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\probe.dir\probe.cu.obj.rsp -MD -MT CMakeFiles/probe.dir/probe.cu.obj -MF CMakeFiles\probe.dir\probe.cu.obj.d -o CMakeFiles/probe.dir/probe.cu.obj -c D:/AMGX-Lab/probe/probe.cu
+D:/AMGX-Lab/probe/probe.cu:6:23: warning: __declspec attribute 'dllexport' is not supported [-Wignored-attributes]
+    6 | extern "C" __declspec(dllexport) int probe() {
+      |                       ^~~~~~~~~
+D:/AMGX-Lab/probe/probe.cu:10:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   10 |   int *p = nullptr; hipMalloc(&p, sizeof(int));
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+D:/AMGX-Lab/probe/probe.cu:11:26: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   11 |   increment<<<1,1>>>(p); hipFree(p);
+      |                          ^~~~~~~~~~
+3 warnings generated when compiling for gfx1201.
+D:/AMGX-Lab/probe/probe.cu:10:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   10 |   int *p = nullptr; hipMalloc(&p, sizeof(int));
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+D:/AMGX-Lab/probe/probe.cu:11:26: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   11 |   increment<<<1,1>>>(p); hipFree(p);
+      |                          ^~~~~~~~~~
+2 warnings generated when compiling for host.
+[3/4] C:\WINDOWS\system32\cmd.exe /C "C:\Strata-Lab\Strata\.venv\Lib\site-packages\cmake\data\bin\cmake.exe -E __create_def D:\AMGX-Lab\probe-build\CMakeFiles\probe.dir\.\exports.def D:\AMGX-Lab\probe-build\CMakeFiles\probe.dir\.\exports.def.objs --nm=C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\llvm-nm.exe && C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe -nostartfiles -nostdlib -O3 -DNDEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrt  -shared -fuse-ld=lld -Xlinker /DEF:CMakeFiles\probe.dir\.\exports.def -o probe.dll  -Xlinker /MANIFEST:EMBED -Xlinker /implib:probe.lib -Xlinker /pdb:probe.pdb -Xlinker /version:0.0 @CMakeFiles\probe.rsp  && cd ."
+[4/4] C:\WINDOWS\system32\cmd.exe /C "cd . && C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe -nostartfiles -nostdlib -O3 -DNDEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrt -Xlinker /subsystem:console -fuse-ld=lld @CMakeFiles\probe_main.rsp -o probe_main.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:probe_main.lib -Xlinker /pdb:probe_main.pdb -Xlinker /version:0.0   && cd ."
+

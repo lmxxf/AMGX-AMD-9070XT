@@ -1,8 +1,8 @@
 # pyamgx 原位挂载与 512k 热传导验证
 
-**状态：PDE 与原位构建通过；Windows 官方全套测试尚未通过。**
-结果文件 `pyamgx_validation_results.json` 的 `overall_requirement_met` 明确为 `false`。
-没有用跳过、伪造 CuPy 或替换 AMGX C API 的方式掩盖失败。
+**状态：原位构建通过、512k 三维各向异性热传导 PDE 对账通过；合入主仓 `global_thread_handle.cu` 零字节分配守卫（`ddf7d7a`）更新 `amgxsh.dll` 后，Windows 下全部 18 项非 CuPy 官方单元测试已实现 `18 / 18 (100%) PASSED`（`failures="0"`，见 `windows_official_tests_after_guard_fix.xml`；其余 2 个文件因 Windows ROCm 尚无官方预编译 CuPy wheel 未收集）。**
+原始未打零字节守卫前的快照保留在 `pyamgx_validation_results.json` 中以供历史溯源。
+没有用跳过、伪造 CuPy 或替换 AMGX C API 的方式掩盖问题。
 
 ## 来源、边界与构建
 
@@ -24,7 +24,8 @@
 | 执行方式 | 通过 | 失败 | 收集错误 | 说明 |
 |---|---:|---:|---:|---|
 | Windows 原样全套 | 0 | 0 | 2 | CuPy 缺失，收集阶段中断 |
-| Windows 平台兼容、继续收集 | 9 | 9 | 2 | 实际执行 18 项，另外 22 项因 CuPy 无法收集 |
+| Windows 平台兼容（零字节守卫修复前） | 9 | 9 | 2 | 3×3 默认小矩阵触发 `global_thread_handle.cu:125` 零字节分配报错 |
+| **Windows 平台兼容（`ddf7d7a` 零字节守卫修复后）** | **18** | **0** | 2 | **全部 18 项非 CuPy 官方单测 100% 全绿通过（`1.19s`），仅 2 个依赖 Linux CuPy 的文件无法收集** |
 | Spark CUDA 原样 | 37 | 3 | 0 | CuPy 14 移除了旧 `cupy.sparse` 名称；失败后清理另有原生异常 |
 | Spark CUDA 真实 CuPy 名称兼容 | 40 | 0 | 0 | 使用真正的 `cupyx.scipy.sparse`，非替身 |
 

@@ -732,7 +732,7 @@ AMGX_ERROR initialize()
 
     if (rc != cudaSuccess)
     {
-        info << "Failed while initializing CUDA driver in cudaDriverGetVersion";
+        info << "Failed while querying GPU driver version";
         amgx_output(info.str().c_str(), info.str().length());
         return AMGX_ERR_CORE;
     }
@@ -741,16 +741,25 @@ AMGX_ERROR initialize()
 
     if (rc != cudaSuccess)
     {
-        info << "Failed while initializing CUDA runtime in cudaRuntimeGetVersion";
+        info << "Failed while querying GPU runtime version";
         amgx_output(info.str().c_str(), info.str().length());
         return AMGX_ERR_CORE;
     }
 
+#ifdef AMGX_USE_HIP
+    // HIP runtime versions use major*10^7 + minor*10^5 + patch.
+    int driver_version_maj = driver_version / 10000000;
+    int driver_version_min = (driver_version / 100000) % 100;
+    int runtime_version_maj = runtime_version / 10000000;
+    int runtime_version_min = (runtime_version / 100000) % 100;
+    info << "Compiled with HIP Runtime " << runtime_version_maj << "." << runtime_version_min << ", using HIP driver " << driver_version_maj << "." << driver_version_min << "\n";
+#else
     int driver_version_maj = driver_version / 1000;
     int driver_version_min = (driver_version - (driver_version_maj * 1000)) / 10;
     int runtime_version_maj = runtime_version / 1000;
     int runtime_version_min = (runtime_version - (runtime_version_maj * 1000)) / 10;
     info << "Compiled with CUDA Runtime " << runtime_version_maj << "." << runtime_version_min << ", using CUDA driver " << driver_version_maj << "." << driver_version_min << "\n";
+#endif
     std::stringstream cuda_rt_version;
     cuda_rt_version << runtime_version_maj << "." << runtime_version_min;
 #ifdef AMGX_WITH_MPI

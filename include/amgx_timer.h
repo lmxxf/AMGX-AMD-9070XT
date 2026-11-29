@@ -4,6 +4,10 @@
 
 #pragma once
 
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#endif
+
 #ifdef _WIN32
 // For now, on VS10, this is required to avoid a compilation error.
 #define WIN32_LEAN_AND_MEAN
@@ -12,12 +16,8 @@
 // #include <time.h>
 #endif
 
-#ifdef NVTX_RANGES
-#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
-#include "amgx_hip_compat.h"
-#else
+#if defined(NVTX_RANGES) && !defined(AMGX_USE_HIP)
 #include <nvtx3/nvToolsExt.h>
-#endif
 #endif
 
 #include <vector>
@@ -37,7 +37,7 @@ class nvtxRange
 {
     static int color_counter;
 
-#ifdef NVTX_RANGES
+#if defined(NVTX_RANGES) && !defined(AMGX_USE_HIP)
     nvtxRangeId_t id;
 #endif
 

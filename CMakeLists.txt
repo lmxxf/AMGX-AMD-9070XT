@@ -26,6 +26,18 @@
 
 cmake_minimum_required (VERSION 3.18)
 
+set(AMGX_BACKEND CUDA CACHE STRING "GPU backend: CUDA or HIP")
+set_property(CACHE AMGX_BACKEND PROPERTY STRINGS CUDA HIP)
+string(TOUPPER "${AMGX_BACKEND}" AMGX_BACKEND)
+if(NOT AMGX_BACKEND MATCHES "^(CUDA|HIP)$")
+  message(FATAL_ERROR "AMGX_BACKEND must be CUDA or HIP")
+endif()
+# Force response files for hundreds of objects (Windows cmd has a 32 KB limit).
+if(AMGX_BACKEND STREQUAL "HIP")
+  set(CMAKE_NINJA_FORCE_RESPONSE_FILE 1 CACHE INTERNAL "")
+endif()
+
+if(AMGX_BACKEND STREQUAL "CUDA")
 # IMPORTANT: CMAKE_CUDA_ARCHITECTURES must be set before project() enables CUDA
 # Backward compatibility: translate old CUDA_ARCH to new CMAKE_CUDA_ARCHITECTURES
 if(DEFINED CUDA_ARCH)
@@ -45,8 +57,50 @@ endif()
 
 # the project
 project (AMG LANGUAGES C CXX CUDA)
+else()
+  project(AMG LANGUAGES C CXX)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+  set(AMGX_HIP_ARCHITECTURES gfx1201 CACHE STRING "HIP GPU architectures")
+  set(AMGX_ROCM_ROOT "$ENV{ROCM_PATH}" CACHE PATH "ROCm SDK root")
+  if(NOT AMGX_ROCM_ROOT)
+    set(AMGX_ROCM_ROOT /opt/rocm)
+  endif()
+  add_library(amgx_hip INTERFACE)
+  if(WIN32)
+    target_compile_definitions(amgx_hip INTERFACE WIN32 _WINDOWS NOMINMAX)
+  endif()
+  target_include_directories(amgx_hip INTERFACE "${AMGX_ROCM_ROOT}/include")
+  target_compile_definitions(amgx_hip INTERFACE AMGX_USE_HIP=1
+    THRUST_DEVICE_SYSTEM=THRUST_DEVICE_SYSTEM_HIP THRUST_CUB_WRAPPED_NAMESPACE=amgx)
+  foreach(component amdhip64 hipblas hipsparse hipsolver)
+    find_library(AMGX_${component}_LIBRARY NAMES ${component}
+      PATHS "${AMGX_ROCM_ROOT}/lib" "${AMGX_ROCM_ROOT}/lib64" REQUIRED NO_DEFAULT_PATH)
+    target_link_libraries(amgx_hip INTERFACE "${AMGX_${component}_LIBRARY}")
+  endforeach()
+  if(NOT WIN32)
+    target_link_libraries(amgx_hip INTERFACE m pthread ${CMAKE_DL_LIBS})
+  endif()
+  function(amgx_hip_sources)
+    foreach(source IN LISTS ARGN)
+      if(source MATCHES "\\.cu$")
+        set_source_files_properties("${source}" PROPERTIES LANGUAGE CXX
+          COMPILE_OPTIONS "-x;hip")
+      endif()
+    endforeach()
+  endfunction()
+  add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-ffp-contract=off>
+    $<$<COMPILE_LANGUAGE:CXX>:-Wno-unused-result>)
+  foreach(arch IN LISTS AMGX_HIP_ARCHITECTURES)
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:--offload-arch=${arch}>)
+  endforeach()
+endif()
 
-find_package(MPI)
+set(CMAKE_NO_MPI false CACHE BOOL "Force non-MPI build")
+if(NOT CMAKE_NO_MPI)
+  find_package(MPI)
+endif()
 
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../cmake" ${CMAKE_MODULE_PATH})
 
@@ -63,6 +117,7 @@ IF(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build, options are Debug Release Profile RelWithTraces" FORCE)
 ENDIF(NOT CMAKE_BUILD_TYPE)
 
+if(AMGX_BACKEND STREQUAL "CUDA")
 find_package(CUDAToolkit 12.0 REQUIRED)
 
 # CUDA 13.1+ requires C++17 for Thrust and CUDA C++ Core Libraries
@@ -74,8 +129,10 @@ if(CUDAToolkit_VERSION VERSION_GREATER_EQUAL "13.1")
   set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 endif()
 
+endif()
+
 # update/define the compilation flags.
-IF(WIN32)
+IF(WIN32 AND AMGX_BACKEND STREQUAL "CUDA")
   set(CMAKE_C_FLAGS                "/DWIN32 /D_WINDOWS /W3 /bigobj" CACHE STRING "" FORCE)
   set(CMAKE_C_FLAGS_DEBUG          "/D_DEBUG /Zl /Zi /Ob0 /Od /RTC1" CACHE STRING "" FORCE)
   set(CMAKE_C_FLAGS_MINSIZEREL     "/D_DEBUG /Zl /Zi /Ob0 /Od /RTC1" CACHE STRING "" FORCE)
@@ -87,7 +144,7 @@ IF(WIN32)
   set(CMAKE_CXX_FLAGS_MINSIZEREL     "/D_DEBUG /Zl /Zi /Ob0 /Od /RTC1" CACHE STRING "" FORCE)
   set(CMAKE_CXX_FLAGS_RELEASE        "/MT /O2 /Ob2 /DNDEBUG" CACHE STRING "Force flags. /Zl is used to remove deps" FORCE)
   set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "/MT /O2 /Ob2 /DNDEBUG" CACHE STRING "Force flags. /Zl is used to remove deps" FORCE)
-ENDIF(WIN32)
+ENDIF()
 
 # disabling specific warnings
 if(CMAKE_COMPILER_IS_GNUCXX)
@@ -162,7 +219,7 @@ endif (CMAKE_NO_MPI)
 message ("This is a MPI build:" ${MPI_FOUND})
 
 # Enable NVTX ranges on Linux
-if(NOT WIN32)
+if(NOT WIN32 AND AMGX_BACKEND STREQUAL "CUDA")
   set(NVTXRANGE_FLAG -DNVTX_RANGES)
 endif()
 
@@ -200,16 +257,17 @@ endif(AMGX_keep_intermediate)
 
 # Windows/linux specific settings for C
 GET_FILENAME_COMPONENT(CMAKE_C_COMPILER_NAME "${CMAKE_C_COMPILER}" NAME)
-IF(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+IF(WIN32)
     set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
-ELSE(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+ELSE()
     set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -rdynamic -fPIC -fvisibility=default)
-ENDIF(CMAKE_C_COMPILER_NAME MATCHES cl AND NOT CMAKE_C_COMPILER_NAME MATCHES clang)
+ENDIF()
 
 # VS: include object files in target property SOURCES
 # otherwise a workaround for extracting ${obj_all} is necessary below
 set(CUDA_ATTACH_VS_BUILD_RULE_TO_CUDA_FILE OFF)
 
+if(AMGX_BACKEND STREQUAL "CUDA")
 IF(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL 13.0.0)
 
   SET(CUDA_ALLOW_ARCH "70;75;80;86;89;90;100;120")
@@ -234,7 +292,17 @@ string(REPLACE ";" " " CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS} -Xcompiler ${CMAKE_CXX_FLAGS})
 set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS} -DTHRUST_CUB_WRAPPED_NAMESPACE=amgx)
 
+endif()
+
+if(AMGX_BACKEND STREQUAL "HIP")
+  # LANGUAGE is directory scoped: object libraries are declared here, not in src/.
+  file(GLOB_RECURSE amgx_hip_translation_units "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cu")
+  amgx_hip_sources(${amgx_hip_translation_units})
+endif()
 add_library(amgx_libs OBJECT "")
+if(AMGX_BACKEND STREQUAL "HIP")
+  target_link_libraries(amgx_libs PUBLIC amgx_hip)
+endif()
 
 add_subdirectory("src")
 
@@ -250,19 +318,26 @@ target_link_libraries(amgx amgx_libs)
 add_library(amgxsh SHARED $<TARGET_OBJECTS:amgx_libs>)  # shared lib
 target_link_libraries(amgxsh amgx_libs)
 
-set_target_properties(amgx PROPERTIES LINKER_LANGUAGE CUDA)
-set_target_properties(amgxsh PROPERTIES LINKER_LANGUAGE CUDA)
+if(AMGX_BACKEND STREQUAL "CUDA")
+  set_target_properties(amgx amgxsh PROPERTIES LINKER_LANGUAGE CUDA)
+else()
+  set_target_properties(amgx amgxsh PROPERTIES LINKER_LANGUAGE CXX)
+  set_target_properties(amgxsh PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+endif()
 
 target_compile_options(amgx PUBLIC $<$<COMPILE_LANGUAGE:CUDA>: ${CUDA_NVCC_FLAGS} >)
 target_compile_options(amgxsh PUBLIC $<$<COMPILE_LANGUAGE:CUDA>: ${CUDA_NVCC_FLAGS} >)
 
-IF (WIN32)
+if(AMGX_BACKEND STREQUAL "HIP")
+  target_link_libraries(amgx amgx_hip)
+  target_link_libraries(amgxsh amgx_hip)
+ELSEIF (WIN32)
   target_link_libraries(amgx CUDA::cublas CUDA::cusparse CUDA::cusolver)
   target_link_libraries(amgxsh CUDA::cublas CUDA::cusparse CUDA::cusolver)
-ELSE (WIN32)
+ELSE()
   target_link_libraries(amgx CUDA::cublas CUDA::cusparse CUDA::cusolver m pthread)
   target_link_libraries(amgxsh CUDA::cublas CUDA::cusparse CUDA::cusolver m pthread)
-ENDIF(WIN32)
+ENDIF()
 
 if(MPI_FOUND)
     target_link_libraries(amgx   MPI::MPI_CXX)

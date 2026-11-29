@@ -1,0 +1,24 @@
+AMGX version 2.5.0
+Built on Nov 30 2026, 00:53:53
+Compiled with CUDA Runtime 13.0, using CUDA driver 13.0
+Reading data...
+RHS vector was not found. Using RHS b=[1,…,1]^T
+Solution vector was not found. Setting initial solution to x=[0,…,0]^T
+Finished reading
+Matrix A is scalar and has 32768 rows
+Thrust failure: parallel_for failed: cudaErrorInvalidDeviceFunction: invalid device function
+File and line number are not available for this exception.
+Caught amgx exception: Error, setup must be called before calling solve
+ at: /tmp/amgx-wt-3/src/solvers/solver.cu:594
+Stack trace:
+ /tmp/amgx-cuda-build/libamgxsh.so : amgx::Solver<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >::solve(amgx::Vector<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >&, amgx::Vector<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >&, bool)+0x724
+ /tmp/amgx-cuda-build/libamgxsh.so : amgx::Solver<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >::solve_no_throw(amgx::Vector<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >&, amgx::Vector<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >&, amgx::AMGX_STATUS&, bool)+0x9c
+ /tmp/amgx-cuda-build/libamgxsh.so : amgx::AMG_Solver<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >::solve(amgx::Vector<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >&, amgx::Vector<amgx::TemplateConfig<(AMGX_MemorySpace)1, (AMGX_VecPrecision)0, (AMGX_MatPrecision)0, (AMGX_IndPrecision)2> >&, amgx::AMGX_STATUS&, bool)+0x80
+ /tmp/amgx-cuda-build/libamgxsh.so : ()+0x150b5a4
+ /tmp/amgx-cuda-build/libamgxsh.so : AMGX_solver_solve()+0x38c
+ /tmp/amgx-cuda-build/examples/amgx_capi : ()+0x1bac
+ /lib/aarch64-linux-gnu/libc.so.6 : ()+0x284c4
+ /lib/aarch64-linux-gnu/libc.so.6 : __libc_start_main()+0x98
+ /tmp/amgx-cuda-build/examples/amgx_capi : ()+0x21b0
+
+***Solver Failed

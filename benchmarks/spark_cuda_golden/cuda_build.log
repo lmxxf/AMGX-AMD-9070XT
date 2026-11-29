@@ -1,0 +1,446 @@
+ninja: Entering directory `/tmp/amgx-cuda-build'
+[1/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/dummy.cu.o
+[2/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/adaptive.cu.o
+[3/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/coarse_A_generator.cu.o
+[4/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/parallel_greedy_selector.cu.o
+[5/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/serial_greedy.cu.o
+[6/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu.o
+[7/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu.o
+[8/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/agg_selector.cu.o
+[9/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu.o
+[10/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/multi_pairwise.cu.o
+[11/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/size2_selector.cu.o
+[12/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amg_signal.cu.o
+[13/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/size4_selector.cu.o
+[14/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amg_config.cu.o
+[15/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_c_common.cu.o
+[16/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_cusolverDn.cu.o
+[17/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/size8_selector.cu.o
+[18/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amg.cu.o
+[19/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/geo_selector.cu.o
+[20/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_cublas.cu.o
+[21/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_timer.cu.o
+[22/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amg_eigensolver.cu.o
+[23/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/api_version.cu.o
+[24/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amg_level.cu.o
+[25/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/auxdata.cu.o
+[26/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_lapack.cu.o
+[27/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amg_solver.cu.o
+[28/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_types/io.cu.o
+[29/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_eig_c.cu.o
+/tmp/amgx-wt-3/src/amgx_eig_c.cu: In function ‘AMGX_RC AMGX_eigensolver_destroy(AMGX_eigensolver_handle)’:
+/tmp/amgx-wt-3/src/amgx_eig_c.cu:307:35: warning: statement will never be executed [-Wswitch-unreachable]
+  307 |                     cudaCheckError();
+      |                     ~~~~~~~~~~~~~~^~
+[30/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/interpolators/common.cu.o
+[31/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/interpolators/interpolator.cu.o
+[32/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/aggregation/aggregation_amg_level.cu.o
+[33/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/interpolators/distance1.cu.o
+[34/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/interpolators/distance2.cu.o
+[35/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/aggressive_hmis.cu.o
+[36/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/dummy_selector.cu.o
+[37/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/aggressive_pmis.cu.o
+[38/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/interpolators/multipass.cu.o
+[39/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/classical_amg_level.cu.o
+[40/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_c.cu.o
+[41/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/amgx_cusparse.cu.o
+/tmp/amgx-wt-3/src/amgx_cusparse.cu: In static member function ‘static void amgx::Cusparse::bsrxmv_internal(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const float*, cusparseMatDescr_t, const float*, const int*, const int*, const int*, const int*, int, const float*, const float*, float*)’:
+/tmp/amgx-wt-3/src/amgx_cusparse.cu:1314:26: warning: ‘cusparseStatus_t cusparseSbsrxmv(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const float*, cusparseMatDescr_t, const float*, const int*, const int*, const int*, const int*, int, const float*, const float*, float*)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+ 1314 |             cusparseCheckError(cusparseSbsrxmv(handle, dir, trans, sizeOfMask, mb, nb, nnzb, alpha, descr, bsrVal, bsrMaskPtr, bsrRowPtr, bsrEndPtr, bsrColInd, blockDim, x, beta, y));
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda/bin/../targets/sbsa-linux/include/cusparse.h:682:1: note: declared here
+  682 | cusparseSbsrxmv(cusparseHandle_t         handle,
+      | ^~~~~~~~~~~~~~~
+/tmp/amgx-wt-3/src/amgx_cusparse.cu: In static member function ‘static void amgx::Cusparse::bsrxmv_internal(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const double*, cusparseMatDescr_t, const double*, const int*, const int*, const int*, const int*, int, const double*, const double*, double*)’:
+/tmp/amgx-wt-3/src/amgx_cusparse.cu:1373:26: warning: ‘cusparseStatus_t cusparseDbsrxmv(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const double*, cusparseMatDescr_t, const double*, const int*, const int*, const int*, const int*, int, const double*, const double*, double*)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+ 1373 |             cusparseCheckError(cusparseDbsrxmv(handle, dir, trans, sizeOfMask, mb, nb, nnzb, alpha, descr, bsrVal, bsrMaskPtr, bsrRowPtr, bsrEndPtr, bsrColInd, blockDim, x, beta, y));
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda/bin/../targets/sbsa-linux/include/cusparse.h:703:1: note: declared here
+  703 | cusparseDbsrxmv(cusparseHandle_t         handle,
+      | ^~~~~~~~~~~~~~~
+/tmp/amgx-wt-3/src/amgx_cusparse.cu: In static member function ‘static void amgx::Cusparse::bsrxmv_internal(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const cuComplex*, cusparseMatDescr_t, const cuComplex*, const int*, const int*, const int*, const int*, int, const cuComplex*, const cuComplex*, cuComplex*)’:
+/tmp/amgx-wt-3/src/amgx_cusparse.cu:1507:26: warning: ‘cusparseStatus_t cusparseCbsrxmv(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const cuComplex*, cusparseMatDescr_t, const cuComplex*, const int*, const int*, const int*, const int*, int, const cuComplex*, const cuComplex*, cuComplex*)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+ 1507 |             cusparseCheckError(cusparseCbsrxmv(handle, dir, trans, sizeOfMask, mb, nb, nnzb, alpha, descr, bsrVal, bsrMaskPtr, bsrRowPtr, bsrEndPtr, bsrColInd, blockDim, x, beta, y));
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda/bin/../targets/sbsa-linux/include/cusparse.h:724:1: note: declared here
+  724 | cusparseCbsrxmv(cusparseHandle_t         handle,
+      | ^~~~~~~~~~~~~~~
+/tmp/amgx-wt-3/src/amgx_cusparse.cu: In static member function ‘static void amgx::Cusparse::bsrxmv_internal(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const cuDoubleComplex*, cusparseMatDescr_t, const cuDoubleComplex*, const int*, const int*, const int*, const int*, int, const cuDoubleComplex*, const cuDoubleComplex*, cuDoubleComplex*)’:
+/tmp/amgx-wt-3/src/amgx_cusparse.cu:1566:26: warning: ‘cusparseStatus_t cusparseZbsrxmv(cusparseHandle_t, cusparseDirection_t, cusparseOperation_t, int, int, int, int, const cuDoubleComplex*, cusparseMatDescr_t, const cuDoubleComplex*, const int*, const int*, const int*, const int*, int, const cuDoubleComplex*, const cuDoubleComplex*, cuDoubleComplex*)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+ 1566 |             cusparseCheckError(cusparseZbsrxmv(handle, dir, trans, sizeOfMask, mb, nb, nnzb, alpha, descr, bsrVal, bsrMaskPtr, bsrRowPtr, bsrEndPtr, bsrColInd, blockDim, x, beta, y));
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda/bin/../targets/sbsa-linux/include/cusparse.h:745:1: note: declared here
+  745 | cusparseZbsrxmv(cusparseHandle_t         handle,
+      | ^~~~~~~~~~~~~~~
+[42/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/hmis.cu.o
+[43/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/cr.cu.o
+[44/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/rs.cu.o
+[45/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/pmis.cu.o
+[46/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/blas.cu.o
+[47/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/strength/strength.cu.o
+[48/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/convergence/absolute.cu.o
+[49/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/strength/affinity.cu.o
+[50/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/convergence/combined_rel_ini_abs.cu.o
+[51/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/convergence/relative_ini.cu.o
+[52/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/convergence/relative_max.cu.o
+[53/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/strength/strength_base.cu.o
+[54/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/convergence/convergence.cu.o
+[55/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/classical/selectors/selector.cu.o
+[56/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/cg_cycle.cu.o
+[57/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/cg_flex_cycle.cu.o
+[58/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/f_cycle.cu.o
+[59/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/device_properties.cu.o
+[60/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/convergence_analysis.cu.o
+[61/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/cycle.cu.o
+[62/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/w_cycle.cu.o
+[63/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/v_cycle.cu.o
+[64/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/core.cu.o
+[65/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/determinism_checker.cu.o
+[66/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/comms_mpi_gpudirect.cu.o
+[67/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/cycles/fixed_cycle.cu.o
+[68/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/csr_multiply_detail.cu.o
+[69/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/distributed_comms.cu.o
+[70/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/comms_visitors4.cu.o
+[71/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/comms_visitors3.cu.o
+[72/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/csr_multiply.cu.o
+[73/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/comms_visitors2.cu.o
+[74/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/comms_mpi_hostbuffer_stream.cu.o
+[75/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/arnoldi_eigensolver.cu.o
+[76/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/eigensolvers.cu.o
+[77/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/distributed_io.cu.o
+[78/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/comms_visitors1.cu.o
+[79/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/jacobi_davidson_eigensolver.cu.o
+[80/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/eigenvector_solver.cu.o
+[81/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/lanczos_eigensolver.cu.o
+[82/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/lobpcg_eigensolver.cu.o
+[83/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/eigensolver.cu.o
+[84/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/multivector_operations.cu.o
+[85/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/error.cu.o
+[86/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/single_iteration_eigensolver.cu.o
+[87/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/subspace_iteration_eigensolver.cu.o
+[88/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/eigensolvers/qr.cu.o
+[89/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/energymin/interpolators/em_interpolator.cu.o
+[90/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/global_thread_handle.cu.o
+[91/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/energymin/selectors/em_selector.cu.o
+[92/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/energymin/energymin_amg_level.cu.o
+[93/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/hash_workspace.cu.o
+[94/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/gaussian_elimination.cu.o
+[95/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/energymin/interpolators/em.cu.o
+[96/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/coloring_utils.cu.o
+[97/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/distributed_arranger.cu.o
+[98/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/locally_downwind.cu.o
+[99/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/greedy_min_max_2ring.cu.o
+[100/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/min_max.cu.o
+[101/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/min_max_2ring.cu.o
+[102/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/matrix_coloring.cu.o
+[103/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_analysis.cu.o
+[104/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/memory_info.cu.o
+[105/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/round_robin.cu.o
+[106/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/misc.cu.o
+[107/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/parallel_greedy.cu.o
+[108/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/multi_hash.cu.o
+[109/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/uniform.cu.o
+[110/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/serial_greedy_bfs.cu.o
+[111/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/operators/deflated_multiply_operator.cu.o
+[112/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix.cu.o
+[113/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/operators/pagerank_operator.cu.o
+[114/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/operators/shifted_operator.cu.o
+[115/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/profile.cu.o
+[116/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/operators/solve_operator.cu.o
+[117/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/multiply.cu.o
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4Ii6float2S1_Li128ELb0EEEvPKT_S4_S4_PKT0_PKT1_PS8_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4Ii6float2S1_Li128ELb1EEEvPKT_S4_S4_PKT0_PKT1_PS8_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4Ii6float27double2Li128ELb0EEEvPKT_S5_S5_PKT0_PKT1_PS9_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4Ii6float27double2Li128ELb1EEEvPKT_S5_S5_PKT0_PKT1_PS9_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4Ii7double2S1_Li128ELb0EEEvPKT_S4_S4_PKT0_PKT1_PS8_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4Ii7double2S1_Li128ELb1EEEvPKT_S4_S4_PKT0_PKT1_PS8_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4IiffLi128ELb0EEEvPKT_S3_S3_PKT0_PKT1_PS7_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4IiffLi128ELb1EEEvPKT_S3_S3_PKT0_PKT1_PS7_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4IifdLi128ELb0EEEvPKT_S3_S3_PKT0_PKT1_PS7_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4IifdLi128ELb1EEEvPKT_S3_S3_PKT0_PKT1_PS7_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4IiddLi128ELb0EEEvPKT_S3_S3_PKT0_PKT1_PS7_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx37blockDiaCsrMultiplyKernelDiaProps_4x4IiddLi128ELb1EEEvPKT_S3_S3_PKT0_PKT1_PS7_ii is out of range. .minnctapersm will be ignored
+[118/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/resources.cu.o
+[119/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_io.cu.o
+[120/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/operators/solver_operator.cu.o
+[121/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/scalers/diagonal_symmetric.cu.o
+[122/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/algebraic_multigrid_solver.cu.o
+[123/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/scalers/scaler.cu.o
+[124/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/bicgstab_solver.cu.o
+[125/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/readers.cu.o
+[126/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/scalers/binormalization.cu.o
+[127/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/scalers/nbinormalization.cu.o
+[128/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/cg_solver.cu.o
+[129/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/cheb_solver.cu.o
+[130/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/chebyshev_poly.cu.o
+[131/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/matrix_coloring/greedy_recolor.cu.o
+[132/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/cf_jacobi_solver.cu.o
+[133/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/dummy_solver.cu.o
+[134/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/dense_lu_solver.cu.o
+[135/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/block_jacobi_solver.cu.o
+[136/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/fgmres_solver.cu.o
+[137/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/gauss_seidel_solver.cu.o
+[138/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/idr_solver.cu.o
+[139/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/norm.cu.o
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumE6float2fNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumE7double2dNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumEffNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumEffNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumEddNS0_16square_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi32ELi1024ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi31ELi992ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi30ELi960ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi29ELi928ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi28ELi896ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi27ELi864ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi26ELi832ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi25ELi800ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi16ELi1024ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi15ELi960ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi14ELi896ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi13ELi832ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi10ELi960ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi9ELi864ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi8ELi1024ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi7ELi896ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi6ELi960ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi5ELi960ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi4ELi1024ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi3ELi960ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi2ELi1024ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx17strided_reduction17strided_reductionILi1ELi1024ELi32ELi16ENS0_6op_sumEddNS0_14fabs_transformEEEvPKT4_iPT5_T6_T3_ is out of range. .minnctapersm will be ignored
+[140/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/idrmsync_solver.cu.o
+[141/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/fixcolor_gauss_seidel_solver.cu.o
+[142/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/jacobi_l1_solver.cu.o
+[143/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/gmres_solver.cu.o
+[144/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/kaczmarz_solver.cu.o
+[145/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/pbicgstab_solver.cu.o
+[146/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/pcgf_solver.cu.o
+[147/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/pcg_solver.cu.o
+[148/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/kpz_polynomial_solver.cu.o
+[149/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/multicolor_gauss_seidel_solver.cu.o
+[150/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/multicolor_ilu_solver.cu.o
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver27LU_backward_4x4_kernel_warpIiffLi128ELb0EEEvPKT_S4_S4_S4_PKT0_PKT1_PS8_SB_PKiiiiS8_b is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver27LU_backward_4x4_kernel_warpIiffLi128ELb1EEEvPKT_S4_S4_S4_PKT0_PKT1_PS8_SB_PKiiiiS8_b is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiffLi128ELi4ELb0ELb0EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiffLi128ELi4ELb0ELb1EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiffLi128ELi4ELb1ELb0EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiffLi128ELi4ELb1ELb1EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver27LU_backward_4x4_kernel_warpIifdLi128ELb0EEEvPKT_S4_S4_S4_PKT0_PKT1_PS8_SB_PKiiiiS8_b is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver27LU_backward_4x4_kernel_warpIifdLi128ELb1EEEvPKT_S4_S4_S4_PKT0_PKT1_PS8_SB_PKiiiiS8_b is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIifdLi128ELi4ELb0ELb0EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIifdLi128ELi4ELb0ELb1EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIifdLi128ELi4ELb1ELb0EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIifdLi128ELi4ELb1ELb1EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver27LU_backward_4x4_kernel_warpIiddLi128ELb0EEEvPKT_S4_S4_S4_PKT0_PKT1_PS8_SB_PKiiiiS8_b is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver27LU_backward_4x4_kernel_warpIiddLi128ELb1EEEvPKT_S4_S4_S4_PKT0_PKT1_PS8_SB_PKiiiiS8_b is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiddLi128ELi4ELb0ELb0EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiddLi128ELi4ELb0ELb1EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiddLi128ELi4ELb1ELb0EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx21multicolor_ilu_solver26LU_forward_4x4_kernel_warpIiddLi128ELi4ELb1ELb1EEEvPKT_S4_S4_PKT0_S4_S4_S7_S4_PKT1_SA_PS8_PKiiib is out of range. .minnctapersm will be ignored
+[151/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/user_solver.cu.o
+[152/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/test_utils.cu.o
+[153/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/sort.cu.o
+[154/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/version.cu.o
+[155/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/multicolor_dilu_solver.cu.o
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver21DILU_setup_1x1_kernelIffLi8ELi128ELi32EEEvPKiS3_S3_PKT_PS4_S3_S3_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver39DILU_backward_4x4_kernel_row_major_vec4IfffLi128EEEvPKiS3_PKT_PT0_T1_S3_S3_S6_PKS7_S8_iiNS_12ColoringTypeEi is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi10ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi8ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi5ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi4ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi3ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi2ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfffLi1ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver21DILU_setup_1x1_kernelIfdLi8ELi128ELi32EEEvPKiS3_S3_PKT_PS4_S3_S3_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver39DILU_backward_4x4_kernel_row_major_vec4IfddLi128EEEvPKiS3_PKT_PT0_T1_S3_S3_S6_PKS7_S8_iiNS_12ColoringTypeEi is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi10ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi8ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi5ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi4ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi3ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi2ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIfddLi1ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver21DILU_setup_1x1_kernelIddLi8ELi128ELi32EEEvPKiS3_S3_PKT_PS4_S3_S3_ii is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver39DILU_backward_4x4_kernel_row_major_vec4IdddLi128EEEvPKiS3_PKT_PT0_T1_S3_S3_S6_PKS7_S8_iiNS_12ColoringTypeEi is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi10ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi8ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi5ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi4ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi3ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi2ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4amgx22multicolor_dilu_solver29DILU_backward_NxN_kernel_skipIdddLi1ELi128EEEvPT0_T1_PKiPKS2_S3_i is out of range. .minnctapersm will be ignored
+[156/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/thread_manager.cu.o
+[157/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/polynomial_solver.cu.o
+[158/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/testframework.cu.o
+[159/180] Running utility command for copy_configs
+[160/180] Building C object examples/CMakeFiles/amgx_capi.dir/amgx_capi.c.o
+[161/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/unit_test.cu.o
+[162/180] Building CUDA object src/CMakeFiles/amgx_tests_libs.dir/testframework.cu.o
+[163/180] Building C object examples/eigen_examples/CMakeFiles/eigensolver.dir/eigensolver.c.o
+[164/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/distributed/distributed_manager.cu.o
+[165/180] Building CUDA object src/CMakeFiles/amgx_tests_libs.dir/test_utils.cu.o
+[166/180] Building CUDA object src/CMakeFiles/amgx_tests_libs.dir/unit_test.cu.o
+[167/180] Building CUDA object src/CMakeFiles/amgx_tests_launcher.dir/utest.cu.o
+[168/180] Building CUDA object examples/CMakeFiles/generate_poisson.dir/generate_poisson.cu.o
+[169/180] Building CUDA object examples/CMakeFiles/generate_poisson7_dist_renum.dir/generate_poisson7_dist_renum.cu.o
+[170/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/truncate.cu.o
+[171/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/solvers/solver.cu.o
+[172/180] Building CUDA object CMakeFiles/amgx_libs.dir/src/transpose.cu.o
+[173/180] Linking CUDA static library libamgx.a
+[174/180] Linking CUDA static library src/libamgx_tests_library.a
+[175/180] Linking CUDA executable examples/generate_poisson7_dist_renum
+[176/180] Linking CUDA executable examples/generate_poisson
+[177/180] Linking CUDA shared library libamgxsh.so
+[178/180] Linking C executable examples/eigen_examples/eigensolver
+[179/180] Linking C executable examples/amgx_capi
+[180/180] Linking CUDA executable src/amgx_tests_launcher

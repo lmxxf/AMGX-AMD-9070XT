@@ -1,0 +1,1236 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.41
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/AMGX-Lab/probe-build
+Change Dir: 'D:/AMGX-Lab/probe-build'
+
+Run Build Command(s): C:/Strata-Lab/Strata/.venv/Scripts/ninja.exe -v
+[1/4] C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\probe_main.dir\main.cpp.obj.rsp -MD -MT CMakeFiles/probe_main.dir/main.cpp.obj -MF CMakeFiles\probe_main.dir\main.cpp.obj.d -o CMakeFiles/probe_main.dir/main.cpp.obj -c D:/AMGX-Lab/probe/main.cpp
+[2/4] C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\probe.dir\probe.cu.obj.rsp -MD -MT CMakeFiles/probe.dir/probe.cu.obj -MF CMakeFiles\probe.dir\probe.cu.obj.d -o CMakeFiles/probe.dir/probe.cu.obj -c D:/AMGX-Lab/probe/probe.cu
+D:/AMGX-Lab/probe/probe.cu:6:23: warning: __declspec attribute 'dllexport' is not supported [-Wignored-attributes]
+    6 | extern "C" __declspec(dllexport) int probe() {
+      |                       ^~~~~~~~~
+D:/AMGX-Lab/probe/probe.cu:10:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   10 |   int *p = nullptr; hipMalloc(&p, sizeof(int));
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+D:/AMGX-Lab/probe/probe.cu:11:26: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   11 |   increment<<<1,1>>>(p); hipFree(p);
+      |                          ^~~~~~~~~~
+3 warnings generated when compiling for gfx1201.
+D:/AMGX-Lab/probe/probe.cu:10:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   10 |   int *p = nullptr; hipMalloc(&p, sizeof(int));
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+D:/AMGX-Lab/probe/probe.cu:11:26: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   11 |   increment<<<1,1>>>(p); hipFree(p);
+      |                          ^~~~~~~~~~
+2 warnings generated when compiling for host.
+[3/4] C:\WINDOWS\system32\cmd.exe /C "C:\Strata-Lab\Strata\.venv\Lib\site-packages\cmake\data\bin\cmake.exe -E __create_def D:\AMGX-Lab\probe-build\CMakeFiles\probe.dir\.\exports.def D:\AMGX-Lab\probe-build\CMakeFiles\probe.dir\.\exports.def.objs --nm=C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\llvm-nm.exe && C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe -nostartfiles -nostdlib -O3 -DNDEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrt  -shared -fuse-ld=lld -Xlinker /DEF:CMakeFiles\probe.dir\.\exports.def -o probe.dll  -Xlinker /MANIFEST:EMBED -Xlinker /implib:probe.lib -Xlinker /pdb:probe.pdb -Xlinker /version:0.0 @CMakeFiles\probe.rsp  && cd ."
+[4/4] C:\WINDOWS\system32\cmd.exe /C "cd . && C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe -nostartfiles -nostdlib -O3 -DNDEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrt -Xlinker /subsystem:console -fuse-ld=lld @CMakeFiles\probe_main.rsp -o probe_main.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:probe_main.lib -Xlinker /pdb:probe_main.pdb -Xlinker /version:0.0   && cd ."
+
+Non-MPI build has been forced
+This is a MPI build:false
+-- Configuring done (0.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: D:/AMGX-Lab/hip-build
+[1/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/agg_selector.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/selectors/agg_selector.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\selectors\agg_selector.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/selectors/agg_selector.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\selectors\agg_selector.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/selectors/agg_selector.cu.obj -c D:/AMGX-Lab/source/src/aggregation/selectors/agg_selector.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/agg_selector.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/agg_selector.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/agg_selector.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/agg_selector.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/agg_selector.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[2/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/coarse_A_generator.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/coarse_A_generator.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\coarse_A_generator.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/coarse_A_generator.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\coarse_A_generator.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/coarse_A_generator.cu.obj -c D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/coarse_A_generator.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[3/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/dummy.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/selectors/dummy.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\selectors\dummy.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/selectors/dummy.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\selectors\dummy.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/selectors/dummy.cu.obj -c D:/AMGX-Lab/source/src/aggregation/selectors/dummy.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/dummy.cu:9:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/dummy.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/dummy.cu:9:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/dummy.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/dummy.cu:9:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/dummy.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/dummy.cu:9:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/dummy.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/dummy.cu:9:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/dummy.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[4/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\low_deg_coarse_A_generator.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\low_deg_coarse_A_generator.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu.obj -c D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/low_deg_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/low_deg_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/low_deg_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/low_deg_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/low_deg_coarse_A_generator.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/low_deg_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[5/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/aggregation_amg_level.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/aggregation_amg_level.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\aggregation_amg_level.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/aggregation_amg_level.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\aggregation_amg_level.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/aggregation_amg_level.cu.obj -c D:/AMGX-Lab/source/src/aggregation/aggregation_amg_level.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/aggregation_amg_level.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/aggregation_amg_level.h:16:
+In file included from D:/AMGX-Lab/source/src/../include\basic_types.h:24:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/tuple.h:316:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/tuple.inl:21:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/aggregation_amg_level.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/aggregation_amg_level.h:16:
+In file included from D:/AMGX-Lab/source/src/../include\basic_types.h:37:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:8:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/device_allocator.h:26:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/device_ptr.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/memory.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/reference.h:36:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/adl/assign_value.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/assign_value.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/copy.h:79:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/internal/copy_cross_system.h:48:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/temporary_array.h:47:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/aggregation_amg_level.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/aggregation_amg_level.h:16:
+In file included from D:/AMGX-Lab/source/src/../include\basic_types.h:37:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:8:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/device_allocator.h:26:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/device_ptr.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/memory.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/reference.h:36:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/adl/assign_value.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/assign_value.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/copy.h:79:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/internal/copy_cross_system.h:48:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/temporary_array.h:47:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/aggregation_amg_level.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/aggregation_amg_level.h:16:
+In file included from D:/AMGX-Lab/source/src/../include\basic_types.h:37:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:8:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/device_allocator.h:26:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/device_ptr.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/memory.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/reference.h:36:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/adl/assign_value.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/assign_value.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/copy.h:79:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/hip/detail/internal/copy_cross_system.h:48:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/temporary_array.h:47:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/aggregation_amg_level.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/aggregation_amg_level.h:16:
+In file included from D:/AMGX-Lab/source/src/../include\basic_types.h:37:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[6/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/selectors/adaptive.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/selectors/adaptive.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\selectors\adaptive.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/selectors/adaptive.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\selectors\adaptive.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/selectors/adaptive.cu.obj -c D:/AMGX-Lab/source/src/aggregation/selectors/adaptive.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/adaptive.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/adaptive.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/adaptive.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/adaptive.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/adaptive.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/adaptive.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/adaptive.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/adaptive.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/selectors/adaptive.cu:5:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/adaptive.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/selectors/agg_selector.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[7/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\thrust_coarse_A_generator.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\thrust_coarse_A_generator.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu.obj -c D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/thrust_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/thrust_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/thrust_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/thrust_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/thrust_coarse_A_generator.cu:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/thrust_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+[8/173] Building CXX object CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu.obj
+FAILED: [code=1] CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu.obj 
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\lib\llvm\bin\clang++.exe @CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\hybrid_coarse_A_generator.cu.obj.rsp -MD -MT CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu.obj -MF CMakeFiles\amgx_libs.dir\src\aggregation\coarseAgenerators\hybrid_coarse_A_generator.cu.obj.d -o CMakeFiles/amgx_libs.dir/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu.obj -c D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu:11:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/hybrid_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:29:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/allocator_traits.h:34:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:27: error: no member named 'thrust' in the global namespace
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                         ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/type_traits.h:276:54: error: expected ';' after alias declaration
+  276 |   using type = typename ::thrust::detail::larger_type<T1, T2>::type;
+      |                                                      ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu:11:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/hybrid_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:9: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |         ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu:11:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/hybrid_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:17: error: unknown template name 'tuple_element'
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:37: error: 'thrust' is not a class, namespace, or enumeration
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                     ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:157:1: note: 'thrust' declared here
+  157 | THRUST_NAMESPACE_BEGIN
+      | ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/config/namespace.h:256:13: note: expanded from macro 'THRUST_NAMESPACE_BEGIN'
+  256 |   namespace thrust             \
+      |             ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu:11:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/hybrid_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:51:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/host_vector.h:34:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/vector_base.h:35:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.h:195:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/contiguous_storage.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.h:38:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/allocator/copy_construct_range.inl:30:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.h:65:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/copy.inl:22:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.h:44:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/system/detail/generic/copy.inl:28:
+In file included from C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/detail/internal_functional.h:38:
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:177:51: error: 'Ts' does not refer to a value
+  177 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:172:31: note: declared here
+  172 | template <size_t Id, class... Ts>
+      |                               ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:9: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |       ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:17: error: unknown template name 'tuple_element'
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                 ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:37: error: no member named 'thrust' in the global namespace
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                   ~~^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:202:51: error: 'Ts' does not refer to a value
+  202 |     : ::thrust::tuple_element<Id, ::thrust::tuple<Ts...>>
+      |                                                   ^
+C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\include\thrust/iterator/detail/tuple_of_iterator_references.h:197:31: note: declared here
+  197 | template <size_t Id, class... Ts>
+      |                               ^
+In file included from D:/AMGX-Lab/source/src/aggregation/coarseAgenerators/hybrid_coarse_A_generator.cu:11:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/hybrid_coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\aggregation/coarseAgenerators/coarse_A_generator.h:7:
+In file included from D:/AMGX-Lab/source/src/../include\getvalue.h:6:
+In file included from D:/AMGX-Lab/source/src/../include\types.h:8:
+In file included from D:/AMGX-Lab/source/src/../include\vector.h:54:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/array1d.h:13:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/memory.h:29:
+In file included from D:/AMGX-Lab/source/src/../include\cusp/detail/memory.inl:11:
+In file included from D:/AMGX-Lab/source/src/../include\vector_thrust_allocator.h:17:
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:193:20: error: unknown type name 'cudaStream_t'
+  193 | void setMainStream(cudaStream_t stream);
+      |                    ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:195:38: error: unknown type name 'cudaStream_t'
+  195 | void setStream(_thread_id thread_id, cudaStream_t stream);
+      |                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:198:1: error: unknown type name 'cudaStream_t'
+  198 | cudaStream_t getStream();
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:204:1: error: unknown type name 'cudaError_t'
+  204 | cudaError_t cudaMallocHost(void **ptr, size_t size);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:205:1: error: unknown type name 'cudaError_t'
+  205 | cudaError_t cudaFreeHost(void *ptr);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:1: error: unknown type name 'cudaError_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:207:54: error: unknown type name 'cudaStream_t'
+  207 | cudaError_t cudaMallocAsync(void **ptr, size_t size, cudaStream_t stream = 0);
+      |                                                      ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:1: error: unknown type name 'cudaError_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      | ^
+D:/AMGX-Lab/source/src/../include\global_thread_handle.h:208:38: error: unknown type name 'cudaStream_t'
+  208 | cudaError_t cudaFreeAsync(void *ptr, cudaStream_t stream = 0);
+      |                                      ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated when compiling for gfx1201.
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/tmp/amgx-wt-3/scripts/remote_build_9070xt.py", line 85, in <module>
+    main()
+  File "/tmp/amgx-wt-3/scripts/remote_build_9070xt.py", line 82, in main
+    run('ssh', a.host, f'cmd /c "cd /d {base} && tar -xf sync.tar && build.cmd"')
+  File "/tmp/amgx-wt-3/scripts/remote_build_9070xt.py", line 44, in run
+    subprocess.run(args, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('ssh', 'amd9070', 'cmd /c "cd /d D:\\AMGX-Lab && tar -xf sync.tar && build.cmd"')' returned non-zero exit status 1.

@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include "matrix.h"
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 #include "cuda_runtime.h"
+#endif
 #include "stdio.h"
 #include "multiply.h"
 #include "thrust/fill.h"

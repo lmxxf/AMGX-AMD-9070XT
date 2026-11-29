@@ -21,7 +21,11 @@
 #include <sstream>
 #include <fstream>
 #include <assert.h>
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 #include "cuda_runtime.h"
+#endif
 #include "reorder_partition.h"
 
 #include "amgx_types/util.h"

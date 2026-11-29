@@ -13,7 +13,11 @@
 #endif
 
 #ifdef NVTX_RANGES
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 #include <nvtx3/nvToolsExt.h>
+#endif
 #endif
 
 #include <vector>

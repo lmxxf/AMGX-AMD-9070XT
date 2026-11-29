@@ -14,7 +14,11 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#else
 #include <cuda.h>
+#endif
 
 #if !defined(__APPLE__)
 #include <malloc.h>

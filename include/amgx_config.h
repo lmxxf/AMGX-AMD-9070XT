@@ -5,6 +5,10 @@
 #ifndef __AMGX_CONFIG_H_INCLUDE__
 #define __AMGX_CONFIG_H_INCLUDE__
 
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#include "amgx_hip_compat.h"
+#endif
+
 /* WARNING: Always use enums, do NOT use knowledge about the formulas
             for AMGX_Mode because it might change in the future.   */
 

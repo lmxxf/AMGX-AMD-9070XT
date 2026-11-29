@@ -163,22 +163,23 @@ struct GeneratePlaneRotation<ValueType, true>
         PodTypeB adx = types::util<ValueType>::abs(dx);
         PodTypeB ady = types::util<ValueType>::abs(dy);
 
-        if (isCloseToZero(dx + dy))
+        // Unitary complex Givens rotation [c s; -conj(s) c]. The
+        // phase of dx and dy is essential; magnitudes alone do not annihilate dy.
+        if (ady == PodTypeB(0))
         {
             cs = types::util<ValueType>::get_one();
             sn = types::util<ValueType>::get_zero();
         }
-        else if (ady > adx)
+        else if (adx == PodTypeB(0))
         {
-            adx = adx / ady;
-            sn = types::util<ValueType>::get_one() / sqrt(PodTypeB(1.0) + adx * adx);
-            cs = sn * adx;
+            cs = types::util<ValueType>::get_zero();
+            sn = types::util<ValueType>::conjugate(dy) / ady;
         }
         else
         {
-            ady = ady / adx;
-            cs = types::util<ValueType>::get_one() / sqrt(PodTypeB(1.0) + ady * ady);
-            sn = cs * ady;
+            const PodTypeB norm = std::hypot(adx, ady);
+            cs = types::util<ValueType>::get_one() * (adx / norm);
+            sn = (dx / adx) * (types::util<ValueType>::conjugate(dy) / norm);
         }
 
         tmp   = cs * rhsx;
@@ -248,7 +249,7 @@ GMRES_Solver<T_Config>::solve_one_iteration( VVector &b, VVector &x )
     A.apply(m_Z_vector, m_V_vectors[1]);
     // Modified Gram-Schmidt
     //  H(k,i) = <V(i+1),V(k)>    //
-    m_H(0, 0) = dot(A, m_V_vectors[1], m_V_vectors[0]);
+    m_H(0, 0) = dot(A, m_V_vectors[0], m_V_vectors[1]);
     // V(i+1) -= H(k, i) * V(k)  //
     axpy( m_V_vectors[0], m_V_vectors[1], types::util<ValueTypeB>::invert(m_H(0, 0)), offset, size );
     m_H(1, 0) = types::util<ValueTypeB>::get_one() * get_norm(A, m_V_vectors[1], L2);
@@ -327,7 +328,7 @@ GMRES_Solver<T_Config>::solve_iteration( VVector &b, VVector &x, bool xIsZero )
     for ( int k = 0; k <= i; ++k )
     {
         //  H(k,i) = <V(i+1),V(k)>    //
-        m_H(k, i) = dot(A, m_V_vectors[i + 1], m_V_vectors[k]);
+        m_H(k, i) = dot(A, m_V_vectors[k], m_V_vectors[i + 1]);
         // V(i+1) -= H(k, i) * V(k)  //
         axpy( m_V_vectors[k], m_V_vectors[i + 1], types::util<ValueTypeB>::invert(m_H(k, i)), offset, size );
     }

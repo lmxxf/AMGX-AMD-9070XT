@@ -809,8 +809,13 @@ void EM_Interpolator<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPrec
         }
     }
 
-    // Pointer to info from cudense
-    if (!cuds_info) { cuds_info = (int *) malloc(sizeof(int)); }
+    // Both dense backends write info on the device. Keep fallback storage owned
+    // by the interpolator, and never free a caller-supplied info pointer here.
+    if (!cuds_info)
+    {
+        if (!m_cuds_info) { allocMem(m_cuds_info, 1, false); }
+        cuds_info = m_cuds_info;
+    }
 
     // Offset of cudense pivoting sequence for each Aij.
     int ipivOffset = 0;
@@ -1024,8 +1029,13 @@ void EM_Interpolator<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPrec
         }
     }
 
-    // Pointer to info from cudense
-    if (!cuds_info) { cuds_info = (int *) malloc(sizeof(int)); }
+    // Both dense backends write info on the device. Keep fallback storage owned
+    // by the interpolator, and never free a caller-supplied info pointer here.
+    if (!cuds_info)
+    {
+        if (!m_cuds_info) { allocMem(m_cuds_info, 1, false); }
+        cuds_info = m_cuds_info;
+    }
 
     // Offset of cudense pivoting sequence for each Aij.
     int ipivOffset = 0;
@@ -1051,7 +1061,6 @@ void EM_Interpolator<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPrec
         ipivOffset += AijNumRows;   // starting offset of the next pivoting sequence
     }
 
-    if (cuds_info)  { free(cuds_info);  cuds_info = 0; }
 }
 
 

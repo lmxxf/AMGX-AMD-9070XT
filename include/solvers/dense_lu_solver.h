@@ -5,7 +5,7 @@
 #pragma once
 
 #include <string>
-#include <cublas_v2.h>
+#include <amgx_cublas.h>
 #include <solvers/solver.h>
 
 #include <amgx_cusolverDn.h>

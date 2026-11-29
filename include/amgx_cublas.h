@@ -5,7 +5,95 @@
 #pragma once
 
 
+#if defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(AMGX_USE_HIP)
+#ifndef AMGX_USE_HIP
+#define AMGX_USE_HIP 1
+#endif
+#endif
+
+#ifdef AMGX_USE_HIP
+#include <hip/hip_runtime.h>
+#include <hipblas/hipblas.h>
+
+// Use typed hipBLAS entry points, including conjugated/unconjugated variants.
+#define CUBLAS_DIAG_NON_UNIT HIPBLAS_DIAG_NON_UNIT
+#define CUBLAS_FILL_MODE_LOWER HIPBLAS_FILL_MODE_LOWER
+#define CUBLAS_FILL_MODE_UPPER HIPBLAS_FILL_MODE_UPPER
+#define CUBLAS_OP_N HIPBLAS_OP_N
+#define CUBLAS_OP_T HIPBLAS_OP_T
+#define CUBLAS_POINTER_MODE_DEVICE HIPBLAS_POINTER_MODE_DEVICE
+#define CUBLAS_POINTER_MODE_HOST HIPBLAS_POINTER_MODE_HOST
+#define CUBLAS_SIDE_LEFT HIPBLAS_SIDE_LEFT
+#define CUBLAS_STATUS_ALLOC_FAILED HIPBLAS_STATUS_ALLOC_FAILED
+#define CUBLAS_STATUS_ARCH_MISMATCH HIPBLAS_STATUS_ARCH_MISMATCH
+#define CUBLAS_STATUS_EXECUTION_FAILED HIPBLAS_STATUS_EXECUTION_FAILED
+#define CUBLAS_STATUS_INTERNAL_ERROR HIPBLAS_STATUS_INTERNAL_ERROR
+#define CUBLAS_STATUS_INVALID_VALUE HIPBLAS_STATUS_INVALID_VALUE
+#define CUBLAS_STATUS_MAPPING_ERROR HIPBLAS_STATUS_MAPPING_ERROR
+#define CUBLAS_STATUS_NOT_INITIALIZED HIPBLAS_STATUS_NOT_INITIALIZED
+#define CUBLAS_STATUS_SUCCESS HIPBLAS_STATUS_SUCCESS
+#define cublasCaxpy hipblasCaxpy
+#define cublasCcopy hipblasCcopy
+#define cublasCdotc hipblasCdotc
+#define cublasCdotu hipblasCdotu
+#define cublasCgemm hipblasCgemm
+#define cublasCgemv hipblasCgemv
+#define cublasCgerc hipblasCgerc
+#define cublasCgeru hipblasCgeru
+#define cublasCreate hipblasCreate
+#define cublasCscal hipblasCscal
+#define cublasCsscal hipblasCsscal
+#define cublasCtrsv hipblasCtrsv
+#define cublasDaxpy hipblasDaxpy
+#define cublasDcopy hipblasDcopy
+#define cublasDdot hipblasDdot
+#define cublasDestroy hipblasDestroy
+#define cublasDgemm hipblasDgemm
+#define cublasDgemv hipblasDgemv
+#define cublasDger hipblasDger
+#define cublasDiagType_t hipblasDiagType_t
+#define cublasDnrm2 hipblasDnrm2
+#define cublasDscal hipblasDscal
+#define cublasDtrsm hipblasDtrsm
+#define cublasDtrsv hipblasDtrsv
+#define cublasDznrm2 hipblasDznrm2
+#define cublasFillMode_t hipblasFillMode_t
+#define cublasHandle_t hipblasHandle_t
+#define cublasOperation_t hipblasOperation_t
+#define cublasSaxpy hipblasSaxpy
+#define cublasScnrm2 hipblasScnrm2
+#define cublasScopy hipblasScopy
+#define cublasSdot hipblasSdot
+#define cublasSetPointerMode hipblasSetPointerMode
+#define cublasSgemm hipblasSgemm
+#define cublasSgemv hipblasSgemv
+#define cublasSger hipblasSger
+#define cublasSideMode_t hipblasSideMode_t
+#define cublasSnrm2 hipblasSnrm2
+#define cublasSscal hipblasSscal
+#define cublasStatus_t hipblasStatus_t
+#define cublasStrsm hipblasStrsm
+#define cublasStrsv hipblasStrsv
+#define cublasZaxpy hipblasZaxpy
+#define cublasZcopy hipblasZcopy
+#define cublasZdotc hipblasZdotc
+#define cublasZdotu hipblasZdotu
+#define cublasZdscal hipblasZdscal
+#define cublasZgemm hipblasZgemm
+#define cublasZgemv hipblasZgemv
+#define cublasZgerc hipblasZgerc
+#define cublasZgeru hipblasZgeru
+#define cublasZscal hipblasZscal
+#define cublasZtrsv hipblasZtrsv
+#ifndef cuComplex
+#define cuComplex hipFloatComplex
+#endif
+#ifndef cuDoubleComplex
+#define cuDoubleComplex hipDoubleComplex
+#endif
+#else
 #include <cublas_v2.h>
+#endif
 #include <error.h>
 #include <matrix.h>
 #include <vector.h>

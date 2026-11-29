@@ -14,7 +14,7 @@
 #include "util.h"
 #include "time.h"
 #include <sstream>
-#include <cublas_v2.h>
+#include <amgx_cublas.h>
 
 #define SOLVE_ZERO_INI_GUESS
 //#define DEBUG

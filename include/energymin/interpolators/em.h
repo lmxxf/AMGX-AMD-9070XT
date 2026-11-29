@@ -5,7 +5,7 @@
 #pragma once
 
 #include <energymin/interpolators/em_interpolator.h>
-#include "cusolverDn.h"
+#include <amgx_cusolverDn.h>
 
 #define TEST_EM
 

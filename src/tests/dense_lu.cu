@@ -2,7 +2,8 @@
 //
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <cublas_v2.h>
+#include <amgx_cublas.h>
+#include <type_traits>
 #include "unit_test.h"
 #include "matrix.h"
 #include "blas.h"
@@ -110,7 +111,18 @@ void l_times_u(int n, Matrix_data *lu_d, int lda)
     cublasStatus_t cublas_status;
     cublas_status = cublasCreate(&cublas_handle);
     UNITTEST_ASSERT_EQUAL(cublas_status, CUBLAS_STATUS_SUCCESS);
+#ifdef AMGX_USE_HIP
+    // hipBLAS exposes typed GEMM functions rather than a generic cublasGemm.
+    auto gemm = [] {
+        if constexpr (std::is_same<Matrix_data, float>::value) return hipblasSgemm;
+        else if constexpr (std::is_same<Matrix_data, double>::value) return hipblasDgemm;
+        else if constexpr (std::is_same<Matrix_data, cuComplex>::value) return hipblasCgemm;
+        else return hipblasZgemm;
+    }();
+    cublas_status = gemm(cublas_handle,
+#else
     cublas_status = cublasGemm(cublas_handle,
+#endif
                                CUBLAS_OP_N,
                                CUBLAS_OP_N,
                                n, n, n,

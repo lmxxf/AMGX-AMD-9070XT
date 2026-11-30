@@ -4,7 +4,7 @@
 
 已在 **AMD Radeon RX 9070 XT (`gfx1201`) + Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) 及 Windows ROCm 10.2** 真机完整跑通，同时保留 **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** 双后端同源构建支持。在百万自由度（`100³`、`694` 万非零元）全双精度 `FP64` 与复数 `dZZI` Helmholtz 求解中，**消费级 `RX 9070 XT`（WSL2 Linux）全线反超英伟达 `DGX Spark GB10`（快 `1.26× ～ 1.82×`）**，解向量保持 `10⁻¹⁶` 机器精度一致。
 
-在 AMD 官方《ROCm 库迁移对照表》中，`AMGX` 长期被标注为 **`N/A`（无直接平替）**——尽管存在 `rocALUTION` 或 `Ginkgo`，但它们的 C 接口与 JSON 配置文件格式与 `AMGX` 不兼容。本仓库提供 **`include/amgx_c.h` 标准 C API 与全套 JSON 配置 100% 原位二进制兼容** 的 `libamgxsh.so`（Linux）与 `amgxsh.dll`（Windows），并提供 **`OpenFOAM`、`PETSc`、`pyamgx` 三大开源工业/科学软件的一键套件与工程链接指南**（无 git submodule、无跨进程守护进程）。
+在最新 [AMD `ROCm 10.2` 官方 CUDA 兼容 API 支持总表](https://rocm.docs.amd.com/projects/HIPIFY/en/latest/reference/supported_apis.html) 中，`cuBLAS`、`cuSPARSE`、`cuSOLVER` 直至 `cuTENSOR` 均有官方兼容层，唯独 **`AMGX` 长期缺席**（早先迁移指南表中也一直标为 `N/A`）——尽管存在 `rocALUTION` 或 `Ginkgo`，但它们的 C 接口与 JSON 配置文件格式与 `AMGX` 不兼容。本仓库提供 **`include/amgx_c.h` 标准 C API 与全套 JSON 配置 100% 原位二进制兼容** 的 `libamgxsh.so`（Linux）与 `amgxsh.dll`（Windows），并提供 **`OpenFOAM`、`PETSc`、`pyamgx` 三大开源工业/科学软件的一键套件与工程链接指南**（无 git submodule、无跨进程守护进程）。
 
 ---
 

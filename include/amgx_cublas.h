@@ -134,6 +134,9 @@ class Cublas
 
         static void destroy_handle()
         {
+#ifdef AMGX_USE_HIP
+            destroy_device_handle();
+#endif
             if (m_handle != 0)
             {
                 cublasCheckError(cublasDestroy(m_handle));
@@ -142,6 +145,14 @@ class Cublas
             m_handle = 0;
         }
 
+#ifdef AMGX_USE_HIP
+        static void destroy_device_handle();
+
+        // Default-stream, single-GPU MGS: preserve dot/axpy order and return one column.
+        template <typename T>
+        static void modified_gram_schmidt(int n, int first, int last, int capacity,
+                                         const T *const *basis, T *w, T *column);
+#endif
         static void set_pointer_mode_device();
         static void set_pointer_mode_host();
 

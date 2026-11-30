@@ -735,8 +735,10 @@ void Aggregation_AMG_Level<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_i
         prolongateVector <<< num_block_values, threads_per_block, 0, stream>>>( this->m_aggregates.raw(), ec.raw(), ef.raw(), numRowsFine, numRowsCoarse, blockdim );
         cudaCheckError();
         ef.dirtybit = 1;
+#ifndef AMGX_USE_HIP
         cudaStreamSynchronize(stream);
         cudaCheckError();
+#endif
         int preSmooth;
 
         if ( vanek_scaling )
@@ -777,21 +779,41 @@ void Aggregation_AMG_Level<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_i
         if ( this->m_error_scaling == 2 || this->m_error_scaling == 4 )
         {
             // compute lambda=<rf,Aef>/<Aef,Aef>
-            nominator = amgx::thrust::inner_product( rf.begin(), rf.end(), Aef.begin(), types::util<ValueTypeB>::get_zero() );
-            denominator = amgx::thrust::inner_product( Aef.begin(), Aef.end(), Aef.begin(), types::util<ValueTypeB>::get_zero() );
+#ifdef AMGX_USE_HIP
+            if (!types::util<ValueTypeB>::is_complex)
+            {
+                nominator = dotc(rf, Aef);
+                denominator = dotc(Aef, Aef);
+            }
+            else
+#endif
+            {
+                nominator = amgx::thrust::inner_product( rf.begin(), rf.end(), Aef.begin(), types::util<ValueTypeB>::get_zero() );
+                denominator = amgx::thrust::inner_product( Aef.begin(), Aef.end(), Aef.begin(), types::util<ValueTypeB>::get_zero() );
+            }
             cudaCheckError();
         }
 
         if ( this->m_error_scaling == 3 || this->m_error_scaling == 5)
         {
             // compute lambda=<rf,ef>/<ef,Aef>
-            nominator = amgx::thrust::inner_product( rf.begin(), rf.begin() + size * blockdim, ef.begin(), types::util<ValueTypeB>::get_zero() );
-            denominator = amgx::thrust::inner_product( ef.begin(), ef.begin() + size * blockdim, Aef.begin(), types::util<ValueTypeB>::get_zero() );
-
-            if (!this->A->is_matrix_singleGPU())
+#ifdef AMGX_USE_HIP
+            if (!types::util<ValueTypeB>::is_complex)
             {
-                this->A->getManager()->global_reduce_sum(&nominator);
-                this->A->getManager()->global_reduce_sum(&denominator);
+                nominator = dot(*this->A, rf, ef);
+                denominator = dot(*this->A, ef, Aef);
+            }
+            else
+#endif
+            {
+                nominator = amgx::thrust::inner_product( rf.begin(), rf.begin() + size * blockdim, ef.begin(), types::util<ValueTypeB>::get_zero() );
+                denominator = amgx::thrust::inner_product( ef.begin(), ef.begin() + size * blockdim, Aef.begin(), types::util<ValueTypeB>::get_zero() );
+
+                if (!this->A->is_matrix_singleGPU())
+                {
+                    this->A->getManager()->global_reduce_sum(&nominator);
+                    this->A->getManager()->global_reduce_sum(&denominator);
+                }
             }
 
             cudaCheckError();

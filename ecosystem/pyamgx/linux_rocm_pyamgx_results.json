@@ -10,8 +10,7 @@
     "skipped": 0
   },
   "amgx_library": "/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib/libamgxsh.so",
-  "amgx_sha256_before": "137e9415536cfc204db52eedb8b3a3199edc8b9c8eb04ddbdc18ca9d93d6cfa6",
-  "amgx_sha256_after": "137e9415536cfc204db52eedb8b3a3199edc8b9c8eb04ddbdc18ca9d93d6cfa6",
+  "amgx_sha256": "24bcea7410f1d273daf339c3ce48e1640c6b6b0e1e6f1b021a07089dd85c9a82",
   "gpu_sync_runtime": "/opt/rocm/core-10.2/lib/libamdhip64.so.7.17.26434-0000000",
   "linux": {
     "label": "linux-rocm-rx9070xt",
@@ -19,7 +18,7 @@
     "processor": "x86_64",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
-    "pyamgx": "/home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/pyamgx.cpython-312-x86_64-linux-gnu.so",
+    "pyamgx": "/home/lmxxf/work/AMGX-AMD-9070XT/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/pyamgx.cpython-312-x86_64-linux-gnu.so",
     "api_version": "1.0",
     "grid": [
       80,
@@ -31,14 +30,14 @@
     "csr_bytes": 44595204,
     "system_sha256": "818b61283b84008ac7b8b89c2ba2544363492ea3d840183218605f06cdc3bc07",
     "rtol": 1e-08,
-    "assembly_seconds": 0.1162602929998684,
+    "assembly_seconds": 0.13636175400097272,
     "cpu_threads": 1,
     "boundary": "zero Dirichlet",
     "conductivity": "material * diag(100,1,0.1); slab 1->10, spherical inclusion 0.1",
     "timing": "CPU solve incl. callbacks; GPU synchronized solve only, excludes upload/setup/warmup",
     "cpu": {
       "solver": "SciPy CG + Jacobi",
-      "seconds": 1.8494183310003791,
+      "seconds": 1.9867949050021707,
       "iterations": 510,
       "info": 0,
       "true_relative_residual": 9.828016698029018e-09
@@ -77,24 +76,24 @@
       "solver": "pyamgx FGMRES(30) + CLASSICAL AMG",
       "mode": "dDDI",
       "status": "success",
-      "upload_seconds": 0.01762973199993212,
-      "setup_seconds": 1.4899917499997173,
-      "warmup_seconds": 0.1805301800000052,
+      "upload_seconds": 0.01806683399991016,
+      "setup_seconds": 1.4614512209991517,
+      "warmup_seconds": 0.17144401200130233,
       "steady_seconds": [
-        0.09577622200004043,
-        0.10199167600012515,
-        0.10244376099990404
+        0.08165402799932053,
+        0.09024897899871576,
+        0.08993391299736686
       ],
-      "median_seconds": 0.10199167600012515,
+      "median_seconds": 0.08993391299736686,
       "iterations": [
         8,
         8,
         8
       ],
-      "true_relative_residual": 9.312232484790933e-09,
-      "relative_l2_error_vs_cpu": 8.848936547612496e-10,
-      "speedup_solve_only": 18.133032062323494,
-      "end_to_end_setup_first_solve_seconds": 1.6881516619996546
+      "true_relative_residual": 9.31222976435585e-09,
+      "relative_l2_error_vs_cpu": 8.848936511313151e-10,
+      "speedup_solve_only": 22.091720895768667,
+      "end_to_end_setup_first_solve_seconds": 1.6509620670003642
     },
     "validated": true
   },
@@ -129,18 +128,10 @@
       "relative_l2_error_vs_cpu": 8.848936547612496e-10,
       "speedup_solve_only": 22.32237520733511,
       "end_to_end_setup_first_solve_seconds": 3.2984802999999374
-    },
-    "system_sha256": "818b61283b84008ac7b8b89c2ba2544363492ea3d840183218605f06cdc3bc07"
+    }
   },
   "linux_vs_windows": {
-    "setup_speedup": 2.0365601353168286,
-    "steady_solve_speedup": 1.3734326711316924,
-    "setup_reduction_percent": 50.89759528046396,
-    "steady_solve_reduction_percent": 27.189732629848418
-  },
-  "measurement_limits": [
-    "Historical Windows run vs current Linux run, not simultaneous controlled A/B. Library builds and host load may differ; cannot attribute all differences solely to WDDM.",
-    "CPU CG uses one thread; GPU steady median excludes upload/setup and one warmup.",
-    "No CuPy installed. Two entire official CuPy-dependent files explicitly excluded; all 18 remaining tests unmodified."
-  ]
+    "setup_speedup": 2.0763319065317907,
+    "steady_solve_speedup": 1.5575737264556846
+  }
 }

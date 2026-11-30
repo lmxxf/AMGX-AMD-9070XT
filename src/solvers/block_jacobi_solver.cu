@@ -49,6 +49,37 @@ struct jacobi_postsmooth_functor
     }
 };
 
+#ifdef AMGX_USE_HIP
+template <typename ValueTypeA, typename ValueTypeB>
+__global__ void jacobi_postsmooth_1x1_kernel(
+    int count,
+    ValueTypeB *x,
+    const ValueTypeA *dinv,
+    const ValueTypeB *b,
+    const ValueTypeB *y,
+    jacobi_postsmooth_functor<ValueTypeA, ValueTypeB> func)
+{
+    for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < count; i += blockDim.x * gridDim.x)
+    {
+        x[i] = func(amgx::thrust::make_tuple(x[i], dinv[i], b[i], y[i]));
+    }
+}
+
+template <typename ValueTypeA, typename ValueTypeB>
+__global__ void jacobi_presmooth_1x1_kernel(
+    int count,
+    const ValueTypeB *b,
+    const ValueTypeA *dinv,
+    ValueTypeB *x,
+    jacobi_presmooth_functor<ValueTypeA, ValueTypeB> func)
+{
+    for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < count; i += blockDim.x * gridDim.x)
+    {
+        x[i] = func(b[i], dinv[i]);
+    }
+}
+#endif
+
 template <typename ValueTypeB>
 struct add_functor
 {
@@ -1308,6 +1339,17 @@ void BlockJacobiSolver<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPr
 
     multiply( A, x, this->y, separation_flags );
 
+#ifdef AMGX_USE_HIP
+    const int count = A.get_num_rows() - offset;
+    if (count > 0)
+    {
+        const int blocks = std::min(4096, (count + 255) / 256);
+        block_jacobi_solver::jacobi_postsmooth_1x1_kernel<<<blocks, 256>>>(
+            count, x.raw() + offset, this->Dinv.raw() + offset,
+            b.raw() + offset, this->y.raw() + offset,
+            jacobi_postsmooth_functor<ValueTypeA, ValueTypeB>(this->weight));
+    }
+#else
     thrust_wrapper::transform<AMGX_device>( 
             amgx::thrust::make_zip_iterator(
                 amgx::thrust::make_tuple(x.begin() + offset, this->Dinv.begin() + offset, b.begin() + offset, this->y.begin() + offset)), 
@@ -1315,6 +1357,7 @@ void BlockJacobiSolver<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPr
                 amgx::thrust::make_tuple(x.begin() + A.get_num_rows(),   this->Dinv.begin() + A.get_num_rows(),   b.begin() + A.get_num_rows(), this->y.begin() + A.get_num_rows())),
                        x.begin() + offset,
                        jacobi_postsmooth_functor<ValueTypeA, ValueTypeB>( this->weight ));
+#endif
     cudaCheckError();
 }
 
@@ -1338,11 +1381,23 @@ void BlockJacobiSolver<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPr
     int num_rows = A.get_num_rows();
     int offset = 0;
     A.getOffsetAndSizeForView(separation_flags, &offset, &num_rows);
+#ifdef AMGX_USE_HIP
+    const int count = A.get_num_rows() - offset;
+    if (count > 0)
+    {
+        const int blocks = std::min(4096, (count + 255) / 256);
+        block_jacobi_solver::jacobi_presmooth_1x1_kernel<<<blocks, 256>>>(
+            count, b.raw() + offset, this->Dinv.raw() + offset,
+            x.raw() + offset,
+            jacobi_presmooth_functor<ValueTypeA, ValueTypeB>(this->weight));
+    }
+#else
     thrust_wrapper::transform<AMGX_device>( b.begin( ) + offset,
                        b.begin( ) + A.get_num_rows(),
                        this->Dinv.begin( ) + offset,
                        x.begin( ) + offset,
                        jacobi_presmooth_functor<ValueTypeA, ValueTypeB>( this->weight ));
+#endif
     cudaCheckError();
 }
 

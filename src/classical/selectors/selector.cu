@@ -1229,7 +1229,7 @@ void Selector<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_indPrec> >::cr
                 unfine_set.raw());
         cudaCheckError();
 
-        max_c_hat_size = thrust::reduce(C_hat_start.begin(), C_hat_start.end(), -1, thrust::maximum<int>());
+        max_c_hat_size = thrust_wrapper::reduce<AMGX_device>(C_hat_start.begin(), C_hat_start.end(), -1, thrust::maximum<int>());
     }
     else
     {

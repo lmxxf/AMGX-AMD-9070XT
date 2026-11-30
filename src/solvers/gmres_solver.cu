@@ -324,13 +324,34 @@ GMRES_Solver<T_Config>::solve_iteration( VVector &b, VVector &x, bool xIsZero )
 
     A.apply(m_Z_vector, m_V_vectors[i + 1]);
 
-    // Modified Gram-Schmidt
-    for ( int k = 0; k <= i; ++k )
+    bool device_mgs = false;
+#ifdef AMGX_USE_HIP
+    if constexpr (T_Config::memSpace == AMGX_device)
     {
-        //  H(k,i) = <V(i+1),V(k)>    //
-        m_H(k, i) = dot(A, m_V_vectors[k], m_V_vectors[i + 1]);
-        // V(i+1) -= H(k, i) * V(k)  //
-        axpy( m_V_vectors[k], m_V_vectors[i + 1], types::util<ValueTypeB>::invert(m_H(k, i)), offset, size );
+        if (!A.is_matrix_distributed())
+        {
+            const int block_size = m_V_vectors[i + 1].get_block_size();
+            std::vector<const ValueTypeB *> basis(i + 1);
+            for (int j = 0; j <= i; ++j)
+                basis[j] = m_V_vectors[j].raw() + offset * block_size;
+            Cublas::modified_gram_schmidt(size * block_size, 0, i, m_R,
+                basis.data(), m_V_vectors[i + 1].raw() + offset * block_size,
+                &m_H(0, i));
+            m_V_vectors[i + 1].dirtybit = 1;
+            device_mgs = true;
+        }
+    }
+#endif
+    if (!device_mgs)
+    {
+        // Modified Gram-Schmidt
+        for ( int k = 0; k <= i; ++k )
+        {
+            //  H(k,i) = <V(i+1),V(k)>    //
+            m_H(k, i) = dot(A, m_V_vectors[k], m_V_vectors[i + 1]);
+            // V(i+1) -= H(k, i) * V(k)  //
+            axpy( m_V_vectors[k], m_V_vectors[i + 1], types::util<ValueTypeB>::invert(m_H(k, i)), offset, size );
+        }
     }
 
     m_H(i + 1, i) = types::util<ValueTypeB>::get_one() * get_norm(A, m_V_vectors[i + 1], L2);

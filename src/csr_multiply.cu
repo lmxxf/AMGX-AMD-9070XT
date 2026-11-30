@@ -344,6 +344,11 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
     cusparseSpGEMMDescr_t spgemmDesc;
     cusparseCheckError( cusparseSpGEMM_createDescr(&spgemmDesc) );
 
+#ifdef AMGX_USE_HIP
+    cudaStream_t workspace_stream;
+    cusparseCheckError(hipsparseGetStream(handle, &workspace_stream));
+#endif
+
     // ask bufferSize1 bytes for external memory
     cusparseCheckError(cusparseSpGEMM_workEstimation(handle, opA, opB,
                                   &alpha, matA, matB, &beta, matC,
@@ -351,8 +356,12 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
                                   spgemmDesc, &bufferSize1, NULL));
 
     if(bufferSize1 > 0) {
+#ifdef AMGX_USE_HIP
+        dBuffer1 = Cusparse::get_instance().get_workspace(bufferSize1, workspace_stream, 2);
+#else
         amgx::memory::cudaMallocAsync(&dBuffer1, bufferSize1);
         cudaCheckError();
+#endif
     }
 
     // inspect the matrices A and B to understand the memory requiremnent for
@@ -398,8 +407,12 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
     }
 
     if(bufferSize2 > 0) {
+#ifdef AMGX_USE_HIP
+        dBuffer2 = Cusparse::get_instance().get_workspace(bufferSize2, workspace_stream, 3);
+#else
         amgx::memory::cudaMallocAsync(&dBuffer2, bufferSize2);
         cudaCheckError();
+#endif
     }
 
     // compute the intermediate product of A * B
@@ -436,13 +449,19 @@ template< AMGX_VecPrecision V, AMGX_MatPrecision M, AMGX_IndPrecision I > void C
 
     C.set_initialized(1);
 
+#ifdef AMGX_USE_HIP
+    if (bufferSize1 > 0) Cusparse::get_instance().finish_workspace(workspace_stream, 2);
+    if (bufferSize2 > 0) Cusparse::get_instance().finish_workspace(workspace_stream, 3);
+#endif
     // destroy matrix/vector descriptors
     cusparseCheckError( cusparseSpGEMM_destroyDescr(spgemmDesc) );
     cusparseCheckError( cusparseDestroySpMat(matA) );
     cusparseCheckError( cusparseDestroySpMat(matB) );
     cusparseCheckError( cusparseDestroySpMat(matC) );
+#ifndef AMGX_USE_HIP
     amgx::memory::cudaFreeAsync(dBuffer1);
     amgx::memory::cudaFreeAsync(dBuffer2);
+#endif
     cudaCheckError();
 }
 

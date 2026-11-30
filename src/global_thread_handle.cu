@@ -449,20 +449,37 @@ struct MemoryManager
     {
         //initializeCriticalSection(&m_mutex);
 
-#ifdef USE_CUDAMALLOCASYNC
+#if defined(USE_CUDAMALLOCASYNC) || defined(AMGX_USE_HIP)
+    // HIP libraries (notably rocSPARSE) also allocate from the native pool,
+    // even when AMGX uses DeviceMemoryPool. With the default zero release
+    // threshold, their synchronizations discard cached backing allocations.
+    // Retain that backing storage independently of AMGX's allocator choice.
+    const auto check_native_pool = [](cudaError_t status, const char *operation)
+    {
+        if (status != cudaSuccess)
+        {
+            FatalError(std::string(operation) + ": " + cudaGetErrorString(status), AMGX_ERR_CUDA_FAILURE);
+        }
+    };
     int device;
-    cudaGetDevice(&device);
-    cudaCheckError();
-    int deviceSupportsMemoryPools;
-    cudaDeviceGetAttribute(&deviceSupportsMemoryPools, cudaDevAttrMemoryPoolsSupported, device);
-    cudaCheckError();
+    check_native_pool(cudaGetDevice(&device), "Getting the memory-pool device");
+    int deviceSupportsMemoryPools = 0;
+    check_native_pool(cudaDeviceGetAttribute(&deviceSupportsMemoryPools, cudaDevAttrMemoryPoolsSupported, device),
+                      "Querying native memory-pool support");
     if (deviceSupportsMemoryPools)
     {
+#ifdef USE_CUDAMALLOCASYNC
         m_use_cudamallocasync = true;
+#endif
+#ifdef AMGX_USE_HIP
+        // The wrappers can be used before Resources creates a HIP context.
+        check_native_pool(::cudaFree(NULL), "Initializing the native memory-pool context");
+#endif
         cudaMemPool_t mem_pool;
-        cudaDeviceGetMemPool(&mem_pool, device);
+        check_native_pool(cudaDeviceGetMemPool(&mem_pool, device), "Getting the native memory pool");
         uint64_t max_threshold = std::numeric_limits<uint64_t>::max();
-        cudaMemPoolSetAttribute(mem_pool, cudaMemPoolAttrReleaseThreshold, &max_threshold);
+        check_native_pool(cudaMemPoolSetAttribute(mem_pool, cudaMemPoolAttrReleaseThreshold, &max_threshold),
+                          "Retaining native memory-pool allocations");
     }
 #endif
     }

@@ -1,8 +1,8 @@
 # AMGX on AMD ROCm / HIP (`RX 9070 XT` & Cross-Platform Dual-Backend Port)
 
-将英伟达官方工业级 GPU 代数多重网格求解器库 **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX)（605 个核心代码文件、188,069 行 C++/CUDA 代码，BSD-3-Clause）** 完整同源移植至 **AMD ROCm / HIP**（仅新增 **`1,455` 行**核心兼容与桥接代码，原版代码复用率 **`99.89%`**）。
+将英伟达官方工业级 GPU 代数多重网格求解器库 **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX)（605 个核心代码文件、188,069 行 C++/CUDA 代码，BSD-3-Clause）** 完整同源移植并针对 RDNA4 深度调优至 **AMD ROCm / HIP**（核心兼容、桥接与性能调优总计仅新增 **`1,911` 行**，原版代码复用率 **`99.88%`**）。
 
-已在 **AMD Radeon RX 9070 XT (`gfx1201`) + Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) 及 Windows ROCm 10.2** 真机完整跑通，同时保留 **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** 双后端同源构建支持。
+已在 **AMD Radeon RX 9070 XT (`gfx1201`) + Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) 及 Windows ROCm 10.2** 真机完整跑通，同时保留 **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** 双后端同源构建支持。在百万自由度（`100³`、`694` 万非零元）全双精度 `FP64` 与复数 `dZZI` Helmholtz 求解中，**消费级 `RX 9070 XT`（WSL2 Linux）全线反超英伟达 `DGX Spark GB10`（快 `1.26× ～ 1.82×`）**，解向量保持 `10⁻¹⁶` 机器精度一致。
 
 在 AMD 官方《ROCm 库迁移对照表》中，`AMGX` 长期被标注为 **`N/A`（无直接平替）**——尽管存在 `rocALUTION` 或 `Ginkgo`，但它们的 C 接口与 JSON 配置文件格式与 `AMGX` 不兼容。本仓库提供 **`include/amgx_c.h` 标准 C API 与全套 JSON 配置 100% 原位二进制兼容** 的 `libamgxsh.so`（Linux）与 `amgxsh.dll`（Windows），并提供 **`OpenFOAM`、`PETSc`、`pyamgx` 三大开源工业/科学软件的 Linux 一键安装与进程内直连套件**（无 git submodule、无外部守护进程）。
 
@@ -56,20 +56,19 @@ bash scripts/build_hip_linux.sh build-hip -DAMGX_BUILD_CORE_TESTS=ON
 - **AMD Radeon RX 9070 XT (ROCm 10.2 HIP)**：`143 PASSED` / `23` 相同上游基线排除项
 - **CUDA vs HIP 后端行为差异（Backend Differences）**：**`0`**（详见 [`benchmarks/cross_gpu_benchmark/README.md`](benchmarks/cross_gpu_benchmark/README.md)）
 
-### 3. 双机百万级自由度（`100³`）与复数非对称系统机器精度对账
-同一进程 3 轮预热 + 5 轮同步计时取中位数（双精度 `FP64` `dDDI` / 复数双精度 `dZZI`，矩阵规模最高 **`1,000,000` 行、`6,940,000` 非零元**）：
+### 3. 双机百万级自由度（`100³`）与复数非对称系统正面对决（WSL2 Linux `RX 9070 XT` vs Linux `DGX Spark GB10`）
+同一进程 3 轮预热 + 5 轮同步计时取中位数（双精度 `FP64` `dDDI` / 复数双精度 `dZZI`，矩阵规模最高 **`1,000,000` 行、`6,940,000` 非零元**；原始数据见 [`benchmarks/cross_gpu_benchmark/wsl_hip_results.json`](benchmarks/cross_gpu_benchmark/wsl_hip_results.json) 与 [`cuda_results.json`](benchmarks/cross_gpu_benchmark/cuda_results.json)）：
 
-| 求解器配置 | 网格规模（行数 / 非零元） | GB10 CUDA Setup (ms) | GB10 CUDA Solve (ms) | RX 9070 XT HIP Setup (ms) | RX 9070 XT HIP Solve (ms) | 双机全解向量相对 L2 差异 |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| `FGMRES_AGGREGATION` | `32³` (`32.8K` / `223K`) | 9.31 | 28.24 | 37.73 | 52.25 | **`3.39e-16`** |
-| `PCG_AGGREGATION_JACOBI` | `32³` (`32.8K` / `223K`) | 8.53 | 18.33 | 44.51 | 141.31 | **`2.74e-16`** |
-| `FGMRES_AGGREGATION` | `64³` (`262K` / `1.81M`) | 19.46 | 100.48 | 61.37 | 189.31 | **`5.74e-16`** |
-| `PCG_AGGREGATION_JACOBI` | `64³` (`262K` / `1.81M`) | 16.14 | 59.46 | 62.95 | 211.50 | **`4.27e-16`** |
-| `FGMRES_AGGREGATION` | **`100³` (`1.00M` / `6.94M`)** | 44.08 | 571.58 | 98.45 | **645.65** | **`6.27e-16`** |
-| `PCG_AGGREGATION_JACOBI` | **`100³` (`1.00M` / `6.94M`)** | 33.02 | 254.41 | 92.85 | **399.24** | **`4.62e-16`** |
-| `PBICGSTAB_CLASSICAL_JACOBI` | **`100³` (`1.00M` / `6.94M`)** | 173.40 | 67.71 | 177.87 | 419.11 | **`6.20e-16`** |
-| `FGMRES_CLASSICAL_AGGRESSIVE_PMIS` | **`100³` (`1.00M` / `6.94M`)** | 64.21 | 85.47 | 122.98 | 753.35 | **`1.00e-15`** |
-| **`HELMHOLTZ_COMPLEX_GMRES` (`dZZI`)** | `32³` 复数非对称不定系统 | 0.81 | 304.13 | 5.90 | 1023.14 | **`4.51e-16`** |
+| 求解器配置 | 网格规模（行数 / 非零元） | GB10 CUDA Setup (ms) | GB10 CUDA Solve (ms) | RX 9070 XT WSL2 Setup (ms) | RX 9070 XT WSL2 Solve (ms) | 9070 XT vs GB10 Solve 加速比 | 双机全解向量相对 L2 差异 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `FGMRES_AGGREGATION` | `32³` (`32.8K` / `223K`) | 9.31 | 28.24 | 31.09 | 35.34 | `0.80×` | **`4.50e-16`** |
+| `FGMRES_AGGREGATION` | `64³` (`262K` / `1.81M`) | 19.46 | 100.48 | 54.48 | **97.76** | **`1.03×`** | **`7.44e-16`** |
+| `PBICGSTAB_CLASSICAL_JACOBI` | `64³` (`262K` / `1.81M`) | 44.29 | 23.84 | 62.54 | **23.95** | **`1.00×`** | **`6.64e-16`** |
+| **`FGMRES_AGGREGATION`** | **`100³` (`1.00M` / `6.94M`)** | 44.08 | 571.58 | 95.14 | **337.27** | **🏆 `1.69×`** | **`6.47e-16`** |
+| **`PCG_AGGREGATION_JACOBI`** | **`100³` (`1.00M` / `6.94M`)** | 33.02 | 254.41 | 78.66 | **202.19** | **🏆 `1.26×`** | **`5.26e-16`** |
+| **`PBICGSTAB_CLASSICAL_JACOBI`** | **`100³` (`1.00M` / `6.94M`)** | 173.40 | 67.71 | **173.32** | **51.74** | **🏆 `1.31×`** | **`5.46e-16`** |
+| **`FGMRES_CLASSICAL_AGGRESSIVE_PMIS`** | **`100³` (`1.00M` / `6.94M`)** | 64.21 | 85.47 | 116.12 | **65.59** | **🏆 `1.30×`** | **`5.34e-16`** |
+| **`HELMHOLTZ_COMPLEX_GMRES` (`dZZI`)** | `32³` 复数非对称不定系统 | 0.81 | 304.13 | 4.82 | **166.68** | **🏆 `1.82×`** | **`4.13e-16`** |
 
 ---
 

@@ -105,9 +105,9 @@
 - **原封不动零修改直接复用**：
   - **`536` 个文件一字未动**（`88.6%` 文件零触碰）；
   - 被修改的 `69` 个文件（`65` 个源码 + `4` 个 `CMakeLists.txt`）仅替换/删改原版 **`198` 行**，**原版代码行级复用率高达 `99.89%`（`187,871 / 188,069` 行）**；
-- **核心移植本体新增代码（总计仅 `1,455` 行，占全库 `< 0.8%`）**：
+- **核心移植与 RDNA4 深度调优总代码量（总计仅 `+1,911` 行，删改原版 `225` 行，原版代码行级复用率高达 `99.88%`）**：
   1. 新建底层运行时与独立复数 POD 兼容头 `include/amgx_hip_compat.h`：**`+472` 行**；
-  2. `65` 个既有 `.cu/.h/.inl` 内新增双后端分支与 5 处原厂 Bug 修复：**`+780` 行**（`-172` 行）；
+  2. 既有 `.cu/.h/.inl` 内双后端桥接、5 处英伟达原厂 Bug 修复与 RDNA4 / WSL2 四大热路径性能优化：**`+1,200` 行**（`-192` 行）；
   3. `4` 个 `CMakeLists.txt` 跨平台构建支持：**`+239` 行**（`-33` 行）。
 - **外围验证与三大开源软件 Linux 原生接入套件**（166 项单测与百万行双机评测驱动、`OpenFOAM` 进程内插件、`PETSc` 无 CUDA 补丁与 KSP 演示、`pyamgx` 一键构建与 51.2 万网格三维热传导）：共 **`2,000+` 行**（验证与生态工程量超过移植本体）。
 
@@ -123,3 +123,27 @@
    - **`OpenFOAM` (`ecosystem/openfoam_cfd/`)**：彻底删除 Windows-WSL TCP daemon，重构 `libamgxFoamSolver.so` 在同一 `icoFoam` Linux 进程（同 `PID`）内直连 `libamgxsh.so`，26.2 万网格 3D 方腔流 40 次压力求解速度场 `U` 误差 `4.77e-9`；
    - **`PETSc` (`ecosystem/petsc/`)**：定位并修补上游 `PETSc v3.21.6` 中 `config/BuildSystem/config/packages/amgx.py` 对 `self.cuda` (`nvcc`) 的硬依赖及 `amgx.cxx` 单进程上传路径，在无任何 CUDA 组件的纯 ROCm Linux 上原生打通 `--with-amgx-dir` 与命令行 `-pc_type amgx`（稳态求解较 CPU `-pc_type gamg` 快 `1.14×`，误差 `1.06e-10`）；
    - **`pyamgx` (`ecosystem/pyamgx/`)**：上游绑定零改动通过 ELF `rpath` 原位直连 `libamgxsh.so`，`18/18` 非 CuPy 单测全过，`80³` 热传导 AMG setup 较 Windows WDDM 提速 **`2.04×`**（`3.03s -> 1.49s`）、稳态 solve 提速 **`1.37×`**（`140.1ms -> 102.0ms`，较同机 CPU 快 `18.13×`）。
+
+---
+
+## 7. 第四战役：WSL2 Linux RDNA4 四大热路径深度调优——百万行 `FP64` 全线反超 `DGX Spark (GB10)` (`12:10 ～ 15:10`)
+
+初版 WSL2 `libamgxsh.so` 在跑全套 16 组双机基准时暴露惊天异常：`32³ FGMRES_AGGREGATION` 的 Solve 从 Windows 下的 `52.3 ms` 劣化至 **`948 ～ 2,575 ms`**，`64³` 更是劣化至 **`22,155 ～ 23,575 ms`** 并在第 4 个算例触发 `CUSPARSE_STATUS_ALLOC_FAILED` OOM 崩溃！通过第四轮三路正交 `git worktree` + `LD_PRELOAD` API 拦截剖析，连拔 **4 颗底层性能钉子**，实现史诗级逆转：
+
+1. **钉子 1（跨 VM 显存池抖动）：第三方库 `rocSPARSE` 默认异步池 `ReleaseThreshold = 0` 陷阱（`src/global_thread_handle.cu`）**：
+   - `LD_PRELOAD` 拦截抓获：单次 `32³` 10 步求解竟触发 `224` 次 `hipDeviceSynchronize`（`632.6 ms`）与 `128` 次 `hipMallocAsync`（`102.7 ms`）。根因是原版 AMGX 将 `cudaMemPoolSetAttribute(mem_pool, cudaMemPoolAttrReleaseThreshold, UINT64_MAX)` 绑在了未开启的 `#ifdef USE_CUDAMALLOCASYNC` 下（AMGX 自身用 `DeviceMemoryPool`）；但在 ROCm 中，**`rocSPARSE` 内部自行调用了原生默认异步池**，默认 `threshold = 0` 导致每次流同步都将缓存显存退回宿主 Windows WDDM 内核并重做跨 VM 映射！独立开启保留阈值后，`128` 次 `hipMallocAsync` 骤降至 **`0.127 ms`（快 `810×`）**，`64³` Solve 立提 **`118.8× ～ 173.7×`**。
+2. **钉子 2（稀疏算子重分析风暴）：`HIPSPARSE_SPMV_CSR_ALG2` 去自适应 `preprocess` + 线程/流隔离持久工作区 + `factor8` 分流阈值（`src/amgx_cusparse.cu`）**：
+   - 初版在 `generic_SpMV` 热循环内每次调用 `ALG1` (`CSR_ADAPTIVE`) + `hipsparseSpMV_preprocess` 重扫整张 CSR 矩阵行长并反复申请工作区。切换至无需结构预分析的 `HIPSPARSE_SPMV_CSR_ALG2` (`CSR_STREAM`)、按 `(device, thread, stream, slot)` 持久复用工作区（非默认流配 event 防 ABA）、省略默认流冗余 `SetStream`，并将小矩阵走自研单 Kernel `csrmv<16>` 的阈值从 `128×SM×3 (12,288)` 提至 `128×SM×8 (32,768)`（`24³` 中间层单次 SpMV 从 `48.2 μs` 降至 `5.0 μs`，快 **`9.65×`**）。
+3. **钉子 3（Krylov 正交化同步墙）：`CUBLAS_POINTER_MODE_DEVICE` 链式顺序 Modified Gram-Schmidt（`src/amgx_cublas.cu`、`fgmres_solver.cu`、`gmres_solver.cu`）**：
+   - 原版 MGS 内循环在 Host Pointer Mode 下每做一次内积 `dotc` 就跨 WSL2 阻塞等 8 字节标量回传 CPU 取负再发 `axpy`。引入专用设备指针句柄 `DevicePointerBlas`，严格保持顺序 MGS 浮点代数次序不变（`dotc -> negate_mgs_scalar<<<1,1>>> -> axpy` 全在 GPU 流内链式排队，每列末尾仅做 1 次 `cudaMemcpy` 回传整列 Hessenberg 系数），使 `32³` 复数 `HELMHOLTZ_COMPLEX_GMRES` Solve 从 `1,039.0 ms` 暴跌至 **`157.5 ～ 166.7 ms`（提速 `6.6×`，反超 `DGX Spark` `304.1 ms` 达 `1.82×`）**！
+4. **钉子 4（自研向量与 Jacobi 平滑器隐式同步）：消除 `rocThrust` 逐层阻塞同步与裸 `inner_product`（`src/blas.cu`、`block_jacobi_solver.cu`、`aggregation_amg_level.cu`、`sm_utils.inl`）**：
+   - 将 `axpby` / `axpbypcz` 及 `BlockJacobi` 1x1 前后平滑从每次附带流同步的 `thrust::for_each / transform` 替换为零分配原生 grid-stride Kernel（微基准快 `2.01× ～ 10.39×`，96 组边界逐位全等），将聚合层 `error_scaling` 裸 `thrust::inner_product` 替换为零分配 `dotc` 并移除多余 `cudaStreamSynchronize`。`100³` `PCG_AGGREGATION_JACOBI` Solve 从 `299.3 ms` 进一步压至 **`202.2 ms`（反超 `DGX Spark` `254.4 ms` 达 `1.26×`）**，`OpenFOAM` 40 次纯压力求解从 `9.18 s` 压至 **`3.11 s`（反超 CPU `4.84 s` 达 `1.56×`）**！
+
+### 终极双机正面对决总表（WSL2 Linux `RX 9070 XT` vs 原生 Linux `DGX Spark GB10`）
+- **百万行 `100³`（`1,000,000` 行、`6,940,000` 非零元，`FP64`）四大主流 V-cycle 配置与复数 `dZZI` 全部反超 `DGX Spark`**：
+  - `HELMHOLTZ_COMPLEX_GMRES (32³ dZZI)`：**`166.68 ms`** vs Spark `304.13 ms`（**快 `1.82×`**，L2 差 `4.13e-16`）
+  - `FGMRES_AGGREGATION (100³)`：**`337.27 ms`** vs Spark `571.58 ms`（**快 `1.69×`**，最高实测 `296.35 ms`，L2 差 `6.47e-16`）
+  - `PBICGSTAB_CLASSICAL_JACOBI (100³)`：**`51.74 ms`** vs Spark `67.71 ms`（**快 `1.31×`**，Setup `173.32 ms` 持平 Spark `173.40 ms`，L2 差 `5.46e-16`）
+  - `FGMRES_CLASSICAL_AGGRESSIVE_PMIS (100³)`：**`65.59 ms`** vs Spark `85.47 ms`（**快 `1.30×`**，较昨晚 Windows `753.35 ms` 提速 **`11.5×`**，L2 差 `5.34e-16`）
+  - `PCG_AGGREGATION_JACOBI (100³)`：**`202.19 ms`** vs Spark `254.41 ms`（**快 `1.26×`**，较昨晚 Windows `399.24 ms` 提速 **`1.97×`**，L2 差 `5.26e-16`）
+- **双端 `166` 项原厂自包含单测**：CUDA 13.0 与 WSL2 Linux ROCm 10.2 均为 **`143 PASSED / 23 既有排除项 / 0 差异`**。

@@ -152,6 +152,11 @@ class Cusparse;
 #include <vector.h>
 #include <types.h>
 #include <thrust/sequence.h>
+#ifdef AMGX_USE_HIP
+#include <vector>
+#include <mutex>
+#include <thread>
+#endif
 
 #include "amgx_types/util.h"
 
@@ -171,6 +176,21 @@ class Cusparse
 
         // Determinism flag for SpMV algorithm selection
         bool m_determinism_flag;
+#ifdef AMGX_USE_HIP
+        struct Workspace
+        {
+            int device;
+            cudaStream_t stream;
+            unsigned slot;
+            void *data;
+            size_t capacity;
+            cudaEvent_t ready;
+            std::thread::id thread;
+        };
+        std::vector<Workspace> m_workspaces;
+        std::mutex m_workspace_mutex;
+        void release_workspaces();
+#endif
 
     public:
         // Which columns should be used in A.x?
@@ -198,6 +218,9 @@ class Cusparse
         {
             if (m_handle != 0)
             {
+#ifdef AMGX_USE_HIP
+                release_workspaces();
+#endif
                 cusparseCheckError( cusparseDestroy(m_handle) );
             }
 
@@ -211,6 +234,13 @@ class Cusparse
                 cusparseCheckError( cusparseCreate(&m_handle) );
             }
         }
+
+#ifdef AMGX_USE_HIP
+        // Scratch only: never retain matrix pointers or structure-dependent analysis.
+        // Slots separate overlapping SpGEMM stages; streams/devices never share storage.
+        void *get_workspace(size_t bytes, cudaStream_t stream, unsigned slot);
+        void finish_workspace(cudaStream_t stream, unsigned slot);
+#endif
 
         // Get the handle.
         inline cusparseHandle_t get_handle() { return m_handle; }

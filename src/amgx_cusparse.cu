@@ -43,6 +43,87 @@ Cusparse &Cusparse::get_instance()
     return s_instance;
 }
 
+#ifdef AMGX_USE_HIP
+namespace
+{
+void sparse_workspace_check(cudaError_t status)
+{
+    if (status != cudaSuccess)
+        FatalError(cudaGetErrorString(status), AMGX_ERR_CUDA_FAILURE);
+}
+}
+void *Cusparse::get_workspace(size_t bytes, cudaStream_t stream, unsigned slot)
+{
+    if (bytes == 0) return nullptr;
+    std::lock_guard<std::mutex> lock(m_workspace_mutex);
+    const auto thread = std::this_thread::get_id();
+    int device;
+    sparse_workspace_check(cudaGetDevice(&device));
+    for (auto &workspace : m_workspaces)
+    {
+        if (workspace.device != device || workspace.stream != stream || workspace.slot != slot || workspace.thread != thread)
+            continue;
+        // A destroyed stream may be replaced by a new stream at the same address.
+        // An explicit completion dependency also covers that stream ABA case.
+        if (stream != 0)
+            sparse_workspace_check(cudaStreamWaitEvent(stream, workspace.ready, 0));
+        if (workspace.capacity < bytes)
+        {
+            // Raw allocation is independent of AMGX resource memory-pool teardown.
+            // cudaFree waits for previous users, including an old stream incarnation.
+            sparse_workspace_check(cudaFree(workspace.data));
+            workspace.data = nullptr;
+            workspace.capacity = 0;
+            sparse_workspace_check(cudaMalloc(&workspace.data, bytes));
+            workspace.capacity = bytes;
+        }
+        return workspace.data;
+    }
+    m_workspaces.push_back({device, stream, slot, nullptr, 0, nullptr, thread});
+    auto &workspace = m_workspaces.back();
+    if (stream != 0)
+        sparse_workspace_check(cudaEventCreateWithFlags(&workspace.ready, cudaEventDisableTiming));
+    sparse_workspace_check(cudaMalloc(&workspace.data, bytes));
+    workspace.capacity = bytes;
+    return workspace.data;
+}
+
+void Cusparse::finish_workspace(cudaStream_t stream, unsigned slot)
+{
+    if (stream == 0) return; // Legacy default-stream ordering needs no event.
+    std::lock_guard<std::mutex> lock(m_workspace_mutex);
+    const auto thread = std::this_thread::get_id();
+    int device;
+    sparse_workspace_check(cudaGetDevice(&device));
+    for (auto &workspace : m_workspaces)
+    {
+        if (workspace.device == device && workspace.stream == stream && workspace.slot == slot && workspace.thread == thread)
+        {
+            sparse_workspace_check(cudaEventRecord(workspace.ready, stream));
+            return;
+        }
+    }
+    // Zero-byte requests have no workspace to mark.
+}
+
+void Cusparse::release_workspaces()
+{
+    std::lock_guard<std::mutex> lock(m_workspace_mutex);
+    if (m_workspaces.empty()) return;
+    int original_device;
+    sparse_workspace_check(cudaGetDevice(&original_device));
+    for (auto &workspace : m_workspaces)
+    {
+        sparse_workspace_check(cudaSetDevice(workspace.device));
+        sparse_workspace_check(cudaFree(workspace.data));
+        if (workspace.ready != nullptr)
+            sparse_workspace_check(cudaEventDestroy(workspace.ready));
+    }
+    m_workspaces.clear();
+    sparse_workspace_check(cudaSetDevice(original_device));
+}
+#endif
+
 template< class TConfig >
 void Cusparse::bsrmv(
     const typename TConfig::VecPrec alphaConst,
@@ -1043,13 +1124,18 @@ inline void generic_SpMV(cusparseHandle_t handle, cusparseOperation_t trans,
     // cuSPARSE does not like the offsetting required when latency hiding
     // it's possible to reverse the offsets, but requires extra kernel invocation 
     // and usually the dependent part of the call is smaller
-    if(rowOff > 0 || mb < cta_size * sm_count * 3)
+#ifdef AMGX_USE_HIP
+    constexpr int small_matrix_factor = 8;
+#else
+    constexpr int small_matrix_factor = 3;
+#endif
+    if(rowOff > 0 || mb < cta_size * sm_count * small_matrix_factor)
     {
         // Custom single-kernel SpMV, we could actually determine unroll factor
         // more accurately here by checking non-zeros per row
         constexpr int unroll_factor = 16;
         int nblocks = mb / cta_size + 1;
-        csrmv<unroll_factor><<<nblocks, cta_size>>>(mb, *alpha, val, rowPtr, colInd, x, *beta, y);
+        csrmv<unroll_factor><<<nblocks, cta_size, 0, stream>>>(mb, *alpha, val, rowPtr, colInd, x, *beta, y);
         cudaCheckError();
     }
     else
@@ -1068,11 +1154,20 @@ inline void generic_SpMV(cusparseHandle_t handle, cusparseOperation_t trans,
                               const_cast<MatType*>(vals), CUSPARSE_INDEX_32I, CUSPARSE_INDEX_32I, CUSPARSE_INDEX_BASE_ZERO, matType));
 
         // Use ALG2 for deterministic results when determinism_flag is set
+#ifdef AMGX_USE_HIP
+        // CSR stream reads the current structure directly, without adaptive analysis.
+        // Recreate descriptors so allocator address reuse cannot reuse stale metadata.
+        cusparseSpMVAlg_t spmv_alg = CUSPARSE_CSRMV_ALG2;
+#else
         cusparseSpMVAlg_t spmv_alg = Cusparse::get_instance().is_deterministic() ? CUSPARSE_CSRMV_ALG2 : CUSPARSE_CSRMV_ALG1;
+#endif
 
         size_t bufferSize = 0;
         cusparseCheckError(cusparseSpMV_bufferSize(handle, trans, alpha, matA_descr, vecX_descr, beta, vecY_descr, matType, spmv_alg, &bufferSize));
 
+#ifdef AMGX_USE_HIP
+        void *dBuffer = Cusparse::get_instance().get_workspace(bufferSize, stream, 0);
+#else
         void* dBuffer = NULL;
         if(bufferSize > 0)
         {
@@ -1083,17 +1178,17 @@ inline void generic_SpMV(cusparseHandle_t handle, cusparseOperation_t trans,
             }
         }
 
-#ifdef AMGX_USE_HIP
-        // ROCm's CSR algorithms analyze descriptor state before computation.
-        cusparseCheckError(hipsparseSpMV_preprocess(handle, trans, alpha, matA_descr,
-                          vecX_descr, beta, vecY_descr, matType, spmv_alg, dBuffer));
 #endif
         cusparseCheckError(cusparseSpMV(handle, trans, alpha, matA_descr, vecX_descr, beta, vecY_descr, matType, spmv_alg, dBuffer) );
 
+#ifdef AMGX_USE_HIP
+        if (bufferSize > 0) Cusparse::get_instance().finish_workspace(stream, 0);
+#endif
         cusparseCheckError(cusparseDestroySpMat(matA_descr));
         cusparseCheckError(cusparseDestroyDnVec(vecX_descr));
         cusparseCheckError(cusparseDestroyDnVec(vecY_descr));
 
+#ifndef AMGX_USE_HIP
         if(bufferSize > 0)
         {
             cudaError_t cuda_rc = amgx::memory::cudaFreeAsync(dBuffer);
@@ -1102,6 +1197,7 @@ inline void generic_SpMV(cusparseHandle_t handle, cusparseOperation_t trans,
                 FatalError("cudaFreeAsync failed in generic_SpMV", AMGX_ERR_CUDA_FAILURE);
             }
         }
+#endif
     }
 }
 
@@ -1121,7 +1217,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
                              const cudaStream_t& stream)
 {
     // Run cuSparse on selected stream
-    cusparseCheckError(cusparseSetStream(handle, stream));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, stream)); }
 
     if (blockDim == 1)
     {
@@ -1133,7 +1229,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
     }
 
     // Reset cuSparse to default stream
-    cusparseCheckError(cusparseSetStream(handle, 0));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, 0)); }
 }
 
 inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, cusparseOperation_t trans,
@@ -1152,7 +1248,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
                              const cudaStream_t& stream)
 {
     // Run cuSparse on selected stream
-    cusparseCheckError(cusparseSetStream(handle, stream));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, stream)); }
 
     if (blockDim == 1)
     {
@@ -1164,7 +1260,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
     }
 
     // Reset cuSparse to default stream
-    cusparseCheckError(cusparseSetStream(handle, 0));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, 0)); }
 }
 
 inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, cusparseOperation_t trans,
@@ -1396,7 +1492,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
                              const cudaStream_t& stream)
 {
     // Run cuSparse on selected stream
-    cusparseCheckError(cusparseSetStream(handle, stream));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, stream)); }
 
     if (blockDim == 1)
     {
@@ -1408,7 +1504,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
     }
 
     // Reset cuSparse to default stream
-    cusparseCheckError(cusparseSetStream(handle, 0));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, 0)); }
 }
 
 inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, cusparseOperation_t trans,
@@ -1427,7 +1523,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
                              const cudaStream_t& stream)
 {
     // Run cuSparse on selected stream
-    cusparseCheckError(cusparseSetStream(handle, stream));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, stream)); }
 
     if (blockDim == 1)
     {
@@ -1439,7 +1535,7 @@ inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, c
     }
 
     // Reset cuSparse to default stream
-    cusparseCheckError(cusparseSetStream(handle, 0));
+    if (stream != 0) { cusparseCheckError(cusparseSetStream(handle, 0)); }
 }
 
 inline void Cusparse::bsrmv( cusparseHandle_t handle, cusparseDirection_t dir, cusparseOperation_t trans,
@@ -1606,6 +1702,12 @@ generic_SpMM(cusparseHandle_t handle, cusparseOperation_t transA,
         cusparseSpMM_bufferSize(handle, transA, CUSPARSE_OPERATION_NON_TRANSPOSE, alpha, matA_descr, matB_descr,
                                 beta, matC_descr, matType, CUSPARSE_SPMM_ALG_DEFAULT, &bufferSize));
 
+#ifdef AMGX_USE_HIP
+    cudaStream_t stream;
+    cusparseCheckError(hipsparseGetStream(handle, &stream));
+    void *dBuffer = Cusparse::get_instance().get_workspace(bufferSize, stream, 1);
+    // CSR default/row-split has no structural preprocessing state in rocSPARSE.
+#else
     void* dBuffer = NULL;
     if(bufferSize > 0)
     {
@@ -1616,10 +1718,6 @@ generic_SpMM(cusparseHandle_t handle, cusparseOperation_t transA,
         }
     }
 
-#ifdef AMGX_USE_HIP
-    cusparseCheckError(hipsparseSpMM_preprocess(handle, transA, CUSPARSE_OPERATION_NON_TRANSPOSE,
-                      alpha, matA_descr, matB_descr, beta, matC_descr, matType,
-                      CUSPARSE_SPMM_ALG_DEFAULT, dBuffer));
 #endif
 
     // Compute the sparse matrix - dense matrix product
@@ -1627,11 +1725,15 @@ generic_SpMM(cusparseHandle_t handle, cusparseOperation_t transA,
         cusparseSpMM(handle, transA, CUSPARSE_OPERATION_NON_TRANSPOSE, alpha, matA_descr, matB_descr, beta,
                      matC_descr, matType, CUSPARSE_SPMM_ALG_DEFAULT, dBuffer));
 
+#ifdef AMGX_USE_HIP
+    if (bufferSize > 0) Cusparse::get_instance().finish_workspace(stream, 1);
+#endif
     // Clean up
     cusparseCheckError(cusparseDestroySpMat(matA_descr));
     cusparseCheckError(cusparseDestroyDnMat(matB_descr));
     cusparseCheckError(cusparseDestroyDnMat(matC_descr));
 
+#ifndef AMGX_USE_HIP
     if(bufferSize > 0)
     {
         cudaError_t cuda_rc = amgx::memory::cudaFreeAsync(dBuffer);
@@ -1640,6 +1742,7 @@ generic_SpMM(cusparseHandle_t handle, cusparseOperation_t transA,
             FatalError("cudaFreeAsync failed in generic_SpMM", AMGX_ERR_CUDA_FAILURE);
         }
     }
+#endif
 }
 
 void

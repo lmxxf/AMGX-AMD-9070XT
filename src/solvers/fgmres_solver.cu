@@ -8,6 +8,9 @@
 #include <util.h>
 #include <cutil.h>
 #include <norm.h>
+#ifdef AMGX_USE_HIP
+#include <amgx_cublas.h>
+#endif
 
 //TODO remove synchronization from this module by moving host operations to the device
 
@@ -491,14 +494,39 @@ FGMRES_Solver<T_Config>::solve_iteration( VVector &b, VVector &x, bool xIsZero )
     //obtain v_m+1 := A*z_m
     A.apply( subspace.Z(m), subspace.V(m + 1) );
 
-    // Modified Gram-Schmidt
-    for ( int i = subspace.get_smallest_m(); i <= m; i++ )
+    bool device_mgs = false;
+#ifdef AMGX_USE_HIP
+    if constexpr (T_Config::memSpace == AMGX_device)
     {
-        // H(i,m) = <V(i),V(m+1)>
-        m_H(i, m) = dot(A, subspace.V(i), subspace.V(m + 1));
-        // V(m+1) -= H(i, m) * V(i)
-        axpy( subspace.V(i), subspace.V(m + 1), -m_H(i, m), offset, size );
+        if (!A.is_matrix_distributed())
+        {
+            const int first = subspace.get_smallest_m();
+            const int last = m;
+            const int block_size = subspace.V(m + 1).get_block_size();
+            std::vector<const ValueTypeB *> basis(last + 1);
+            for (int j = first; j <= last; ++j)
+                basis[j] = subspace.V(j).raw() + offset * block_size;
+            Cublas::modified_gram_schmidt(size * block_size, first, last, m_R,
+                basis.data(), subspace.V(m + 1).raw() + offset * block_size,
+                &m_H(first, m));
+            subspace.V(m + 1).dirtybit = 1;
+            device_mgs = true;
+        }
     }
+#endif
+    if (!device_mgs)
+    {
+        // Modified Gram-Schmidt
+        for ( int i = subspace.get_smallest_m(); i <= m; i++ )
+        {
+            // H(i,m) = <V(i),V(m+1)>
+            m_H(i, m) = dot(A, subspace.V(i), subspace.V(m + 1));
+            // V(m+1) -= H(i, m) * V(i)
+            axpy( subspace.V(i), subspace.V(m + 1), -m_H(i, m), offset, size );
+        }
+
+    }
+
 
     //H(m+1,m) = || v_m+1 ||
     m_H(m + 1, m) = get_norm(A, subspace.V(m + 1), L2);

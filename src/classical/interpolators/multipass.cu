@@ -2181,7 +2181,7 @@ void Multipass_Interpolator<TemplateConfig<AMGX_device, t_vecPrec, t_matPrec, t_
                     assigned_set_fill<<<nblocks, nthreads>>>(assigned.size(), assigned_in_pass.raw(), assigned_offs.raw(), assigned_set.raw());
                     cudaCheckError();
 
-                    int max_c_hat_size = thrust::reduce(C_hat_size_.begin(), C_hat_size_.end(), -1, thrust::maximum<int>());
+                    int max_c_hat_size = thrust_wrapper::reduce<AMGX_device>(C_hat_size_.begin(), C_hat_size_.end(), -1, thrust::maximum<int>());
 
                     int hash_size = pow(2, ceil(log2(max_c_hat_size)));
 

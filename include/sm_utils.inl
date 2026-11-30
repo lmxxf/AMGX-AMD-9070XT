@@ -109,7 +109,11 @@ static __device__ __forceinline__ unsigned long long brev( unsigned long long sr
 static __device__ __forceinline__ int lane_id()
 {
 #ifdef AMGX_USE_HIP
+#if defined(__AMDGCN_WAVEFRONT_SIZE) && __AMDGCN_WAVEFRONT_SIZE == 32
+    return __lane_id();
+#else
     return warpSize == 32 ? __lane_id() : (__lane_id() & 31);
+#endif
 #else
     int id;
     asm( "mov.u32 %0, %%laneid;" : "=r"(id) );
@@ -138,7 +142,11 @@ static __device__ __forceinline__ int warp_id()
 // On Wave32 the shift is zero; on Wave64 each half-wave remains independent.
 static __device__ __forceinline__ int logical_warp_offset()
 {
+#if defined(__AMDGCN_WAVEFRONT_SIZE) && __AMDGCN_WAVEFRONT_SIZE == 32
+    return 0;
+#else
     return warpSize == 32 ? 0 : (__lane_id() & ~31u);
+#endif
 }
 #endif
 
@@ -281,7 +289,11 @@ static __device__ __forceinline__ void load_vec4( double (&u)[4], const double *
 static __device__ __forceinline__ unsigned int ballot(int p, unsigned int mask = DEFAULT_MASK)
 {
 #if defined(AMGX_USE_HIP)
+#if defined(__AMDGCN_WAVEFRONT_SIZE) && __AMDGCN_WAVEFRONT_SIZE == 32
+    return static_cast<unsigned int>(__ballot(p)) & mask;
+#else
     return static_cast<unsigned int>(__ballot(p) >> logical_warp_offset()) & mask;
+#endif
 #elif CUDART_VERSION >= 9000
     return __ballot_sync(mask, p);
 #else
@@ -292,7 +304,12 @@ static __device__ __forceinline__ unsigned int ballot(int p, unsigned int mask =
 static __device__ __forceinline__ unsigned int any(int p, unsigned int mask = DEFAULT_MASK)
 {
 #if defined(AMGX_USE_HIP)
+#if defined(__AMDGCN_WAVEFRONT_SIZE) && __AMDGCN_WAVEFRONT_SIZE == 32
+    if (mask == DEFAULT_MASK) return __any(p);
+#else
+    // New HIP toolchains omit the wave-size macro; warpSize folds per target.
     if (warpSize == 32 && mask == DEFAULT_MASK) return __any(p);
+#endif
     return ballot(p, mask) != 0;
 #elif CUDART_VERSION >= 9000
     return __any_sync(mask, p);
@@ -304,7 +321,11 @@ static __device__ __forceinline__ unsigned int any(int p, unsigned int mask = DE
 static __device__ __forceinline__ unsigned int all(int p, unsigned int mask = DEFAULT_MASK)
 {
 #if defined(AMGX_USE_HIP)
+#if defined(__AMDGCN_WAVEFRONT_SIZE) && __AMDGCN_WAVEFRONT_SIZE == 32
+    if (mask == DEFAULT_MASK) return __all(p);
+#else
     if (warpSize == 32 && mask == DEFAULT_MASK) return __all(p);
+#endif
     const unsigned int active = static_cast<unsigned int>(__activemask() >> logical_warp_offset());
     return ballot(p, mask) == (active & mask);
 #elif CUDART_VERSION >= 9000

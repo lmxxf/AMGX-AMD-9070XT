@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """In-process warmup and steady-state AMGX C API measurement; NumPy only."""
-import argparse, ctypes as C, hashlib, json, os, pathlib, platform, statistics, time
+import argparse, ctypes as C, hashlib, json, os, pathlib, platform, statistics, time, shutil
 os.environ['OPENBLAS_NUM_THREADS']='1'
 os.environ['OMP_NUM_THREADS']='1'
 import numpy as np
@@ -45,19 +45,26 @@ class API:
           'solver_get_iteration_residual':[P,I,I,C.POINTER(C.c_double)]}
         for name,args in specs.items():f=getattr(self.lib,'AMGX_'+name);f.argtypes=args;f.restype=I
         if backend=='hip':
-            candidates=list((pathlib.Path(os.environ['ROCM'])/'bin').glob('amdhip64*.dll'))
-            if len(candidates)!=1:raise RuntimeError(f'Expected one HIP runtime DLL, found {candidates}')
-            # Synchronize the exact runtime already imported by AMGX. Windows
-            # can have different SDK/system DLLs with the same basename.
-            kernel32=C.WinDLL('kernel32',use_last_error=True)
-            kernel32.GetModuleHandleW.argtypes=[C.c_wchar_p];kernel32.GetModuleHandleW.restype=P
-            handle=kernel32.GetModuleHandleW(candidates[0].name)
-            if not handle:raise OSError(C.get_last_error(),'AMGX HIP runtime module not loaded')
-            self.runtime=C.CDLL(candidates[0].name,handle=handle);self.sync_fn=self.runtime.hipDeviceSynchronize
-            kernel32.GetModuleFileNameW.argtypes=[P,C.c_wchar_p,I];kernel32.GetModuleFileNameW.restype=I
-            filename=C.create_unicode_buffer(32768)
-            if not kernel32.GetModuleFileNameW(handle,filename,len(filename)):raise OSError(C.get_last_error())
-            self.runtime_path=filename.value
+            if os.name=='nt':
+                candidates=list((pathlib.Path(os.environ['ROCM'])/'bin').glob('amdhip64*.dll'))
+                if len(candidates)!=1:raise RuntimeError(f'Expected one HIP runtime DLL, found {candidates}')
+                kernel32=C.WinDLL('kernel32',use_last_error=True)
+                kernel32.GetModuleHandleW.argtypes=[C.c_wchar_p];kernel32.GetModuleHandleW.restype=P
+                handle=kernel32.GetModuleHandleW(candidates[0].name)
+                if not handle:raise OSError(C.get_last_error(),'AMGX HIP runtime module not loaded')
+                self.runtime=C.CDLL(candidates[0].name,handle=handle);self.sync_fn=self.runtime.hipDeviceSynchronize
+                kernel32.GetModuleFileNameW.argtypes=[P,C.c_wchar_p,I];kernel32.GetModuleFileNameW.restype=I
+                filename=C.create_unicode_buffer(32768)
+                if not kernel32.GetModuleFileNameW(handle,filename,len(filename)):raise OSError(C.get_last_error())
+                self.runtime_path=filename.value
+            else:
+                # AMGX has already loaded its runtime. Resolve that exact mapping,
+                # rather than opening an SDK candidate with a different build/hash.
+                mapped={line.split(maxsplit=5)[5].strip() for line in pathlib.Path('/proc/self/maps').read_text().splitlines()
+                        if len(line.split(maxsplit=5))==6 and '/libamdhip64.so' in line.split(maxsplit=5)[5]}
+                if len(mapped)!=1:raise RuntimeError(f'Expected one loaded HIP runtime, found {sorted(mapped)}')
+                self.runtime_path=mapped.pop()
+                self.runtime=C.CDLL(self.runtime_path);self.sync_fn=self.runtime.hipDeviceSynchronize
 
         else:self.runtime=C.CDLL('/usr/local/cuda/lib64/libcudart.so');self.sync_fn=self.runtime.cudaDeviceSynchronize
         self.sync_fn.argtypes=[];self.sync_fn.restype=I
@@ -138,6 +145,7 @@ def main():
     data['library_sha256']=fingerprint;data['source_revision']=a.revision
     api=API(a.library,a.backend)
     data['runtime_version_api']=api.runtime_version
+    data['runtime_policy']=getattr(api,'runtime_policy',{})
     if hasattr(api,'runtime_path'):
         data['loaded_runtime_path']=api.runtime_path
         data['loaded_runtime_sha256']=hashlib.sha256(pathlib.Path(api.runtime_path).read_bytes()).hexdigest()
@@ -154,5 +162,7 @@ def main():
             if key in data['runs']:continue
             data['runs'][key]=run_case(api,n,name,cfg,a.warmups,a.repeats,complex_case,a.output.parent/'solutions'/a.backend)
             a.output.write_text(json.dumps(data,indent=2)+'\n')
+            archive=a.output.parent/'solutions'/a.output.stem/a.backend;archive.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(a.output.parent/'solutions'/a.backend/(key+'.npy'),archive/(key+'.npy'))
     finally:api.close()
 if __name__=='__main__':main()

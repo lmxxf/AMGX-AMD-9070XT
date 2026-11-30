@@ -3,6 +3,11 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <amgx_cublas.h>
+#ifdef AMGX_USE_HIP
+#include <amgx_cusparse.h>
+#include <vector>
+#include <mutex>
+#endif
 #ifdef AMGX_USE_LAPACK
 #include "mkl.h"
 #endif
@@ -400,7 +405,122 @@ cublasStatus_t cublas_scal(cublasHandle_t handle, int n,
     return cublasZdscal(handle, n, alpha, x, incx);
 }
 
+#ifdef AMGX_USE_HIP
+void check_blas_cuda(cudaError_t status)
+{
+    if (status != cudaSuccess)
+        FatalError(cudaGetErrorString(status), AMGX_ERR_CUDA_FAILURE);
+}
+
+// Keep scalar mode private: ordinary AMGX BLAS calls continue to use their host handle.
+class DevicePointerBlas
+{
+    struct Entry { int device; cublasHandle_t handle; };
+    std::vector<Entry> entries;
+public:
+    cublasHandle_t get()
+    {
+        int device;
+        check_blas_cuda(cudaGetDevice(&device));
+        Entry *entry = nullptr;
+        for (auto &candidate : entries)
+            if (candidate.device == device) { entry = &candidate; break; }
+        if (entry == nullptr)
+        {
+            entries.push_back({device, nullptr});
+            entry = &entries.back();
+        }
+        if (entry->handle == nullptr)
+        {
+            cublasHandle_t handle = nullptr;
+            cublasCheckError(cublasCreate(&handle));
+            cublasStatus_t status = cublasSetPointerMode(handle, CUBLAS_POINTER_MODE_DEVICE);
+            if (status != CUBLAS_STATUS_SUCCESS)
+            {
+                cublasCheckError(cublasDestroy(handle));
+                cublasCheckError(status);
+            }
+            entry->handle = handle;
+        }
+        return entry->handle;
+    }
+
+    void clear()
+    {
+        if (entries.empty()) return;
+        int original_device;
+        check_blas_cuda(cudaGetDevice(&original_device));
+        for (auto &entry : entries)
+        {
+            check_blas_cuda(cudaSetDevice(entry.device));
+            if (entry.handle != nullptr)
+                cublasCheckError(cublasDestroy(entry.handle));
+            entry.handle = nullptr;
+        }
+        entries.clear();
+        check_blas_cuda(cudaSetDevice(original_device));
+    }
+    ~DevicePointerBlas() { clear(); }
+};
+
+DevicePointerBlas &device_pointer_blas()
+{
+    static DevicePointerBlas handles;
+    return handles;
+}
+
+std::mutex &mgs_mutex()
+{
+    static std::mutex mutex;
+    return mutex;
+}
+
+template <typename T>
+__global__ void negate_mgs_scalar(const T *value, T *negative)
+{
+    *negative = types::util<T>::invert(*value);
+}
+#endif
+
 } // anonymous namespace.
+
+#ifdef AMGX_USE_HIP
+void Cublas::destroy_device_handle()
+{
+    std::lock_guard<std::mutex> lock(mgs_mutex());
+    device_pointer_blas().clear();
+}
+
+template <typename T>
+void Cublas::modified_gram_schmidt(int n, int first, int last, int capacity,
+                                  const T *const *basis, T *w, T *column)
+{
+    std::lock_guard<std::mutex> lock(mgs_mutex());
+    cublasHandle_t handle = device_pointer_blas().get();
+    if (first < 0 || last < first || last >= capacity || n < 0)
+        FatalError("Invalid device MGS dimensions", AMGX_ERR_BAD_PARAMETERS);
+    // Reserve for the complete restart, not one new allocation per column.
+    const size_t count = static_cast<size_t>(capacity);
+    T *coefficients = static_cast<T *>(Cusparse::get_instance().get_workspace(
+                         2 * count * sizeof(T), 0, 4));
+    T *negative = coefficients + count;
+    for (int i = first; i <= last; ++i)
+    {
+        // This is still sequential MGS: the next dot reads the updated w.
+        cublasCheckError(cublas_dotc(handle, n, basis[i], 1, w, 1, coefficients + i));
+        negate_mgs_scalar<<<1, 1>>>(coefficients + i, negative + i);
+        cublasCheckError(cublas_axpy(handle, n, negative + i, basis[i], 1, w, 1));
+    }
+    cudaCheckError();
+    check_blas_cuda(cudaMemcpy(column, coefficients + first,
+                    (last - first + 1) * sizeof(T), cudaMemcpyDeviceToHost));
+}
+
+template void Cublas::modified_gram_schmidt(int, int, int, int, const float *const *, float *, float *);
+template void Cublas::modified_gram_schmidt(int, int, int, int, const double *const *, double *, double *);
+template void Cublas::modified_gram_schmidt(int, int, int, int, const cuComplex *const *, cuComplex *, cuComplex *);
+template void Cublas::modified_gram_schmidt(int, int, int, int, const cuDoubleComplex *const *, cuDoubleComplex *, cuDoubleComplex *);
+#endif
 
 void Cublas::set_pointer_mode_device()
 {

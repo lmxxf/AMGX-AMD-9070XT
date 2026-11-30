@@ -17,6 +17,7 @@
 #include <vector.h>
 #include <matrix.h>
 #include <complex>
+#include <algorithm>
 #include <thrust/inner_product.h>
 #include <thrust_wrapper.h>
 #include <amgx_cublas.h>
@@ -159,6 +160,37 @@ void thrust_axpy(ForwardIterator1 first1,
                      AXPY<ScalarType>(alpha));
 }
 
+#ifdef AMGX_USE_HIP
+// Elementwise updates need no temporary storage or host synchronization.
+// Keep the same functors and expression order as the Thrust implementation.
+template <typename Iterator, typename Function>
+__global__ void vector_update_kernel(Iterator first, size_t count, Function function)
+{
+    for (size_t i = size_t(blockIdx.x) * blockDim.x + threadIdx.x; i < count;
+         i += size_t(blockDim.x) * gridDim.x)
+    {
+        function(first[i]);
+    }
+}
+
+template <int MemSpace, typename Iterator, typename Function>
+void vector_update(Iterator first, size_t count, Function function)
+{
+    if constexpr (MemSpace == AMGX_device)
+    {
+        if (count == 0) return;
+        // 256 threads = eight Wave32 warps; up to 4096 CTAs for large vectors.
+        const unsigned blocks = static_cast<unsigned>(std::min<size_t>((count + 255) / 256, 4096));
+        vector_update_kernel<<<blocks, 256>>>(first, count, function);
+        cudaCheckError();
+    }
+    else
+    {
+        thrust_wrapper::for_each<MemSpace>(first, first + count, function);
+    }
+}
+#endif
+
 template <int MemSpace,
           typename InputIterator1,
           typename InputIterator2,
@@ -173,12 +205,17 @@ void thrust_axpby(InputIterator1 first1,
                   ScalarType2 beta)
 {
     size_t N = last1 - first1;
+#ifdef AMGX_USE_HIP
+    vector_update<MemSpace>(amgx::thrust::make_zip_iterator(amgx::thrust::make_tuple(first1, first2, output)),
+                           N, AXPBY<ScalarType1, ScalarType2>(alpha, beta));
+#else
     thrust_wrapper::for_each<MemSpace>(amgx::thrust::make_zip_iterator(amgx::thrust::make_tuple(first1, first2, output)),
                      amgx::thrust::make_zip_iterator(amgx::thrust::make_tuple(first1, first2, output)) + N,
                      AXPBY<ScalarType1, ScalarType2>(alpha, beta));
+#endif
 }
 
-template <typename InputIterator1,
+template <int MemSpace, typename InputIterator1,
           typename InputIterator2,
           typename InputIterator3,
           typename OutputIterator,
@@ -195,9 +232,14 @@ void thrust_axpbypcz(InputIterator1 first1,
                      ScalarType3 gamma)
 {
     size_t N = last1 - first1;
+#ifdef AMGX_USE_HIP
+    vector_update<MemSpace>(amgx::thrust::make_zip_iterator(amgx::thrust::make_tuple(first1, first2, first3, output)),
+                           N, AXPBYPCZ<ScalarType1, ScalarType2, ScalarType3>(alpha, beta, gamma));
+#else
     amgx::thrust::for_each(amgx::thrust::make_zip_iterator(amgx::thrust::make_tuple(first1, first2, first3, output)),
                      amgx::thrust::make_zip_iterator(amgx::thrust::make_tuple(first1, first2, first3, output)) + N,
                      AXPBYPCZ<ScalarType1, ScalarType2, ScalarType3>(alpha, beta, gamma));
+#endif
 }
 
 template <typename InputIterator1,
@@ -287,7 +329,7 @@ void axpbypcz(const Vector &x, const Vector &y, const Vector &z, Vector &out, Sc
     if (out.get_block_dimx() == -1) { FatalError("out block dims not set", AMGX_ERR_NOT_IMPLEMENTED); }
 
 #endif
-    thrust_axpbypcz(x.begin() + offset * x.get_block_size(),
+    thrust_axpbypcz<Vector::TConfig::memSpace>(x.begin() + offset * x.get_block_size(),
                     x.begin() + (offset + size) * x.get_block_size(),
                     y.begin() + offset * x.get_block_size(),
                     z.begin() + offset * x.get_block_size(),

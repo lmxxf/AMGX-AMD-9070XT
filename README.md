@@ -30,7 +30,8 @@ AMGX-AMD-9070XT/
 ├── ecosystem/                    # [NEW] One-command Linux installation, bridge sources, and 3D validation for three open-source engineering/scientific packages
 │   ├── openfoam_cfd/             #   ├─ OpenFOAM in-process plugin (plugin/amgxFoamSolver.C) and 64³ 3D cavity-flow demo
 │   ├── petsc/                    #   ├─ PETSc v3.21.6 patches removing the nvcc requirement (patches/) and native -pc_type amgx 3D Poisson validation
-│   └── pyamgx/                   #   └─ Unmodified official Python bindings and 80³ strongly anisotropic 3D heat-conduction demo (22.09x speedup)
+│   ├── pyamgx/                   #   ├─ Unmodified official Python bindings and 80³ strongly anisotropic 3D heat-conduction demo (22.09x speedup)
+│   └── ev_battery_cooling/       #   └─ [Visual CAE Demo] 1.08M-cell 3D EV battery serpentine liquid-cooling plate simulation & thermal dashboard PNG
 ├── benchmarks/                   # [NEW] Cross-machine benchmark suite (RX 9070 XT vs DGX Spark GB10)
 │   └── cross_gpu_benchmark/      #   └─ 166 upstream test instances, 32³~100³ benchmarks up to one million rows in FP64 / complex dZZI, and raw JSON
 │
@@ -149,6 +150,11 @@ The `ecosystem/` directory provides both **one-command validation scripts requir
 | **1. [`OpenFOAM`](ecosystem/openfoam_cfd/README.md)** | Open-source computational fluid dynamics (CFD) | `bash ecosystem/openfoam_cfd/install_linux.sh` | `bash ecosystem/openfoam_cfd/run_demo_linux.sh` |
 | **2. [`PETSc`](ecosystem/petsc/README.md)** | Scientific computing and multiphysics finite-element infrastructure | `bash ecosystem/petsc/install_linux.sh` | `bash ecosystem/petsc/run_demo_linux.sh` |
 | **3. [`pyamgx`](ecosystem/pyamgx/README.md)** | Official Python / SciPy sparse-solver interface | `bash ecosystem/pyamgx/install_linux.sh` | `bash ecosystem/pyamgx/run_demo_linux.sh` |
+| **4. [`EV Battery Cooling`](ecosystem/ev_battery_cooling/README.md)** | **1.08M-cell 3D EV battery serpentine liquid-cooling CAE simulation + visual dashboard** | `bash ecosystem/ev_battery_cooling/install_linux.sh` | `bash ecosystem/ev_battery_cooling/run_demo_linux.sh` |
+
+<p align="center">
+  <img src="ecosystem/ev_battery_cooling/results/ev_battery_cooling_dashboard.png" alt="3D EV Battery Pack Liquid-Cooling Plate Simulation on RX 9070 XT" width="880"/>
+</p>
 
 The following sections explain **how to link these components into existing projects and production cases**.
 

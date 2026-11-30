@@ -30,7 +30,8 @@ AMGX-AMD-9070XT/
 ├── ecosystem/                    # 【新增】三大开源工业/科学软件 Linux 一键安装、桥接源码与三维算例对账
 │   ├── openfoam_cfd/             #   ├─ OpenFOAM 同进程插件源码 (plugin/amgxFoamSolver.C) 与 64³ 三维方腔流演示
 │   ├── petsc/                    #   ├─ PETSc v3.21.6 去 nvcc 绑定补丁 (patches/) 与原生 -pc_type amgx 三维泊松对账
-│   └── pyamgx/                   #   └─ 官方 Python 绑定零改源码构建与 80³ 强各向异性三维热传导 (22.09x 提速) 演示
+│   ├── pyamgx/                   #   ├─ 官方 Python 绑定零改源码构建与 80³ 强各向异性三维热传导 (22.09x 提速) 演示
+│   └── ev_battery_cooling/       #   └─ 【可视化工业算例】108 万网格新能源汽车电池包蛇形水冷板三维热流耦合仿真与四宫格高清热像图
 ├── benchmarks/                   # 【新增】双机（RX 9070 XT vs DGX Spark GB10）对比评测套件
 │   └── cross_gpu_benchmark/      #   └─ 166 项原厂单测对账与 32³~100³ 百万行 FP64 / 复数 dZZI 基准脚本及原始 JSON
 │
@@ -145,6 +146,11 @@ cmake --install build-hip
 | **1. [`OpenFOAM`](ecosystem/openfoam_cfd/README.md)** | 开源流体力学（CFD）求解器 | `bash ecosystem/openfoam_cfd/install_linux.sh` | `bash ecosystem/openfoam_cfd/run_demo_linux.sh` |
 | **2. [`PETSc`](ecosystem/petsc/README.md)** | 科学计算与多物理场有限元底座 | `bash ecosystem/petsc/install_linux.sh` | `bash ecosystem/petsc/run_demo_linux.sh` |
 | **3. [`pyamgx`](ecosystem/pyamgx/README.md)** | 官方 Python / SciPy 稀疏求解接口 | `bash ecosystem/pyamgx/install_linux.sh` | `bash ecosystem/pyamgx/run_demo_linux.sh` |
+| **4. [`新能源汽车电池液冷板`](ecosystem/ev_battery_cooling/README.md)** | **108 万网格三维蛇形水道热流耦合仿真（跑完自动生成四宫格热像流场大图）** | `bash ecosystem/ev_battery_cooling/install_linux.sh` | `bash ecosystem/ev_battery_cooling/run_demo_linux.sh` |
+
+<p align="center">
+  <img src="ecosystem/ev_battery_cooling/results/ev_battery_cooling_dashboard.png" alt="RX 9070 XT 108万网格新能源汽车快充液冷板三维热流仿真看板" width="880"/>
+</p>
 
 下面分别说明 **如何把它们链接进你自己的现有工程与真实算例**：
 

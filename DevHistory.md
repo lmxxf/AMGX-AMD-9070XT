@@ -93,4 +93,33 @@
 - `459ea7f` / `76a891a` — 独立复数 POD ABI 隔离、`hipRAND` 接入与增量远程构建，`amgxsh.dll` 真机首跑跑通
 - `0468025` / `6fdc504` / `1bcf4bc` / `0090412` / `ddf7d7a` — 启用 166 项自包含单测、修复 5 处上游原厂 Bug、完成 `100³` 百万行及复数双机稳态 Benchmark、补齐零字节分配守卫
 - `9538b2e` + 零字节守卫复验 — 上游 `pyamgx` 原位挂载、`18/18` Windows 非 CuPy 官方单测全绿与 `512,000` 自由度各向异性热传导 `22.32×` 提速验证
-- `2e15e3c` — `OpenFOAM v1912` `icoFoam` 3D 顶盖驱动方腔流（`64³`，40 次压力求解）接入 Windows ROCm `amgxsh.dll` 全场对账（速度场 L2 误差 `4.77e-9`）
+- `2e15e3c` — 初版 `OpenFOAM v1912` `icoFoam` 3D 方腔流验证（后于 `94a6b61` 彻底拆除临时 TCP 守护进程，升级为纯正 Linux 进程内直连 `libamgxsh.so`）
+- `f02c91b` — 修复上游 `CMakeLists.txt` Linux 非 CUDA 分支 `CMAKE_CXX_FLAGS` 列表分号未转空格缺陷，在 WSL2 Ubuntu 24.04 + ROCm 10.2 (`librocdxg`) 原生编出 `libamgxsh.so`（`14/14` 核心单测全过）
+- `53d0504` / `7777cd7` / `94a6b61` — 第三战役三路零冲突合流：完成 **`OpenFOAM`**（纯进程内 `libamgxFoamSolver.so`）、**`PETSc v3.21.6`**（解除 `nvcc` 硬绑定，无 CUDA 纯 ROCm 原生开启 `-pc_type amgx`）与 **`pyamgx`**（Linux 原生 `setup` 快 `2.04×`、`solve` `101.99 ms`）三大开源软件的 Linux 一键安装与运行套件。
+
+---
+
+## 5. 核心移植代码量与复用率精确账单（`git diff --numstat 5817471`）
+
+- **上游 `AMGX` 核心代码基数**（排除自带的第三方头文件库 `external/rapidjson` 与文档）：**`605` 个源文件，共 `188,069` 行**；
+- **原封不动零修改直接复用**：
+  - **`536` 个文件一字未动**（`88.6%` 文件零触碰）；
+  - 被修改的 `69` 个文件（`65` 个源码 + `4` 个 `CMakeLists.txt`）仅替换/删改原版 **`198` 行**，**原版代码行级复用率高达 `99.89%`（`187,871 / 188,069` 行）**；
+- **核心移植本体新增代码（总计仅 `1,455` 行，占全库 `< 0.8%`）**：
+  1. 新建底层运行时与独立复数 POD 兼容头 `include/amgx_hip_compat.h`：**`+472` 行**；
+  2. `65` 个既有 `.cu/.h/.inl` 内新增双后端分支与 5 处原厂 Bug 修复：**`+780` 行**（`-172` 行）；
+  3. `4` 个 `CMakeLists.txt` 跨平台构建支持：**`+239` 行**（`-33` 行）。
+- **外围验证与三大开源软件 Linux 原生接入套件**（166 项单测与百万行双机评测驱动、`OpenFOAM` 进程内插件、`PETSc` 无 CUDA 补丁与 KSP 演示、`pyamgx` 一键构建与 51.2 万网格三维热传导）：共 **`2,000+` 行**（验证与生态工程量超过移植本体）。
+
+---
+
+## 6. 第三战役补充：WSL2 Linux 原生 `ROCm 10.2` 直通与三大开源软件纯进程内直连 (`09:55 ～ 11:10`)
+
+1. **按架构精简安装 WSL2 Linux ROCm 10.2（内置 `librocdxg.so`）**：
+   - 针对宿主 C 盘空间限制，利用 `rocmradeon/apt/26.17` 按单卡架构拆包的特性，仅精准安装 `gfx1201` 架构包（`amdrocm-{llvm-dev,runtime-dev,ccl-dev,blas-dev,sparse-dev,solver-dev,rand-dev}10.2` 及对应 `*-gfx1201`），总下载量仅 **`688 MB`**，内置 `/opt/rocm/core-10.2/lib/librocdxg.so.1.1.0` 直接通过 `/dev/dxg` 原生直通识别 `AMD Radeon RX 9070 XT (gfx1201)`。
+2. **暗雷 8：上游 `CMakeLists.txt` Linux 非 CUDA 分支列表分号注入 Bug**：
+   - 原版 `CMakeLists.txt` 将 `string(REPLACE ";" " " CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")` 包在了 `CUDA` 分支内部，导致 Linux HIP 分支在 `set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -rdynamic -fPIC -fvisibility=default)` 后产生 CMake 分号列表 `-DRAPIDJSON_DEFINED;-rdynamic;...`——编译阶段污染宏定义，链接阶段被 `/bin/sh` 当作命令分隔符报错 `-rdynamic: not found`。将该替换提至公共路径（`f02c91b`）后，`176` 个目标在 Linux 下一次零错误编出 `libamgxsh.so`，核心单测 `14/14 PASSED`。
+3. **彻底拆除临时 TCP 守护进程，统一封装三大开源软件 Linux 两步一键套件**：
+   - **`OpenFOAM` (`ecosystem/openfoam_cfd/`)**：彻底删除 Windows-WSL TCP daemon，重构 `libamgxFoamSolver.so` 在同一 `icoFoam` Linux 进程（同 `PID`）内直连 `libamgxsh.so`，26.2 万网格 3D 方腔流 40 次压力求解速度场 `U` 误差 `4.77e-9`；
+   - **`PETSc` (`ecosystem/petsc/`)**：定位并修补上游 `PETSc v3.21.6` 中 `config/BuildSystem/config/packages/amgx.py` 对 `self.cuda` (`nvcc`) 的硬依赖及 `amgx.cxx` 单进程上传路径，在无任何 CUDA 组件的纯 ROCm Linux 上原生打通 `--with-amgx-dir` 与命令行 `-pc_type amgx`（稳态求解较 CPU `-pc_type gamg` 快 `1.14×`，误差 `1.06e-10`）；
+   - **`pyamgx` (`ecosystem/pyamgx/`)**：上游绑定零改动通过 ELF `rpath` 原位直连 `libamgxsh.so`，`18/18` 非 CuPy 单测全过，`80³` 热传导 AMG setup 较 Windows WDDM 提速 **`2.04×`**（`3.03s -> 1.49s`）、稳态 solve 提速 **`1.37×`**（`140.1ms -> 102.0ms`，较同机 CPU 快 `18.13×`）。

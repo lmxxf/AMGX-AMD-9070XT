@@ -1,0 +1,6 @@
+.local-petsc/
+.tmp/
+*.tar
+*.petscbin*
+demo_petsc_amgx
+prefix.env

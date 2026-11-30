@@ -1,0 +1,64 @@
+{
+  "validated": true,
+  "cpu": {
+    "grid": [
+      64,
+      64,
+      64
+    ],
+    "dof": 262144,
+    "nnz": 1810432,
+    "ksp_type": "fgmres",
+    "pc_type": "gamg",
+    "mpi_ranks": 1,
+    "setup_seconds": 0.386493784,
+    "warmup_seconds": 0.16051368700000002,
+    "steady_seconds": [
+      0.14032731100000007,
+      0.14012162099999992,
+      0.13759039900000003
+    ],
+    "median_seconds": 0.14012162099999992,
+    "iterations": [
+      11,
+      11,
+      11
+    ],
+    "converged_reason": 2,
+    "true_relative_residual": 4.186668512029415e-09,
+    "relative_l2_error_vs_cpu": null
+  },
+  "gpu": {
+    "grid": [
+      64,
+      64,
+      64
+    ],
+    "dof": 262144,
+    "nnz": 1810432,
+    "ksp_type": "fgmres",
+    "pc_type": "amgx",
+    "mpi_ranks": 1,
+    "setup_seconds": 0.379440973,
+    "warmup_seconds": 0.20820458399999997,
+    "steady_seconds": [
+      0.12283533200000007,
+      0.11874624199999995,
+      0.12315904300000002
+    ],
+    "median_seconds": 0.12283533200000007,
+    "iterations": [
+      14,
+      14,
+      14
+    ],
+    "converged_reason": 2,
+    "true_relative_residual": 3.499709793997415e-09,
+    "relative_l2_error_vs_cpu": 1.0557195188289784e-10
+  },
+  "speedup_solve_only": 1.140727335682211,
+  "timing": "One warmup and three steady solves; median excludes matrix assembly/setup. Host PETSc AIJ/Vec, real ROCm AMGX preconditioner.",
+  "cpu_threads": 1,
+  "single_rhs_total_cpu_seconds": 0.547007471,
+  "single_rhs_total_gpu_seconds": 0.587645557
+}

@@ -1,0 +1,12 @@
+Linux desktop-2026 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+/opt/rocm/core-10.2/bin/hipcc
+gcc -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi -lopen-rte -lopen-pal -lhwloc -levent_core -levent_pthreads -lm -lz
+libopenmpi-dev not-installed
+libmpich-dev not-installed
+/usr/lib/x86_64-linux-gnu/libblas.so.3
+/usr/lib/x86_64-linux-gnu/liblapack.so.3
+amgx_config.h
+amgx_c.h
+CMAKE_NO_MPI:BOOL=ON
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   12G  944G   2% /

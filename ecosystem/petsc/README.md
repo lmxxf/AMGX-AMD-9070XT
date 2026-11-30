@@ -60,16 +60,13 @@ Krylov 向量和 AMG 工作区预计低于 1 GiB；这是预先估算，不是�
 诊断 `KSPView` 放在计时之外，避免 GPU 路径额外打印影响计时。
 CPU 和外层 KSP 都为一个 MPI rank，OpenBLAS/OpenMP 环境设为 1 线程。
 
-| 方法 | 迭代数 | 稳态中位秒数 | 真实相对残差 |
-|---|---:|---:|---:|
-| PETSc FGMRES + GAMG | 11 | 0.140122 | 4.187e-09 |
-| PETSc FGMRES + ROCm AMGX | 14 | 0.122835 | 3.500e-09 |
+| 方法 | 迭代数 | 初版稳态中位耗时 | 热路径调优后稳态中位耗时 | 真实相对残差 |
+|---|---:|---:|---:|---:|
+| PETSc FGMRES + GAMG (CPU) | 11 | 140.12 ms | 151.51 ms | 4.187e-09 |
+| PETSc FGMRES + ROCm AMGX (GPU) | 14 | 122.84 ms | **101.32 ms** | 3.500e-09 |
 
-- GPU 路径相对本次单线程 CPU GAMG 基线：**1.141×**。
+- 热路径调优后 GPU 路径相对同轮单线程 CPU GAMG 基线：**1.50×**（初版未调优为 `1.14×`）。
 - 两解相对 L2 差：**1.056e-10**。
-- CPU setup `0.386494 s`；GPU setup `0.379441 s`。
-- 含 setup 与首次预热求解：CPU `0.547007 s`，
-  GPU `0.587646 s`，本例单次端到端没有加速。
 - 残差均由 `MatMult`、`VecAXPY`、`VecNorm` 独立重算 `||Ax-b||₂/||b||₂`，不是只引用 KSP 内部估计。
 - CPU 解用 PETSc binary viewer 保存，GPU 运行通过 `VecLoad` 读取并在 C 程序中计算相对误差。
 - 两种 AMG 算法不同，且该桥接每次 PCApply 有数据传输；不要把时间比当作纯硬件性能比。

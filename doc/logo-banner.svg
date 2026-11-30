@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" font-family="'Segoe UI', 'Inter', 'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <!-- Dark Slate-to-Crimson Industrial Background -->
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090d16"/>
+      <stop offset="0.58" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#220b12"/>
+    </linearGradient>
+    <!-- Radeon Crimson-Amber Accent Gradient -->
+    <linearGradient id="amdRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="0.55" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <!-- V-Cycle Glow Gradient -->
+    <linearGradient id="vCycleStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.48" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+    <!-- Hexagon Shield Metallic Rim -->
+    <linearGradient id="hexRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#475569" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ef4444" stop-opacity="0.95"/>
+    </linearGradient>
+    <!-- Subtle radial glow behind emblem -->
+    <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ef4444" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#0ea5e9" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Rounded Banner Card -->
+  <rect x="2" y="2" width="916" height="246" rx="18" fill="url(#bannerBg)" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Subtle CFD Flow / Mesh Background Lines -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.65" fill="none">
+    <path d="M 0 62 Q 260 38 520 74 T 920 52"/>
+    <path d="M 0 125 Q 290 102 560 138 T 920 118"/>
+    <path d="M 0 188 Q 310 168 590 198 T 920 182"/>
+    <line x1="238" y1="18" x2="238" y2="232" stroke-dasharray="3,5"/>
+  </g>
+
+  <!-- ================= LEFT: 3D SPARSE MESH x V-CYCLE HEX EMBLEM ================= -->
+  <g transform="translate(122, 125)">
+    <!-- Soft Back Glow -->
+    <circle cx="0" cy="0" r="102" fill="url(#emblemGlow)"/>
+
+    <!-- Outer Precision Hexagon Shield -->
+    <polygon points="0,-90 78,-45 78,45 0,90 -78,45 -78,-45" fill="#0b1324" stroke="url(#hexRim)" stroke-width="2.6"/>
+    <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+
+    <!-- Isometric 3D CFD Hexahedral Sparse Grid Wireframe inside Shield -->
+    <g stroke="#334155" stroke-width="1.15" fill="none" opacity="0.9">
+      <!-- Top diamond face of 3D cube -->
+      <polygon points="0,-58 48,-30 0,-2 -48,-30" fill="#0f172a" fill-opacity="0.7"/>
+      <!-- Left face -->
+      <polygon points="-48,-30 0,-2 0,52 -48,24" fill="#111c33" fill-opacity="0.65"/>
+      <!-- Right face -->
+      <polygon points="48,-30 0,-2 0,52 48,24" fill="#1a1222" fill-opacity="0.65"/>
+      <!-- Internal mesh subdivisions (3x3x3 grid lines) -->
+      <line x1="-24" y1="-44" x2="24" y2="-16"/>
+      <line x1="24" y1="-44" x2="-24" y2="-16"/>
+      <line x1="-48" y1="-3" x2="0" y2="25"/>
+      <line x1="0" y1="25" x2="48" y2="-3"/>
+      <line x1="-24" y1="-16" x2="-24" y2="38"/>
+      <line x1="24" y1="-16" x2="24" y2="38"/>
+    </g>
+
+    <!-- Luminous Algebraic Multigrid V-Cycle Bolt Cutting Across the 3D Mesh -->
+    <!-- Outer glow path -->
+    <polyline points="-50,-32 -24,6 0,44 24,6 50,-32" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+    <!-- Sharp core V-Cycle path -->
+    <polyline points="-50,-32 -24,6 0,44 24,6 50,-32" fill="none" stroke="url(#vCycleStroke)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Hierarchy Grid Nodes (Fine -> Coarse -> Fine) -->
+    <!-- Fine left -->
+    <circle cx="-50" cy="-32" r="5.5" fill="#090d16" stroke="#38bdf8" stroke-width="2.5"/>
+    <!-- Mid left -->
+    <circle cx="-24" cy="6" r="5.5" fill="#090d16" stroke="#60a5fa" stroke-width="2.4"/>
+    <!-- Coarse apex (Dense LU core) -->
+    <circle cx="0" cy="44" r="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+    <!-- Mid right -->
+    <circle cx="24" cy="6" r="5.5" fill="#090d16" stroke="#fb923c" stroke-width="2.4"/>
+    <!-- Fine right (AMD ROCm solved) -->
+    <circle cx="50" cy="-32" r="6" fill="#ef4444" stroke="#fecaca" stroke-width="2.2"/>
+
+    <!-- Tiny mathematical tag at top of shield -->
+    <text x="0" y="-64" text-anchor="middle" font-size="10" font-weight="bold" letter-spacing="1.2" fill="#94a3b8">A · x = b</text>
+    <text x="0" y="69" text-anchor="middle" font-size="9.5" font-weight="bold" letter-spacing="1" fill="#fca5a5">V-CYCLE</text>
+  </g>
+
+  <!-- ================= RIGHT: PROJECT BRANDING & TECH BADGES ================= -->
+  <g transform="translate(264, 0)">
+    <!-- Top Eyebrow Pill -->
+    <rect x="0" y="34" width="276" height="24" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <circle cx="15" cy="46" r="4" fill="#ef4444"/>
+    <text x="27" y="50" font-size="11.5" font-weight="bold" letter-spacing="0.5" fill="#e2e8f0">DROP-IN GPU ALGEBRAIC MULTIGRID</text>
+
+    <!-- Main Hero Logotype: AMGX-ROCm -->
+    <text x="0" y="108" font-size="52" font-weight="900" letter-spacing="-0.5" fill="#f8fafc">AMGX<tspan fill="#64748b" font-weight="400">·</tspan><tspan fill="url(#amdRed)">ROCm</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="2" y="140" font-size="14.6" font-weight="600" fill="#cbd5e1">Native AMD HIP Port of NVIDIA AMGX (188,069 LoC · 100% C API &amp; JSON Compatible)</text>
+    <text x="2" y="164" font-size="12.8" fill="#94a3b8">Single-Source CUDA &amp; ROCm Backend · 1e-16 FP64 Machine Precision on Radeon &amp; Instinct</text>
+
+    <!-- Feature Pill Badges Row -->
+    <g transform="translate(0, 186)" font-size="12" font-weight="bold">
+      <!-- Badge 1 -->
+      <rect x="0" y="0" width="138" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="69" y="18" text-anchor="middle" fill="#7dd3fc">99.88% Code Reuse</text>
+
+      <!-- Badge 2 -->
+      <rect x="148" y="0" width="144" height="28" rx="6" fill="#0f172a" stroke="#f97316" stroke-width="1.2"/>
+      <text x="220" y="18" text-anchor="middle" fill="#fdba74">FP64 &amp; Complex dZZI</text>
+
+      <!-- Badge 3 -->
+      <rect x="302" y="0" width="186" height="28" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+      <text x="395" y="18" text-anchor="middle" fill="#6ee7b7">OpenFOAM · PETSc · pyamgx</text>
+
+      <!-- Badge 4 -->
+      <rect x="498" y="0" width="96" height="28" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+      <text x="546" y="18" text-anchor="middle" fill="#cbd5e1">BSD-3-Clause</text>
+    </g>
+  </g>
+</svg>

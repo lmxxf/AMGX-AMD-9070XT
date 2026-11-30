@@ -1,67 +1,77 @@
+<p align="center">
+  <img src="doc/logo-banner.svg" alt="AMGX on AMD ROCm / HIP" width="860"/>
+</p>
+
+<p align="center">
+  <a href="README.md"><b>English</b></a> · <a href="README_zh-CN.md"><b>简体中文</b></a>
+</p>
+
 # AMGX on AMD ROCm / HIP (`RX 9070 XT` & Cross-Platform Dual-Backend Port)
 
-将英伟达官方工业级 GPU 代数多重网格求解器库 **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX)（605 个核心代码文件、188,069 行 C++/CUDA 代码，BSD-3-Clause）** 完整同源移植并针对 RDNA4 深度调优至 **AMD ROCm / HIP**（核心兼容、桥接与性能调优总计仅新增 **`1,911` 行**，原版代码复用率 **`99.88%`**）。
+A complete, single-source port of NVIDIA's production GPU algebraic multigrid solver library, **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX) (605 core source files, 188,069 lines of C++/CUDA, BSD-3-Clause)**, to **AMD ROCm / HIP**, with extensive RDNA4 optimization. The compatibility layer, library bridges, and performance optimizations add just **`1,911` lines**, retaining **`99.88%`** of the upstream code.
 
-已在 **AMD Radeon RX 9070 XT (`gfx1201`) + Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) 及 Windows ROCm 10.2** 真机完整跑通，同时保留 **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** 双后端同源构建支持。在百万自由度（`100³`、`694` 万非零元）全双精度 `FP64` 与复数 `dZZI` Helmholtz 求解中，**消费级 `RX 9070 XT`（WSL2 Linux）全线反超英伟达 `DGX Spark GB10`（快 `1.26× ～ 1.82×`）**，解向量保持 `10⁻¹⁶` 机器精度一致。
+Fully validated on **AMD Radeon RX 9070 XT (`gfx1201`) with Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) and Windows ROCm 10.2**, while retaining single-source support for the **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** backend. In full-double-precision `FP64` problems with one million degrees of freedom (`100³`, `6,940,000` nonzeros) and complex `dZZI` Helmholtz solves, the **consumer `RX 9070 XT` under WSL2 Linux outperforms the NVIDIA `DGX Spark GB10` across these workloads (`1.26×–1.82×` faster)**, with solution vectors agreeing to `10⁻¹⁶` machine precision.
 
-在最新 [AMD `ROCm 10.2` 官方 CUDA 兼容 API 支持总表](https://rocm.docs.amd.com/projects/HIPIFY/en/latest/reference/supported_apis.html) 中，`cuBLAS`、`cuSPARSE`、`cuSOLVER` 直至 `cuTENSOR` 均有官方兼容层，唯独 **`AMGX` 长期缺席**（早先迁移指南表中也一直标为 `N/A`）——尽管存在 `rocALUTION` 或 `Ginkgo`，但它们的 C 接口与 JSON 配置文件格式与 `AMGX` 不兼容。本仓库提供 **`include/amgx_c.h` 标准 C API 与全套 JSON 配置 100% 原位二进制兼容** 的 `libamgxsh.so`（Linux）与 `amgxsh.dll`（Windows），并提供 **`OpenFOAM`、`PETSc`、`pyamgx` 三大开源工业/科学软件的一键套件与工程链接指南**（无 git submodule、无跨进程守护进程）。
+AMD's latest [official `ROCm 10.2` CUDA API compatibility table](https://rocm.docs.amd.com/projects/HIPIFY/en/latest/reference/supported_apis.html) lists compatibility layers for `cuBLAS`, `cuSPARSE`, `cuSOLVER`, and even `cuTENSOR`, but **`AMGX` has long been absent** (also listed as `N/A` in earlier migration guides). Alternatives such as `rocALUTION` and `Ginkgo` do not share AMGX's C interface or JSON configuration format. This repository provides `libamgxsh.so` (Linux) and `amgxsh.dll` (Windows) with **100% drop-in binary compatibility with the standard `include/amgx_c.h` C API and the full JSON configuration format**, together with **one-command integration suites and linking guides for `OpenFOAM`, `PETSc`, and `pyamgx`**—without git submodules or out-of-process daemons.
 
 ---
 
-## 一、仓库目录结构导览
+## I. Repository layout
 
-初次克隆本仓库时，可按 **“新增一键生态与移植层”** 和 **“上游英伟达原厂求解器源码”** 两块阅读目录：
+When exploring a fresh clone, distinguish the **new integration suites and porting layer** from the **upstream NVIDIA solver sources**:
 
 ```text
 AMGX-AMD-9070XT/
-├── CMakeLists.txt                # 双后端构建总入口（AMGX_BACKEND=HIP 或 CUDA，保留 .cu 原名传 -x hip）
-├── DevHistory.md                 # 【新增】完整移植工程复盘：代码复用率明细、8 大跨平台暗雷、5 处原厂 Bug 与 4 项性能手术
-├── scripts/                      # 【新增】跨平台一键编译脚本
-│   ├── build_hip_linux.sh        #   ├─ Linux / WSL2 ROCm 一键编译安装脚本（支持自动探测本机 gfx 架构）
-│   └── remote_build_9070xt.py    #   └─ Windows 11 Clang-HIP + MSVC 构建驱动脚本
-├── ecosystem/                    # 【新增】三大开源工业/科学软件 Linux 一键安装、桥接源码与三维算例对账
-│   ├── openfoam_cfd/             #   ├─ OpenFOAM 同进程插件源码 (plugin/amgxFoamSolver.C) 与 64³ 三维方腔流演示
-│   ├── petsc/                    #   ├─ PETSc v3.21.6 去 nvcc 绑定补丁 (patches/) 与原生 -pc_type amgx 三维泊松对账
-│   └── pyamgx/                   #   └─ 官方 Python 绑定零改源码构建与 80³ 强各向异性三维热传导 (22.09x 提速) 演示
-├── benchmarks/                   # 【新增】双机（RX 9070 XT vs DGX Spark GB10）对比评测套件
-│   └── cross_gpu_benchmark/      #   └─ 166 项原厂单测对账与 32³~100³ 百万行 FP64 / 复数 dZZI 基准脚本及原始 JSON
+├── CMakeLists.txt                # Top-level dual-backend build (AMGX_BACKEND=HIP or CUDA; keep .cu filenames and pass -x hip)
+├── DevHistory.md                 # [NEW] Porting retrospective: source reuse, 8 cross-platform pitfalls, 5 upstream bugs, and 4 performance optimizations
+├── scripts/                      # [NEW] One-command cross-platform build scripts
+│   ├── build_hip_linux.sh        #   ├─ One-command Linux / WSL2 ROCm build and installation (automatic local gfx detection)
+│   └── remote_build_9070xt.py    #   └─ Windows 11 Clang-HIP + MSVC build driver
+├── ecosystem/                    # [NEW] One-command Linux installation, bridge sources, and 3D validation for three open-source engineering/scientific packages
+│   ├── openfoam_cfd/             #   ├─ OpenFOAM in-process plugin (plugin/amgxFoamSolver.C) and 64³ 3D cavity-flow demo
+│   ├── petsc/                    #   ├─ PETSc v3.21.6 patches removing the nvcc requirement (patches/) and native -pc_type amgx 3D Poisson validation
+│   └── pyamgx/                   #   └─ Unmodified official Python bindings and 80³ strongly anisotropic 3D heat-conduction demo (22.09x speedup)
+├── benchmarks/                   # [NEW] Cross-machine benchmark suite (RX 9070 XT vs DGX Spark GB10)
+│   └── cross_gpu_benchmark/      #   └─ 166 upstream test instances, 32³~100³ benchmarks up to one million rows in FP64 / complex dZZI, and raw JSON
 │
-├── include/                      # 核心公共头文件与设备端模板
-│   ├── amgx_c.h                  #   ├─ 对外暴露的标准纯 C 语言 API（外部软件唯一需要包含的接口头文件）
-│   ├── amgx_hip_compat.h         #   ├─ 【新增】472 行 HIP<->CUDA 运行时映射头与独立无向量运算符污染的复数 POD 结构体
-│   └── sm_utils.inl              #   └─ 全仓唯一内联汇编收口文件（PTX 位操作替换及 Wave32 / Wave64 线程束洗牌兼容）
-├── src/                          # 上游 AMGX 18.8 万行核心求解器实现（605 个源文件，其中 536 个一字未动）
-│   ├── amgx_cusparse.cu          #   ├─ 稀疏矩阵算子封装（已针对 ROCm 升级 CSR_ALG2、持久工作区与 32K 行自研核分流）
-│   ├── amgx_cublas.cu            #   ├─ 稠密 BLAS 封装（含专用 DevicePointerBlas 链式设备指针句柄）
-│   ├── amgx_cusolverDn.cu        #   ├─ 最粗网格层稠密 LU 分解封装（cuSOLVER / hipSOLVER）
-│   ├── global_thread_handle.cu   #   ├─ 全局线程与内存池管理（含默认异步显存池 ReleaseThreshold 保留策略）
-│   ├── aggregation/              #   ├─ 代数多重网格：聚合型（Aggregation）两两配对粗化器与层级构造
-│   ├── classical/                #   ├─ 代数多重网格：经典型（Classical Ruge-Stüben / PMIS）粗化与插值算子
-│   ├── cycles/                   #   ├─ 多重网格循环调度（V-Cycle / W-Cycle / F-Cycle）
-│   ├── solvers/                  #   ├─ 外层 Krylov 求解器（PCG / FGMRES / GMRES / BiCGSTAB）与平滑器（Jacobi / 多色 GS / ILU）
-│   ├── matrix_coloring/          #   ├─ 并行稀疏矩阵图着色算法
-│   ├── eigensolvers/             #   ├─ 稀疏矩阵特征值求解器（Lanczos / Arnoldi / LOBPCG）
-│   ├── distributed/              #   ├─ 多卡 MPI 分布式通信与光环交换（Halo Exchange）
-│   ├── configs/                  #   ├─ 官方预置的数十套标准 JSON 求解器配置文件（如 FGMRES_AGGREGATION.json）
-│   └── tests/                    #   └─ 原厂 60 个自包含单元测试源码（共注册 166 项测试实例）
-├── examples/                     # 官方 C API 最小调用示例程序（如 amgx_capi.c）
-└── external/rapidjson/           # 内置 JSON 配置解析器头文件库
+├── include/                      # Core public headers and device templates
+│   ├── amgx_c.h                  #   ├─ Public standard C API (the only interface header external software needs)
+│   ├── amgx_hip_compat.h         #   ├─ [NEW] 472-line HIP<->CUDA runtime mapping header and separate complex POD types that avoid vector-operator conflicts
+│   └── sm_utils.inl              #   └─ Single location for inline assembly (PTX bit-operation replacements and Wave32 / Wave64 shuffle compatibility)
+├── src/                          # 188K lines of upstream AMGX solver code (605 source files, 536 entirely unchanged)
+│   ├── amgx_cusparse.cu          #   ├─ Sparse-operator wrappers (ROCm CSR_ALG2, persistent workspaces, and custom kernels for up to 32K rows)
+│   ├── amgx_cublas.cu            #   ├─ Dense BLAS wrappers (including a dedicated DevicePointerBlas handle for chained device-pointer operations)
+│   ├── amgx_cusolverDn.cu        #   ├─ Dense LU wrappers for the coarsest grid level (cuSOLVER / hipSOLVER)
+│   ├── global_thread_handle.cu   #   ├─ Global thread and memory-pool management (including the default asynchronous GPU pool ReleaseThreshold retention policy)
+│   ├── aggregation/              #   ├─ Algebraic multigrid: aggregation-based pairwise coarsening and hierarchy construction
+│   ├── classical/                #   ├─ Algebraic multigrid: classical Ruge-Stüben / PMIS coarsening and interpolation
+│   ├── cycles/                   #   ├─ Multigrid cycle scheduling (V-Cycle / W-Cycle / F-Cycle)
+│   ├── solvers/                  #   ├─ Outer Krylov solvers (PCG / FGMRES / GMRES / BiCGSTAB) and smoothers (Jacobi / multicolor GS / ILU)
+│   ├── matrix_coloring/          #   ├─ Parallel sparse-matrix graph coloring
+│   ├── eigensolvers/             #   ├─ Sparse eigensolvers (Lanczos / Arnoldi / LOBPCG)
+│   ├── distributed/              #   ├─ Multi-GPU distributed MPI communication and halo exchange
+│   ├── configs/                  #   ├─ Dozens of upstream JSON solver presets (such as FGMRES_AGGREGATION.json)
+│   └── tests/                    #   └─ 60 upstream self-contained unit-test source files (166 registered test instances)
+├── examples/                     # Minimal upstream C API examples (such as amgx_capi.c)
+└── external/rapidjson/           # Bundled header-only JSON configuration parser
 ```
 
 ---
 
-## 二、从零编译指南（支持任意型号 AMD GPU 与双后端）
+## II. Building from scratch: AMD GPU targets and both backends
 
-编译完成后的核心安装产物位于 `build-hip/install/`，仅包含两样标准件，所有上游软件均围绕它们链接：
-- **头文件**：`build-hip/install/include/amgx_c.h`、`amgx_config.h`
-- **共享库**：`build-hip/install/lib/libamgxsh.so`（Windows 下为 `amgxsh.dll`）
+The core installation artifacts are placed in `build-hip/install/`. All integrations link against these two standard components:
 
-### 1. 环境准备：安装 ROCm 工具链（支持单卡精简安装）
+- **Headers**: `build-hip/install/include/amgx_c.h`, `amgx_config.h`
+- **Shared library**: `build-hip/install/lib/libamgxsh.so` (`amgxsh.dll` on Windows)
 
-需要 Ubuntu 22.04 / 24.04（原生 Linux 或 Windows 11 WSL2）、`cmake (>= 3.18)`、`ninja-build` 以及 ROCm 开发包（含 `amdclang++`、`hipblas`、`hipsparse`、`hipsolver`、`hiprand`、`rocthrust`）。
+### 1. Prerequisites: install ROCm, optionally for a single GPU architecture
 
-- **如果你已安装标准完整版 `/opt/rocm`**：直接跳到下一步编译即可。
-- **如果你想节省磁盘（例如在 WSL2 下只装单张显卡架构包，总下载体积仅 ~688 MB）**：先查出显卡的 `gfx` 代号（见下表），把下方包名末尾的 `gfx1201` 换成你自己的代号即可：
+Use Ubuntu 22.04 / 24.04 (native Linux or Windows 11 WSL2), `cmake (>= 3.18)`, `ninja-build`, and the ROCm development packages, including `amdclang++`, `hipblas`, `hipsparse`, `hipsolver`, `hiprand`, and `rocthrust`.
+
+- **If a standard full ROCm installation is already available at `/opt/rocm`**, proceed directly to the build step.
+- **To save disk space—for example, by installing packages for just one GPU architecture in WSL2, with a total download of approximately 688 MB**—find your GPU's `gfx` target in the table below and replace the `gfx1201` suffix in the package names:
+
   ```bash
   sudo apt-get update && sudo apt-get install -y build-essential cmake ninja-build git python3 \
     amdrocm-llvm-dev10.2 amdrocm-runtime-dev10.2 amdrocm-core-sdk10.2 \
@@ -71,44 +81,46 @@ AMGX-AMD-9070XT/
     amdrocm-rand-dev10.2 amdrocm-rand10.2-gfx1201
   ```
 
-### 2. 编译到不同型号的 AMD 显卡
+### 2. Targeting different AMD GPUs
 
-`scripts/build_hip_linux.sh` 会自动调用 `rocminfo` 检测当前机器上的 AMD GPU 架构代号；你也可以通过 `-DAMGX_HIP_ARCHITECTURES=...` 显式指定目标显卡（或用分号同时编入多代显卡）：
+`scripts/build_hip_linux.sh` uses `rocminfo` to detect the local AMD GPU target automatically. Set `-DAMGX_HIP_ARCHITECTURES=...` to select a target explicitly, or use a semicolon-separated list to include multiple GPU generations:
 
-| 显卡系列与常见型号 | 硬件线程束 | `AMGX_HIP_ARCHITECTURES` 代号 | 状态说明 |
+| GPU family and common models | Hardware wavefront | `AMGX_HIP_ARCHITECTURES` target | Validation status |
 | :--- | :--- | :--- | :--- |
-| **Radeon RX 9070 XT / 9070** (RDNA 4) | Wave32 | **`gfx1201`** | 主力真机全量验证（WSL2 Linux & Windows） |
-| **Radeon RX 7900 XTX / XT / W7900** (RDNA 3) | Wave32 | **`gfx1100`** | 同属 Wave32，直接传参构建 |
-| **Ryzen AI Max+ 395 / Radeon 8060S** (Strix Halo) | Wave32 | **`gfx1151`** | 统一内存 APU，直接传参构建 |
-| **Radeon RX 6900 XT / 6800 XT** (RDNA 2) | Wave32 | **`gfx1030`** | 同属 Wave32，直接传参构建 |
-| **Instinct MI210 / MI250 / MI250X** (CDNA 2) | Wave64 | **`gfx90a`** | `include/sm_utils.inl` 已内置 Wave64 双半波逻辑隔离（代码级兼容） |
-| **Instinct MI300X / MI300A** (CDNA 3) | Wave64 | **`gfx942`** | `include/sm_utils.inl` 已内置 Wave64 双半波逻辑隔离（代码级兼容） |
+| **Radeon RX 9070 XT / 9070** (RDNA 4) | Wave32 | **`gfx1201`** | Primary fully validated hardware (WSL2 Linux & Windows) |
+| **Radeon RX 7900 XTX / XT / W7900** (RDNA 3) | Wave32 | **`gfx1100`** | Wave32; select this target when building |
+| **Ryzen AI Max+ 395 / Radeon 8060S** (Strix Halo) | Wave32 | **`gfx1151`** | Unified-memory APU; select this target when building |
+| **Radeon RX 6900 XT / 6800 XT** (RDNA 2) | Wave32 | **`gfx1030`** | Wave32; select this target when building |
+| **Instinct MI210 / MI250 / MI250X** (CDNA 2) | Wave64 | **`gfx90a`** | `include/sm_utils.inl` isolates the two logical half-waves of Wave64 (source-level compatibility) |
+| **Instinct MI300X / MI300A** (CDNA 3) | Wave64 | **`gfx942`** | `include/sm_utils.inl` isolates the two logical half-waves of Wave64 (source-level compatibility) |
 
-> 不确定代号时，可在终端运行：`rocminfo | grep -oE 'gfx[0-9a-z]{3,}' | head -n 1`
+> To identify your GPU target, run: `rocminfo | grep -oE 'gfx[0-9a-z]{3,}' | head -n 1`
 
-**方式 A：使用封装脚本一键编译并安装（推荐）**
+**Option A: build and install with the provided script (recommended)**
+
 ```bash
 git clone https://github.com/lmxxf/AMGX-AMD-9070XT.git
 cd AMGX-AMD-9070XT
 
-# 1) 自动检测本机 AMD 显卡并编译安装到 ./build-hip/install：
+# 1) Detect the local AMD GPU, build, and install to ./build-hip/install:
 bash scripts/build_hip_linux.sh build-hip -DAMGX_BUILD_CORE_TESTS=ON
 
-# 2) 或者显式指定其他 AMD 显卡（以 RX 7900 XTX gfx1100 为例）：
+# 2) Explicitly target another AMD GPU (RX 7900 XTX gfx1100 in this example):
 bash scripts/build_hip_linux.sh build-hip -DAMGX_HIP_ARCHITECTURES=gfx1100 -DAMGX_BUILD_CORE_TESTS=ON
 
-# 3) 或者一次性打出支持多代显卡的通用二进制包：
+# 3) Build a single binary package for multiple GPU generations:
 bash scripts/build_hip_linux.sh build-hip "-DAMGX_HIP_ARCHITECTURES=gfx1030;gfx1100;gfx1201;gfx90a;gfx942"
 
-# 运行原厂冒烟单测验证（输出 14 / 14 PASSED 即健康可用）：
+# Run the upstream smoke tests (14 / 14 PASSED indicates a working build):
 ./build-hip/src/amgx_tests_launcher
 ```
 
-**方式 B：直接使用原生 CMake 手动配置与编译**
+**Option B: configure and build directly with CMake**
 
-如果你需要将 AMGX 嵌入自己的构建流水线，底层等价的原生 CMake 命令如下（全仓 `.cu` 源文件无需改后缀，CMake 会自动向 `amdclang++` 传递 `-x hip` 与 `-include include/amgx_hip_compat.h`）：
+For integration into an existing build pipeline, the equivalent CMake commands are below. The `.cu` source filenames remain unchanged: CMake passes `-x hip` and `-include include/amgx_hip_compat.h` to `amdclang++` automatically.
+
 ```bash
-export ROCM_PATH=/opt/rocm   # 若为分包安装则为 /opt/rocm/core-10.2
+export ROCM_PATH=/opt/rocm   # Use /opt/rocm/core-10.2 for the split-package installation
 
 cmake -S . -B build-hip -G Ninja \
   -DAMGX_BACKEND=HIP \
@@ -126,41 +138,52 @@ cmake --install build-hip
 
 ---
 
-## 三、如何将 `libamgxsh.so` 链接到三大开源工业/科学软件
+## III. Linking `libamgxsh.so` with open-source engineering and scientific software
 
-设编译安装好的路径为 `export AMGX_DIR=/绝对路径/AMGX-AMD-9070XT/build-hip/install`，ROCm 路径为 `export ROCM_PATH=/opt/rocm`（或 `/opt/rocm/core-10.2`）。
+Set the installation path with `export AMGX_DIR=/abs/path/to/AMGX-AMD-9070XT/build-hip/install` and the ROCm path with `export ROCM_PATH=/opt/rocm` (or `/opt/rocm/core-10.2`).
 
-本仓库在 `ecosystem/` 下同时提供了 **零手工配置的一键验证脚本** 和可复用到你自有项目的插件/补丁：
+The `ecosystem/` directory provides both **one-command validation scripts requiring no manual configuration** and plugins/patches that can be reused in your own projects:
 
-| 上游开源软件 | 领域定位 | 本仓一键自动安装构建 | 一键运行三维 PDE / CFD 对账演示 |
+| Upstream software | Application area | One-command installation and build | One-command 3D PDE / CFD validation demo |
 | :--- | :--- | :--- | :--- |
-| **1. [`OpenFOAM`](ecosystem/openfoam_cfd/README.md)** | 开源流体力学（CFD）求解器 | `bash ecosystem/openfoam_cfd/install_linux.sh` | `bash ecosystem/openfoam_cfd/run_demo_linux.sh` |
-| **2. [`PETSc`](ecosystem/petsc/README.md)** | 科学计算与多物理场有限元底座 | `bash ecosystem/petsc/install_linux.sh` | `bash ecosystem/petsc/run_demo_linux.sh` |
-| **3. [`pyamgx`](ecosystem/pyamgx/README.md)** | 官方 Python / SciPy 稀疏求解接口 | `bash ecosystem/pyamgx/install_linux.sh` | `bash ecosystem/pyamgx/run_demo_linux.sh` |
+| **1. [`OpenFOAM`](ecosystem/openfoam_cfd/README.md)** | Open-source computational fluid dynamics (CFD) | `bash ecosystem/openfoam_cfd/install_linux.sh` | `bash ecosystem/openfoam_cfd/run_demo_linux.sh` |
+| **2. [`PETSc`](ecosystem/petsc/README.md)** | Scientific computing and multiphysics finite-element infrastructure | `bash ecosystem/petsc/install_linux.sh` | `bash ecosystem/petsc/run_demo_linux.sh` |
+| **3. [`pyamgx`](ecosystem/pyamgx/README.md)** | Official Python / SciPy sparse-solver interface | `bash ecosystem/pyamgx/install_linux.sh` | `bash ecosystem/pyamgx/run_demo_linux.sh` |
 
-下面分别说明 **如何把它们链接进你自己的现有工程与真实算例**：
+The following sections explain **how to link these components into existing projects and production cases**.
 
-### 1. 与 `OpenFOAM` 链接（同进程动态库插件，不改 OpenFOAM 源码）
+### 1. OpenFOAM: an in-process shared-library plugin, with no OpenFOAM source changes
 
-- **链接架构**：OpenFOAM 的 `icoFoam`、`pisoFoam`、`simpleFoam` 等标准求解器**无需重新编译**，通过运行时动态加载插件库完成同进程调用：
+- **Linking architecture**: standard OpenFOAM solvers such as `icoFoam`, `pisoFoam`, and `simpleFoam` **do not need to be recompiled**. They load the plugin dynamically at runtime and call AMGX in the same process:
+
   ```text
-  icoFoam / simpleFoam  ──dlopen──▶  libamgxFoamSolver.so  ──链接──▶  libamgxsh.so  ──▶  ROCm GPU
+  icoFoam / simpleFoam  ──dlopen──▶  libamgxFoamSolver.so  ──link──▶  libamgxsh.so  ──▶  ROCm GPU
   ```
-- **第 1 步：编译桥接插件 `libamgxFoamSolver.so`**
-  本仓插件源码位于 `ecosystem/openfoam_cfd/plugin/`（其 `Make/options` 通过 `-I$(AMGX_DIR)/include -L$(AMGX_DIR)/lib -Wl,-rpath,$(AMGX_DIR)/lib -lamgxsh` 直接链接 AMGX C API）。在你激活了 OpenFOAM 环境（`source /path/to/OpenFOAM/etc/bashrc`）后直接执行：
+
+- **Step 1: build the bridge plugin, `libamgxFoamSolver.so`**
+
+  The plugin sources are in `ecosystem/openfoam_cfd/plugin/`. Its `Make/options` links directly to the AMGX C API using `-I$(AMGX_DIR)/include -L$(AMGX_DIR)/lib -Wl,-rpath,$(AMGX_DIR)/lib -lamgxsh`. After activating the OpenFOAM environment with `source /path/to/OpenFOAM/etc/bashrc`, run:
+
   ```bash
-  export AMGX_DIR=/绝对路径/AMGX-AMD-9070XT/build-hip/install
+  export AMGX_DIR=/abs/path/to/AMGX-AMD-9070XT/build-hip/install
   export AMGX_FOAM_LIBBIN=$FOAM_USER_LIBBIN
   cd ecosystem/openfoam_cfd/plugin && wmake libso
   ```
-  （注：Ubuntu 24.04 apt 版 `openfoam` 用户直接运行 `bash ecosystem/openfoam_cfd/install_linux.sh` 即可自动拉取匹配的头文件并编出 `ecosystem/openfoam_cfd/lib/libamgxFoamSolver.so`。）
-- **第 2 步：在你自己的 OpenFOAM 算例中启用 GPU 压力求解**
-  只需改动算例目录下两个字典文件，其余网格与边界文件不动：
-  1. 在 `system/controlDict` 末尾添加一行加载插件：
+
+  Ubuntu 24.04 users of the apt `openfoam` package can instead run `bash ecosystem/openfoam_cfd/install_linux.sh` to fetch matching headers automatically and build `ecosystem/openfoam_cfd/lib/libamgxFoamSolver.so`.
+
+- **Step 2: enable GPU pressure solves in your OpenFOAM case**
+
+  Edit only two dictionary files in the case directory; the mesh and boundary files stay unchanged:
+
+  1. Add the plugin-loading entry at the end of `system/controlDict`:
+
      ```foam
      libs ("libamgxFoamSolver.so");
      ```
-  2. 在 `system/fvSolution` 中把压力项 `p`（或 `p_rgh`）的 `solver` 改为 `AMGX`：
+
+  2. In `system/fvSolution`, set the `solver` for pressure `p` (or `p_rgh`) to `AMGX`:
+
      ```foam
      solvers
      {
@@ -172,27 +195,31 @@ cmake --install build-hip
          }
      }
      ```
-  3. 指定 AMGX 算法 JSON 配置文件并运行任意求解器（插件会自动跨 PISO/时间步缓存稀疏拓扑，避免重复建树）：
+
+  3. Select the AMGX JSON configuration and run any solver. The plugin caches the sparse topology across PISO iterations and time steps to avoid rebuilding the hierarchy:
+
      ```bash
      export LD_LIBRARY_PATH="$AMGX_FOAM_LIBBIN:$AMGX_DIR/lib:$ROCM_PATH/lib:$LD_LIBRARY_PATH"
-     export AMGX_FOAM_CONFIG=/绝对路径/AMGX-AMD-9070XT/ecosystem/openfoam_cfd/config/amgx.json
-     icoFoam -case /你的算例目录
+     export AMGX_FOAM_CONFIG=/abs/path/to/AMGX-AMD-9070XT/ecosystem/openfoam_cfd/config/amgx.json
+     icoFoam -case /path/to/your_case
      ```
 
-### 2. 与 `PETSc` 链接（解除上游 `nvcc` 限制，原生启用 `-pc_type amgx`）
+### 2. PETSc: remove the upstream `nvcc` requirement and enable native `-pc_type amgx`
 
-- **为什么默认连不上**：上游 PETSc 的 `config/BuildSystem/config/packages/amgx.py` 硬编码检查了 `nvcc`（CUDA 编译器），导致纯 AMD ROCm 机器配置 `--with-amgx-dir` 时直接报错退出。
-- **第 1 步：给 PETSc 打上两文件轻量补丁并链接 `libamgxsh.so`**
-  本仓提供的补丁 [`ecosystem/petsc/patches/petsc-v3.21.6-rocm-amgx.patch`](ecosystem/petsc/patches/petsc-v3.21.6-rocm-amgx.patch) 仅移除 `amgx.py` 对 CUDA 的硬绑定并适配 `amgx.cxx` 的 HIP 设备查询，保留标准主机 `AIJ/Vec` 到 GPU `PCAMGX` 通道：
+- **Why the default configuration fails**: upstream PETSc's `config/BuildSystem/config/packages/amgx.py` hard-codes a check for `nvcc`, the CUDA compiler. On a ROCm-only AMD system, configuring `--with-amgx-dir` therefore fails immediately.
+- **Step 1: apply the small two-file PETSc patch and link `libamgxsh.so`**
+
+  The supplied patch, [`ecosystem/petsc/patches/petsc-v3.21.6-rocm-amgx.patch`](ecosystem/petsc/patches/petsc-v3.21.6-rocm-amgx.patch), only removes the CUDA requirement in `amgx.py` and adapts HIP device queries in `amgx.cxx`. It preserves the standard host `AIJ/Vec` to GPU `PCAMGX` path:
+
   ```bash
   git clone --depth 1 --branch v3.21.6 https://gitlab.com/petsc/petsc.git
   cd petsc
-  git apply /绝对路径/AMGX-AMD-9070XT/ecosystem/petsc/patches/petsc-v3.21.6-rocm-amgx.patch
+  git apply /abs/path/to/AMGX-AMD-9070XT/ecosystem/petsc/patches/petsc-v3.21.6-rocm-amgx.patch
 
-  export AMGX_DIR=/绝对路径/AMGX-AMD-9070XT/build-hip/install
+  export AMGX_DIR=/abs/path/to/AMGX-AMD-9070XT/build-hip/install
   export ROCM_PATH=/opt/rocm
 
-  python3 ./configure --prefix=/你的安装路径/petsc-amgx \
+  python3 ./configure --prefix=/path/to/install/petsc-amgx \
     --with-debugging=0 --with-mpi=1 --with-cc=mpicc --with-cxx=mpicxx --with-fc=0 \
     --with-cuda=0 --with-hip=0 \
     --with-amgx-dir="$AMGX_DIR" \
@@ -202,29 +229,36 @@ cmake --install build-hip
 
   make -j$(nproc) all && make install
   ```
-- **第 2 步：编译与运行你自己的 PETSc C / C++ 程序**
-  你的业务代码无需写任何 AMGX 头文件，按标准 PETSc `KSP` 程序正常链接 `libpetsc.so`，运行时传 `-pc_type amgx` 即自动切上 AMD GPU：
-  ```bash
-  export PKG_CONFIG_PATH="/你的安装路径/petsc-amgx/lib/pkgconfig:$PKG_CONFIG_PATH"
-  mpicc -O2 my_solver.c $(pkg-config --cflags --libs PETSc) -Wl,-rpath,/你的安装路径/petsc-amgx/lib -o my_solver
 
-  # 运行时零改代码切换 GPU 代数多重网格预条件器：
+- **Step 2: build and run your own PETSc C / C++ program**
+
+  Application code does not need to include AMGX headers. Build a standard PETSc `KSP` application linked against `libpetsc.so`; passing `-pc_type amgx` at runtime selects the AMD GPU backend:
+
+  ```bash
+  export PKG_CONFIG_PATH="/path/to/install/petsc-amgx/lib/pkgconfig:$PKG_CONFIG_PATH"
+  mpicc -O2 my_solver.c $(pkg-config --cflags --libs PETSc) -Wl,-rpath,/path/to/install/petsc-amgx/lib -o my_solver
+
+  # Select the GPU algebraic multigrid preconditioner at runtime without changing code:
   ./my_solver -ksp_type fgmres -pc_type amgx -ksp_rtol 1e-8
   ```
 
-### 3. 与 Python / SciPy (`pyamgx`) 链接（上游绑定零修改直连）
+### 3. Python / SciPy (`pyamgx`): link the unmodified upstream bindings directly
 
-- **第 1 步：把官方 `shwina/pyamgx` 编译链接到 `libamgxsh.so`**
-  上游 `pyamgx` 只通过 Cython 调标准 `amgx_c.h` 接口，不需要安装 `CuPy`，直接通过环境变量指定头文件、库路径与 `rpath` 即可编进任意 Python 虚拟环境：
+- **Step 1: build the official `shwina/pyamgx` bindings against `libamgxsh.so`**
+
+  Upstream `pyamgx` calls the standard `amgx_c.h` interface through Cython and does not require `CuPy`. Set the include path, library path, and `rpath` through environment variables to build it into any Python virtual environment:
+
   ```bash
-  export AMGX_DIR=/绝对路径/AMGX-AMD-9070XT/build-hip/install
+  export AMGX_DIR=/abs/path/to/AMGX-AMD-9070XT/build-hip/install
   export AMGX_BUILD_DIR="$AMGX_DIR"
   export LDFLAGS="-Wl,-rpath,$AMGX_DIR/lib -Wl,-rpath,$ROCM_PATH/lib"
 
   pip install numpy scipy cython
   pip install --no-build-isolation git+https://github.com/shwina/pyamgx.git
   ```
-- **第 2 步：在 Python 中直接把 `scipy.sparse.csr_matrix` 扔上 AMD GPU 求解**
+
+- **Step 2: upload a `scipy.sparse.csr_matrix` directly from Python and solve on the AMD GPU**
+
   ```python
   import numpy as np, scipy.sparse as sp, pyamgx
 
@@ -240,26 +274,29 @@ cmake --install build-hip
   A_gpu, b_gpu, x_gpu = pyamgx.Matrix().create(rsc, mode="dDDI"), pyamgx.Vector().create(rsc, mode="dDDI"), pyamgx.Vector().create(rsc, mode="dDDI")
   solver = pyamgx.Solver().create(rsc, cfg, mode="dDDI")
 
-  # 假设 A_csr 是任意 scipy.sparse.csr_matrix (float64)，rhs 是 numpy 数组：
+  # Assume A_csr is a scipy.sparse.csr_matrix (float64) and rhs is a NumPy array:
   A_gpu.upload_CSR(A_csr)
   b_gpu.upload(rhs)
   x_gpu.upload(np.zeros_like(rhs))
 
   solver.setup(A_gpu)
   solver.solve(b_gpu, x_gpu)
-  solution = x_gpu.download()   # 拉回 numpy 解向量
+  solution = x_gpu.download()   # Download the solution as a NumPy array
   ```
 
-### 4. 在你自己的自研 C / C++ 求解器中直接链接 `libamgxsh.so`
+### 4. Link `libamgxsh.so` directly into your own C / C++ solver
 
-任何自研 C/C++ 有限元或流体代码只需 `#include <amgx_c.h>`（纯 C ABI，无需用 `hipcc` 编译你的主程序，普通 `gcc / g++` 即可直接链接）：
+Custom C/C++ finite-element or fluid-dynamics applications need only `#include <amgx_c.h>`. The interface uses a pure C ABI: build your main program with ordinary `gcc / g++`, without `hipcc`:
+
 ```bash
 g++ -O3 my_cfd_app.cpp \
   -I"$AMGX_DIR/include" \
   -L"$AMGX_DIR/lib" -Wl,-rpath,"$AMGX_DIR/lib" -Wl,-rpath,"$ROCM_PATH/lib" \
   -lamgxsh -o my_cfd_app
 ```
-若使用 CMake：
+
+For CMake projects:
+
 ```cmake
 target_include_directories(my_cfd_app PRIVATE "${AMGX_DIR}/include")
 target_link_libraries(my_cfd_app PRIVATE "${AMGX_DIR}/lib/libamgxsh.so")
@@ -268,29 +305,33 @@ set_target_properties(my_cfd_app PROPERTIES BUILD_RPATH "${AMGX_DIR}/lib;${ROCM_
 
 ---
 
-## 四、核心验证战果总览
+## IV. Validation results
 
-### 1. 三大真实上游生态软件（WSL2 Linux 原生进程内直连 `libamgxsh.so`）
-1. **`OpenFOAM` 三维瞬态不可压缩流体仿真（[`ecosystem/openfoam_cfd/`](ecosystem/openfoam_cfd/README.md)）**
-   - 标准 `icoFoam` 求解器**源码零修改**，在进程内加载 `libamgxFoamSolver.so -> libamgxsh.so` 求解压力泊松方程（智能缓存 LDU→CSR 槽位与跨 PISO 步矩阵结构：`setup: 1, resetup: 19, rhs_only: 20`）；
-   - `64³`（`262,144` 六面体单元、`181` 万非零元）三维顶盖驱动方腔流 20 个时间步（40 次压力求解）：热路径调优后 40 次纯压力求解耗时 **`3.11 s`**（优于同机原生 CPU `GAMG` 的 `4.84 s`，快 **`1.56×`**），全场三维速度 `U` 相对 L2 误差 **`4.77 × 10⁻⁹`**，压力场 `p` 相对 L2 误差 **`5.94 × 10⁻⁶`**。
-2. **`PETSc` 无 CUDA 纯 ROCm 原生 `-pc_type amgx`（[`ecosystem/petsc/`](ecosystem/petsc/README.md)）**
-   - 仅用两处轻量构建补丁解除上游 PETSc `amgx.py` 对 `nvcc` 的硬绑定，使 `PETSc v3.21.6` 在纯 AMD ROCm Linux 环境下原生启用 `--with-amgx-dir` 与命令行 **`-ksp_type fgmres -pc_type amgx`**；
-   - `64³`（`262,144` 自由度）三维非均匀源项泊松方程：热路径调优后 GPU `-pc_type amgx` 稳态求解中位数 **`101.32 ms`**（优于单线程 CPU `-pc_type gamg` 的 `151.51 ms`，**`1.50×`**），两解相对 L2 差异 **`1.06 × 10⁻¹⁰`**。
-3. **`pyamgx` 官方绑定与 51.2 万自由度三维各向异性热传导（[`ecosystem/pyamgx/`](ecosystem/pyamgx/README.md)）**
-   - 上游 [`shwina/pyamgx`](https://github.com/shwina/pyamgx) 源码**零修改**原位编译直连 `libamgxsh.so`，全部 18 项非 CuPy 官方单元测试 **`18 / 18 (100%) PASSED`**；
-   - `80 × 80 × 80`（`512,000` 自由度、`354.5` 万非零元、$100:1:0.1$ 各向异性与球形夹杂跳变）稳态热传导：Linux ROCm `RX 9070 XT` 8 步迭代稳态求解仅 **`89.93 ms`**（较同机 SciPy CPU `1.987 s` **提速 `22.09×`**），相对 CPU 解 L2 误差 **`8.85 × 10⁻¹⁰`**。
+### 1. Three upstream integrations: native, in-process `libamgxsh.so` calls on WSL2 Linux
 
-### 2. 原厂自包含单元测试双后端零差异（`166` 项注册实例）
-审计原厂 `src/tests/*.cu` 全部 60 个测试编译单元，启用全部 47 个不依赖外部私有矩阵文件的自生成测试单元（共 **166 个注册实例**）：
-- **NVIDIA DGX Spark GB10 (CUDA 13.0)**：`143 PASSED` / `23` 上游基线排除项
-- **AMD Radeon RX 9070 XT (ROCm 10.2 HIP)**：`143 PASSED` / `23` 相同上游基线排除项
-- **CUDA vs HIP 后端行为差异（Backend Differences）**：**`0`**（详见 [`benchmarks/cross_gpu_benchmark/README.md`](benchmarks/cross_gpu_benchmark/README.md)）
+1. **OpenFOAM: 3D transient incompressible flow ([`ecosystem/openfoam_cfd/`](ecosystem/openfoam_cfd/README.md))**
+   - The standard `icoFoam` solver runs **without source changes**, loading `libamgxFoamSolver.so -> libamgxsh.so` in-process to solve the pressure Poisson equation. LDU→CSR slot mappings and matrix structure are cached across PISO steps: `setup: 1, resetup: 19, rhs_only: 20`.
+   - A `64³` 3D lid-driven cavity (`262,144` hexahedral cells, `1.81` million nonzeros), with 20 time steps and 40 pressure solves: after hot-path optimization, the 40 pressure solves alone take **`3.11 s`**, compared with `4.84 s` for native CPU `GAMG` on the same machine—a **`1.56×`** speedup. The full 3D velocity field `U` has a relative L2 error of **`4.77 × 10⁻⁹`**, and the pressure field `p` has a relative L2 error of **`5.94 × 10⁻⁶`**.
+2. **PETSc: native `-pc_type amgx` on ROCm, with no CUDA ([`ecosystem/petsc/`](ecosystem/petsc/README.md))**
+   - Two small build patches remove the hard dependency on `nvcc` in upstream PETSc's `amgx.py`, enabling `--with-amgx-dir` and **`-ksp_type fgmres -pc_type amgx`** natively in `PETSc v3.21.6` on ROCm-only AMD Linux systems.
+   - A `64³` 3D Poisson problem with a nonuniform source (`262,144` degrees of freedom): after hot-path optimization, GPU `-pc_type amgx` achieves a steady-state median solve time of **`101.32 ms`**, compared with `151.51 ms` for single-threaded CPU `-pc_type gamg`—a **`1.50×`** speedup. The relative L2 difference between the two solutions is **`1.06 × 10⁻¹⁰`**.
+3. **pyamgx: official bindings and 3D anisotropic heat conduction with 512,000 degrees of freedom ([`ecosystem/pyamgx/`](ecosystem/pyamgx/README.md))**
+   - Upstream [`shwina/pyamgx`](https://github.com/shwina/pyamgx) builds directly against `libamgxsh.so` **without source changes**. All 18 official tests that do not require CuPy pass: **`18 / 18 (100%) PASSED`**.
+   - Steady-state heat conduction on an `80 × 80 × 80` grid (`512,000` degrees of freedom, `3.545` million nonzeros, $100:1:0.1$ anisotropy and a discontinuous spherical inclusion): Linux ROCm on `RX 9070 XT` takes just **`89.93 ms`** for an 8-iteration steady-state solve, compared with `1.987 s` for SciPy on the same machine's CPU—a **`22.09×`** speedup. The relative L2 error against the CPU solution is **`8.85 × 10⁻¹⁰`**.
 
-### 3. 双机百万级自由度（`100³`）与复数非对称系统正面对决（WSL2 Linux `RX 9070 XT` vs Linux `DGX Spark GB10`）
-同一进程 3 轮预热 + 5 轮同步计时取中位数（双精度 `FP64` `dDDI` / 复数双精度 `dZZI`，矩阵规模最高 **`1,000,000` 行、`6,940,000` 非零元**；原始数据见 [`benchmarks/cross_gpu_benchmark/wsl_hip_results.json`](benchmarks/cross_gpu_benchmark/wsl_hip_results.json) 与 [`cuda_results.json`](benchmarks/cross_gpu_benchmark/cuda_results.json)）：
+### 2. Identical behavior across both backends: `166` registered upstream test instances
 
-| 求解器配置 | 网格规模（行数 / 非零元） | GB10 CUDA Setup (ms) | GB10 CUDA Solve (ms) | RX 9070 XT WSL2 Setup (ms) | RX 9070 XT WSL2 Solve (ms) | 9070 XT vs GB10 Solve 加速比 | 双机全解向量相对 L2 差异 |
+All 60 upstream `src/tests/*.cu` translation units were audited. The 47 self-generating test units that do not require external private matrix files were enabled, registering **166 test instances**:
+
+- **NVIDIA DGX Spark GB10 (CUDA 13.0)**: `143 PASSED` / `23` upstream baseline exclusions
+- **AMD Radeon RX 9070 XT (ROCm 10.2 HIP)**: `143 PASSED` / the same `23` upstream baseline exclusions
+- **CUDA vs HIP backend differences**: **`0`** (see [`benchmarks/cross_gpu_benchmark/README.md`](benchmarks/cross_gpu_benchmark/README.md))
+
+### 3. Million-degree-of-freedom (`100³`) and complex nonsymmetric systems: WSL2 Linux `RX 9070 XT` vs Linux `DGX Spark GB10`
+
+Measurements use 3 warmup runs followed by 5 synchronized timed runs in the same process, reporting the median. Workloads use double precision `FP64` `dDDI` or complex double precision `dZZI`, with matrices up to **`1,000,000` rows and `6,940,000` nonzeros**. Raw data: [`benchmarks/cross_gpu_benchmark/wsl_hip_results.json`](benchmarks/cross_gpu_benchmark/wsl_hip_results.json) and [`cuda_results.json`](benchmarks/cross_gpu_benchmark/cuda_results.json).
+
+| Solver configuration | Grid size (rows / nonzeros) | GB10 CUDA Setup (ms) | GB10 CUDA Solve (ms) | RX 9070 XT WSL2 Setup (ms) | RX 9070 XT WSL2 Solve (ms) | 9070 XT vs GB10 solve speedup | Relative L2 difference between complete solution vectors |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `FGMRES_AGGREGATION` | `32³` (`32.8K` / `223K`) | 9.31 | 28.24 | 31.09 | 35.34 | `0.80×` | **`4.50e-16`** |
 | `FGMRES_AGGREGATION` | `64³` (`262K` / `1.81M`) | 19.46 | 100.48 | 54.48 | **97.76** | **`1.03×`** | **`7.44e-16`** |
@@ -299,17 +340,19 @@ set_target_properties(my_cfd_app PROPERTIES BUILD_RPATH "${AMGX_DIR}/lib;${ROCM_
 | **`PCG_AGGREGATION_JACOBI`** | **`100³` (`1.00M` / `6.94M`)** | 33.02 | 254.41 | 78.66 | **202.19** | **🏆 `1.26×`** | **`5.26e-16`** |
 | **`PBICGSTAB_CLASSICAL_JACOBI`** | **`100³` (`1.00M` / `6.94M`)** | 173.40 | 67.71 | **173.32** | **51.74** | **🏆 `1.31×`** | **`5.46e-16`** |
 | **`FGMRES_CLASSICAL_AGGRESSIVE_PMIS`** | **`100³` (`1.00M` / `6.94M`)** | 64.21 | 85.47 | 116.12 | **65.59** | **🏆 `1.30×`** | **`5.34e-16`** |
-| **`HELMHOLTZ_COMPLEX_GMRES` (`dZZI`)** | `32³` 复数非对称不定系统 | 0.81 | 304.13 | 4.82 | **166.68** | **🏆 `1.82×`** | **`4.13e-16`** |
+| **`HELMHOLTZ_COMPLEX_GMRES` (`dZZI`)** | `32³` complex nonsymmetric indefinite system | 0.81 | 304.13 | 4.82 | **166.68** | **🏆 `1.82×`** | **`4.13e-16`** |
 
 ---
 
-## 五、其他平台构建入口（Windows ROCm / NVIDIA CUDA）
+## V. Other platform build options: Windows ROCm / NVIDIA CUDA
 
-- **Windows 11 + ROCm Clang-HIP + MSVC (`amgxsh.dll`)**：见 [`scripts/README.md`](scripts/README.md) 与 [`scripts/remote_build_9070xt.py`](scripts/remote_build_9070xt.py)。
-- **NVIDIA CUDA 原生后端 (`libamgxsh.so`)**：
+- **Windows 11 + ROCm Clang-HIP + MSVC (`amgxsh.dll`)**: see [`scripts/README.md`](scripts/README.md) and [`scripts/remote_build_9070xt.py`](scripts/remote_build_9070xt.py).
+- **Native NVIDIA CUDA backend (`libamgxsh.so`)**:
+
   ```bash
   cmake -S . -B build-cuda -G Ninja -DAMGX_BACKEND=CUDA -DCMAKE_NO_MPI=ON -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CUDA_ARCHITECTURES=90;120;121"
   cmake --build build-cuda --parallel 12 --target amgxsh amgx_capi amgx_tests_launcher
   ```
-- **完整移植工程复盘（代码复用率明细、8 大跨平台暗雷、修复的 5 处英伟达原厂 Bug 与 WSL2 四大热路径调优）**：详见 **[`DevHistory.md`](DevHistory.md)**。
-- 上游原始文档见 [`README_UPSTREAM_NVIDIA.md`](README_UPSTREAM_NVIDIA.md)，遵循 **BSD-3-Clause** 开源许可（[`LICENSES/BSD-3-Clause.txt`](LICENSES/BSD-3-Clause.txt)）。
+
+- **Full porting retrospective: source-reuse details, 8 cross-platform pitfalls, 5 upstream NVIDIA bug fixes, and four WSL2 hot-path optimizations**: see **[`DevHistory.md`](DevHistory.md)**.
+- For the original upstream documentation, see [`README_UPSTREAM_NVIDIA.md`](README_UPSTREAM_NVIDIA.md). This project is licensed under **BSD-3-Clause** ([`LICENSES/BSD-3-Clause.txt`](LICENSES/BSD-3-Clause.txt)).

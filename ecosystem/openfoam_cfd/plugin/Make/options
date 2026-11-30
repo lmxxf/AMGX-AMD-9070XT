@@ -1,2 +1,2 @@
-EXE_INC = -I$(LIB_SRC)/OpenFOAM/lnInclude -I$(LIB_SRC)/OSspecific/POSIX/lnInclude
-LIB_LIBS = -L/usr/lib -lOpenFOAM
+EXE_INC = -I$(LIB_SRC)/OpenFOAM/lnInclude -I$(LIB_SRC)/OSspecific/POSIX/lnInclude -I$(AMGX_DIR)/include
+LIB_LIBS = -L$(FOAM_NATIVE_LIBDIR) -lOpenFOAM -L$(AMGX_DIR)/lib -Wl,-rpath,$(AMGX_DIR)/lib -lamgxsh -ldl

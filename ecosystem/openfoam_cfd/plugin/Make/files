@@ -1,2 +1,2 @@
 amgxFoamSolver.C
-LIB = $(AMGX_LAB_LIB)/libamgxFoamSolver
+LIB = $(AMGX_FOAM_LIBBIN)/libamgxFoamSolver

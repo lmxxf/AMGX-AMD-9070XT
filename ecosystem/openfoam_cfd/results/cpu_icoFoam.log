@@ -7,13 +7,17 @@
 \*---------------------------------------------------------------------------*/
 Build  : OPENFOAM=1912 patch=200626
 Arch   : "LSB;label=32;scalar=64"
-Exec   : icoFoam -case /opt/amgx-openfoam-lab/cases/cpu
+Exec   : icoFoam -case /tmp/openfoam-amgx-test/cases/cpu
 Date   : Nov 30 2026
-Time   : 01:56:40
+Time   : 10:57:09
 Host   : desktop-2026
-PID    : 1378
+PID    : 45926
+--> FOAM Warning :
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
 I/O    : uncollated
-Case   : /opt/amgx-openfoam-lab/cases/cpu
+Case   : /tmp/openfoam-amgx-test/cases/cpu
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
@@ -48,7 +52,7 @@ GAMG:  Solving for p, Initial residual = 1, Final residual = 9.9962118588075914e
 time step continuity errors : sum local = 4.7422950925648108e-12, global = 4.3149477926924041e-21, cumulative = 4.3149477926924041e-21
 GAMG:  Solving for p, Initial residual = 0.31946539881237895, Final residual = 7.1382273078139618e-08, No Iterations 14
 time step continuity errors : sum local = 5.9602311285988784e-12, global = 1.6287958350260403e-21, cumulative = 5.9437436277184444e-21
-ExecutionTime = 0.89000000000000001 s  ClockTime = 1 s
+ExecutionTime = 0.98999999999999999 s  ClockTime = 1 s
 
 Time = 0.01
 
@@ -60,7 +64,7 @@ GAMG:  Solving for p, Initial residual = 0.16832668074591037, Final residual = 4
 time step continuity errors : sum local = 3.940337970963417e-12, global = 4.7059636695836852e-22, cumulative = 6.4143399946768129e-21
 GAMG:  Solving for p, Initial residual = 0.063997411928761697, Final residual = 4.1740039968502479e-08, No Iterations 15
 time step continuity errors : sum local = 3.9652573874953089e-12, global = -7.91543846150782e-22, cumulative = 5.6227961485260307e-21
-ExecutionTime = 1.4199999999999999 s  ClockTime = 2 s
+ExecutionTime = 1.54 s  ClockTime = 2 s
 
 Time = 0.015
 
@@ -72,7 +76,7 @@ GAMG:  Solving for p, Initial residual = 0.089311395769741231, Final residual = 
 time step continuity errors : sum local = 6.274586745743879e-12, global = -5.4007717561663959e-22, cumulative = 5.0827189729093911e-21
 GAMG:  Solving for p, Initial residual = 0.03837200015546597, Final residual = 5.170539673193445e-08, No Iterations 12
 time step continuity errors : sum local = 5.2809457503851091e-12, global = 9.2762707688403114e-23, cumulative = 5.1754816805977941e-21
-ExecutionTime = 1.9199999999999999 s  ClockTime = 2 s
+ExecutionTime = 2.04 s  ClockTime = 2 s
 
 Time = 0.02
 
@@ -84,7 +88,7 @@ GAMG:  Solving for p, Initial residual = 0.06256903423764483, Final residual = 7
 time step continuity errors : sum local = 8.1475841542377645e-12, global = -1.9514861571119152e-21, cumulative = 3.2239955234858789e-21
 GAMG:  Solving for p, Initial residual = 0.026101971920879492, Final residual = 6.2168644793936089e-08, No Iterations 11
 time step continuity errors : sum local = 6.6580121078276657e-12, global = -2.7861339487743092e-21, cumulative = 4.378615747115697e-22
-ExecutionTime = 2.3599999999999999 s  ClockTime = 3 s
+ExecutionTime = 2.5099999999999998 s  ClockTime = 3 s
 
 Time = 0.025
 
@@ -96,7 +100,7 @@ GAMG:  Solving for p, Initial residual = 0.045995923770648005, Final residual = 
 time step continuity errors : sum local = 6.7803807677399455e-12, global = 4.7796085854171115e-21, cumulative = 5.2174701601286812e-21
 GAMG:  Solving for p, Initial residual = 0.018689235219854373, Final residual = 3.7123120469583399e-08, No Iterations 11
 time step continuity errors : sum local = 4.1926117984981107e-12, global = -3.0866536938297786e-21, cumulative = 2.1308164662989026e-21
-ExecutionTime = 2.79 s  ClockTime = 3 s
+ExecutionTime = 2.9500000000000002 s  ClockTime = 3 s
 
 Time = 0.03
 
@@ -108,7 +112,7 @@ GAMG:  Solving for p, Initial residual = 0.036716670991365177, Final residual = 
 time step continuity errors : sum local = 7.4589795694135379e-12, global = -6.5108496730203361e-22, cumulative = 1.4797314989968691e-21
 GAMG:  Solving for p, Initial residual = 0.014347840931336894, Final residual = 8.8954016878316675e-08, No Iterations 10
 time step continuity errors : sum local = 1.0580313831595546e-11, global = -6.277087284845985e-21, cumulative = -4.7973557858491156e-21
-ExecutionTime = 3.23 s  ClockTime = 3 s
+ExecutionTime = 3.3999999999999999 s  ClockTime = 3 s
 
 Time = 0.035
 
@@ -120,7 +124,7 @@ GAMG:  Solving for p, Initial residual = 0.028028614261255101, Final residual = 
 time step continuity errors : sum local = 7.4099168635447422e-12, global = 1.8687528204802614e-21, cumulative = -2.9286029653688542e-21
 GAMG:  Solving for p, Initial residual = 0.011260466505349152, Final residual = 5.1150844794734601e-08, No Iterations 10
 time step continuity errors : sum local = 6.1483028532929434e-12, global = 3.7425405415229105e-21, cumulative = 8.1393757615405623e-22
-ExecutionTime = 3.6600000000000001 s  ClockTime = 4 s
+ExecutionTime = 3.8500000000000001 s  ClockTime = 4 s
 
 Time = 0.04
 
@@ -132,7 +136,7 @@ GAMG:  Solving for p, Initial residual = 0.022644550323571988, Final residual = 
 time step continuity errors : sum local = 8.4280224659592133e-12, global = -5.8764218533551975e-22, cumulative = 2.2629539081853648e-22
 GAMG:  Solving for p, Initial residual = 0.0091620033956603588, Final residual = 5.3481126176281309e-08, No Iterations 10
 time step continuity errors : sum local = 6.7411998062782405e-12, global = 1.9871287153940358e-22, cumulative = 4.2500826235794006e-22
-ExecutionTime = 4.0800000000000001 s  ClockTime = 4 s
+ExecutionTime = 4.2800000000000002 s  ClockTime = 4 s
 
 Time = 0.045
 
@@ -144,7 +148,7 @@ GAMG:  Solving for p, Initial residual = 0.017747364562217524, Final residual = 
 time step continuity errors : sum local = 1.1606284463107615e-11, global = -4.5124529643816092e-22, cumulative = -2.6237034080220854e-23
 GAMG:  Solving for p, Initial residual = 0.0074496634578759807, Final residual = 3.7908631088370329e-08, No Iterations 10
 time step continuity errors : sum local = 4.855072757285612e-12, global = -6.8620281519480873e-22, cumulative = -7.1243984927502958e-22
-ExecutionTime = 4.4699999999999998 s  ClockTime = 5 s
+ExecutionTime = 4.6799999999999997 s  ClockTime = 5 s
 
 Time = 0.05
 
@@ -156,7 +160,7 @@ GAMG:  Solving for p, Initial residual = 0.01529231133974027, Final residual = 8
 time step continuity errors : sum local = 1.1154282919976385e-11, global = 1.385343510651771e-22, cumulative = -5.7390549820985251e-22
 GAMG:  Solving for p, Initial residual = 0.0064591451996183352, Final residual = 4.0661814228284337e-08, No Iterations 10
 time step continuity errors : sum local = 5.3092904865493346e-12, global = -1.7539540939748668e-23, cumulative = -5.9144503914960119e-22
-ExecutionTime = 4.8899999999999997 s  ClockTime = 5 s
+ExecutionTime = 5.1100000000000003 s  ClockTime = 5 s
 
 Time = 0.055
 
@@ -168,7 +172,7 @@ GAMG:  Solving for p, Initial residual = 0.013344347853490915, Final residual = 
 time step continuity errors : sum local = 1.0101873119855575e-11, global = 1.1785271933220601e-22, cumulative = -4.7359231981739521e-22
 GAMG:  Solving for p, Initial residual = 0.0056898297278992205, Final residual = 6.793764629744173e-08, No Iterations 10
 time step continuity errors : sum local = 8.9117397362021581e-12, global = 6.241250056392166e-21, cumulative = 5.7676577365747709e-21
-ExecutionTime = 5.2999999999999998 s  ClockTime = 5 s
+ExecutionTime = 5.54 s  ClockTime = 7 s
 
 Time = 0.06
 
@@ -180,7 +184,7 @@ GAMG:  Solving for p, Initial residual = 0.011750113147815901, Final residual = 
 time step continuity errors : sum local = 8.2314458562653516e-12, global = 3.2918358407345892e-21, cumulative = 9.0594935773093597e-21
 GAMG:  Solving for p, Initial residual = 0.0050695222330947361, Final residual = 8.1342940293285062e-08, No Iterations 10
 time step continuity errors : sum local = 1.0693171187374604e-11, global = -1.5203290468627682e-22, cumulative = 8.9074606726230835e-21
-ExecutionTime = 5.7199999999999998 s  ClockTime = 6 s
+ExecutionTime = 5.9699999999999998 s  ClockTime = 7 s
 
 Time = 0.065
 
@@ -192,7 +196,7 @@ GAMG:  Solving for p, Initial residual = 0.010508855955932558, Final residual = 
 time step continuity errors : sum local = 7.2121470103581895e-12, global = -2.47793850481707e-21, cumulative = 6.4295221678060136e-21
 GAMG:  Solving for p, Initial residual = 0.0045796286318366903, Final residual = 8.016302444622034e-08, No Iterations 10
 time step continuity errors : sum local = 1.0462247106569776e-11, global = -1.1759018157618705e-21, cumulative = 5.2536203520441427e-21
-ExecutionTime = 6.1200000000000001 s  ClockTime = 6 s
+ExecutionTime = 6.3899999999999997 s  ClockTime = 8 s
 
 Time = 0.07
 
@@ -204,7 +208,7 @@ GAMG:  Solving for p, Initial residual = 0.009553001762699978, Final residual = 
 time step continuity errors : sum local = 5.4962156139852792e-12, global = -6.0249225029554168e-22, cumulative = 4.6511281017486009e-21
 GAMG:  Solving for p, Initial residual = 0.0041866932274647502, Final residual = 4.2418036951360097e-08, No Iterations 9
 time step continuity errors : sum local = 5.5867840422662418e-12, global = 4.4044866649175783e-21, cumulative = 9.0556147666661792e-21
-ExecutionTime = 6.5300000000000002 s  ClockTime = 7 s
+ExecutionTime = 6.8099999999999996 s  ClockTime = 8 s
 
 Time = 0.075
 
@@ -216,7 +220,7 @@ GAMG:  Solving for p, Initial residual = 0.0087553623905726932, Final residual =
 time step continuity errors : sum local = 1.20066258459664e-11, global = 5.3168864655185986e-21, cumulative = 1.4372501232184779e-20
 GAMG:  Solving for p, Initial residual = 0.0038733538449179459, Final residual = 9.3955707037640973e-08, No Iterations 9
 time step continuity errors : sum local = 1.2739640314218238e-11, global = -8.064147441068954e-22, cumulative = 1.3566086488077883e-20
-ExecutionTime = 6.9299999999999997 s  ClockTime = 7 s
+ExecutionTime = 7.2400000000000002 s  ClockTime = 9 s
 
 Time = 0.08
 
@@ -228,7 +232,7 @@ GAMG:  Solving for p, Initial residual = 0.0080696064579824141, Final residual =
 time step continuity errors : sum local = 1.0027760581372534e-11, global = -1.9491037719345988e-21, cumulative = 1.1616982716143284e-20
 GAMG:  Solving for p, Initial residual = 0.0035998139795501596, Final residual = 9.9348590769137462e-08, No Iterations 8
 time step continuity errors : sum local = 1.3238160738212947e-11, global = -1.5126076066502698e-21, cumulative = 1.0104375109493015e-20
-ExecutionTime = 7.3300000000000001 s  ClockTime = 7 s
+ExecutionTime = 7.6500000000000004 s  ClockTime = 9 s
 
 Time = 0.085
 
@@ -240,7 +244,7 @@ GAMG:  Solving for p, Initial residual = 0.007489701928096326, Final residual = 
 time step continuity errors : sum local = 9.2834847455298427e-12, global = 2.0381735301626718e-21, cumulative = 1.2142548639655686e-20
 GAMG:  Solving for p, Initial residual = 0.0033577701322636978, Final residual = 4.2131630822746664e-08, No Iterations 9
 time step continuity errors : sum local = 5.7685083817712301e-12, global = 7.886210632330498e-21, cumulative = 2.0028759271986182e-20
-ExecutionTime = 7.7199999999999998 s  ClockTime = 8 s
+ExecutionTime = 8.0600000000000005 s  ClockTime = 9 s
 
 Time = 0.09
 
@@ -252,7 +256,7 @@ GAMG:  Solving for p, Initial residual = 0.0069889519765424894, Final residual =
 time step continuity errors : sum local = 8.597878346993938e-12, global = 7.8750556655616946e-21, cumulative = 2.7903814937547875e-20
 GAMG:  Solving for p, Initial residual = 0.0031477194438598371, Final residual = 7.5923550929621221e-08, No Iterations 9
 time step continuity errors : sum local = 1.0554038893692e-11, global = 4.1970063453148052e-22, cumulative = 2.8323515572079355e-20
-ExecutionTime = 8.0999999999999996 s  ClockTime = 8 s
+ExecutionTime = 8.4600000000000009 s  ClockTime = 10 s
 
 Time = 0.095
 
@@ -264,7 +268,7 @@ GAMG:  Solving for p, Initial residual = 0.0066291838689949379, Final residual =
 time step continuity errors : sum local = 5.9650020089035678e-12, global = 1.4296529265033372e-21, cumulative = 2.9753168498582693e-20
 GAMG:  Solving for p, Initial residual = 0.0029898977504788978, Final residual = 7.8618159806118269e-08, No Iterations 9
 time step continuity errors : sum local = 1.1000917499795079e-11, global = 2.0733016289558113e-22, cumulative = 2.9960498661478276e-20
-ExecutionTime = 8.4900000000000002 s  ClockTime = 8 s
+ExecutionTime = 8.8699999999999992 s  ClockTime = 10 s
 
 Time = 0.1
 
@@ -276,6 +280,6 @@ GAMG:  Solving for p, Initial residual = 0.0061842955845167538, Final residual =
 time step continuity errors : sum local = 6.6862065915493259e-12, global = -1.3958748769427635e-22, cumulative = 2.9820911173784002e-20
 GAMG:  Solving for p, Initial residual = 0.0027997735390982489, Final residual = 6.0091894089238143e-08, No Iterations 10
 time step continuity errors : sum local = 8.141157161451858e-12, global = 3.9177836454823173e-21, cumulative = 3.3738694819266321e-20
-ExecutionTime = 9.1500000000000004 s  ClockTime = 9 s
+ExecutionTime = 9.5600000000000005 s  ClockTime = 11 s
 
 End

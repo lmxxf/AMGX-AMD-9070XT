@@ -1,107 +1,142 @@
-# OpenFOAM icoFoam → Windows ROCm AMGX：真实三维 CFD 验证
+# OpenFOAM：原生 Linux 进程内 AMGX 压力求解
 
-已在 `amd9070` 完成两次 64³、20 时间步的三维顶盖驱动方腔流。
-标准 `icoFoam` 未改动：动量方程保持 OpenFOAM 原生求解，仅压力方程通过
-`libamgxFoamSolver.so` 调用常驻 Windows GPU 守护进程和已有 `amgxsh.dll`。
+计算路径全部在一个 Linux `icoFoam` 进程中：
 
-## 本次提交的最终复现结果
-
-- OpenFOAM：Ubuntu 24.04 官方包 `1912.200626-2build3`，DP / Int32，串行。
-- Windows GPU：守护进程实测 `AMD Radeon RX 9070 XT (gfx1201)`。
-- WSL CPU：Intel Core Ultra 7 270K Plus；CPU 基线为单进程原生 GAMG。
-- 单位立方体，262,144 个六面体单元，压力矩阵 1,810,432 个非零元。
-- 顶盖沿 x 方向速度 1，其余五壁静止；`nu=0.01`，Re=100。
-- `deltaT=0.005`，20 步到 `t=0.1`，每步两个 PISO 压力求解，共 40 次。
-- 两条路径压力 `tolerance=1e-7, relTol=0`；速度 `tolerance=1e-8, relTol=0`。
-- 这是短时瞬态积分的后端一致性验证，不是稳态方腔基准收敛研究。
-
-| 全部内部单元的对账指标 | 实测值 |
-|---|---:|
-| U 相对 L2 误差 | 4.773224430128071e-9 |
-| U 最大逐分量绝对误差 | 5.090717693001973e-9 |
-| U 最大逐单元向量模误差 | 5.312961190113656e-9 |
-| p 相对 L2 误差 | 5.941760103138848e-6 |
-| p 最大绝对误差 | 7.618165261957799e-7 |
-| CPU GAMG 完整 icoFoam 墙钟时间 | 8.522212352 s |
-| GPU 桥接完整 icoFoam 墙钟时间 | 16.738821545 s |
-| GPU 热态压力 solve 中位数，排除第一次 | 251.979 ms |
-| GPU 热态压力 solve 均值 / P95 | 246.989744 / 274.8363 ms |
-| GPU setup/resetup 中位数，20 次 | 65.43465 ms |
-
-**此集成目前没有加速收益。** CPU/GPU 总时间均排除 blockMesh，包含
-`icoFoam` 运行及最后一次场输出。GPU 分项时间使用同步后的 AMGX API 墙钟计时，
-排除 TCP、CSR 转换和上传；包含运行时及内核启动开销，不是纯内核 HIP event 时间。
-本次没有独占设备预约，复现后确认同机其他 `amgx_tests_launcher.exe` / Python
-工作负载存在；这些时间只代表本次集成观测，不应据此声称独占硬件性能。
-原始压力残差、迭代次数和逐次计时在 `results/`，详细摘要在
-`openfoam_3d_cavity_results.json`。
-
-未做压力 gauge 平移，也没有只比较采样点：`compare_fields.py` 解析双方完整
-`0.1/U`、`0.1/p`，严格检查单元数与有限性，对所有单元计算误差。
-完整 ASCII 场保留在远程 `/opt/amgx-openfoam-lab/cases/{cpu,gpu}/0.1/`；
-摘要提交了解向量 float64 字节哈希、原始场文件哈希和采样值，避免将大场文件塞进 Git。
-
-## 两个关键验证
-
-1. **本例的 A 并非跨时间步恒定。** 插件逐次比较完整 CSR 模式和 float64 系数，
-   观测到 1 次初始 setup、19 次系数替换/resetup、20 次仅 RHS/初值更新。
-   同一时间步的第二次 PISO 修正复用层级。定网格、定步长并不保证动量方程
-   对角倒数 rAU 及由其构造的压力矩阵不变。
-2. **相同 tolerance 字面值不足以保证相同残差准则。** 插件调用本版本
-   `lduMatrix::solver::normFactor` 获得 S，将 RHS 和初值除以 S，保持 A 不变；
-   AMGX 使用绝对 L1 残差 `1e-7`，返回解再乘 S。这使 AMGX 的 L1 残差与
-   OpenFOAM 的归一化 L1 残差在代数上对应。返回后再次用 OpenFOAM `Amul`
-   计算真实残差，未通过则直接报错，无 CPU 兜底。
-
-## 构建与复现
-
-本机需要 Python 3、OpenSSH 和 `ssh amd9070`。所有新增文件均在本目录。
-
-```bash
-# 首次安装；apt 仅执行获授权的官方软件安装
-python3 ecosystem/openfoam_cfd/scripts/reproduce.py --prepare
-
-# 已准备好环境后，完整增量构建及 CPU/GPU 复跑
-python3 ecosystem/openfoam_cfd/scripts/reproduce.py
+```text
+icoFoam → libamgxFoamSolver.so → libamgxsh.so → Linux ROCm → GPU
 ```
 
-Ubuntu 的二进制 `openfoam` 包实际没有 `wmake` 和开发头文件。
-`prepare_wsl.sh` 安装官方运行包，再将同版本 Ubuntu 发行版源码取到
-`/opt/amgx-openfoam-lab/openfoam-1912.200626`，仅用其中 wmake/头文件编译插件，
-插件链接发行版 `/usr/lib/libOpenFOAM.so`。没有重编 OpenFOAM，没有改业务源码，
-也没有修改系统 apt sources；额外 deb-src 配置在专属 lab 内。
+插件直接调用 AMGX C API，`wmake` 使用 `AMGX_DIR/include`、
+`AMGX_DIR/lib`、对应 rpath 和 `-lamgxsh`。没有额外计算进程，也不使用 Git 子模块。
+OpenFOAM 与 AMGX 均使用已有二进制；仅编译这个插件和必要的 wmake 小工具。
 
-脚本执行游戏/大进程检查、同步、Windows 编译、wmake、网络探测、两条完整
-icoFoam 路径、全场对账、守护进程关闭及 DLL 哈希复核。
-超过 1 GB 的进程除 Memory Compression / vmmemWSL 外均拒绝自动运行，先人工检查。
-不杀死其他工作负载。两次实跑前均检查未发现大型游戏。
+## Ubuntu 24.04 一键使用
 
-Windows 工作目录仅为 `D:\AMGX-Lab\openfoam-lab`；以下为只读依赖：
+前置依赖：已有可用的原生 Linux ROCm AMGX 安装，其中包含
+`include/amgx_c.h`、`include/amgx_config.h` 和 `lib/libamgxsh.so`。
+脚本不会编译或修改这份安装。
 
-- `D:\AMGX-Lab\hip-build\amgxsh.dll` / `amgxsh.lib`
-- `D:\AMGX-Lab\source\include\amgx_c.h` 及其 `amgx_config.h`
-- 已有 ROCm SDK、MSVC 工具链
+```bash
+cd ecosystem/openfoam_cfd
+# 默认查找本仓库 ../../build-hip/install；安装在别处时显式指定：
+AMGX_DIR=/绝对路径/AMGX安装目录 ./install_linux.sh
+./run_demo_linux.sh
+```
 
-`results/lifecycle.json` 记录运行前后 DLL SHA-256 完全一致，并验证退出后
-`amgx_gpu_daemon.exe` 进程数为 **0**。
+安装脚本自动处理：
 
-## TCP 协议与实现边界
+1. 检查 Ubuntu 24.04 和 AMGX 文件；缺少包时通过 sudo 安装
+   `openfoam build-essential dpkg-dev python3-numpy`，不装推荐包。
+2. 从已安装包读取 **source:Version**，严格核对开发源码的 Debian changelog。
+   Ubuntu 的运行包没有完整开发头和 wmake，因此优先复用匹配源码；否则通过
+   官方 apt source 获取精确版本，缓存于 `~/.cache/amgx-openfoam`。
+3. 自备的 deb-src 配置只放在缓存目录，不修改系统 apt sources。
+   下载压缩包和临时索引会在提取后删除；只构建 wmake 工具、生成头文件索引，
+   不重编 OpenFOAM 库。
+4. 编译 `lib/libamgxFoamSolver.so`，生成被 Git 忽略的 `.linux-env.sh`。
+   安装前后核对 AMGX 库 SHA256，检查动态依赖均能解析。
 
-实测 WSL `127.0.0.1` 连接拒绝；宿主机 NAT 网关 `172.29.192.1` 可用，
-100 次小消息往返中位数 62.698 微秒，最小 51.24 微秒。
-脚本动态检测网关，守护进程只绑定该接口的 19070 端口，不监听所有网卡。
+可选变量：`OPENFOAM_SOURCE` 指定现有、版本完全匹配的发行版源码；
+`AMGX_FOAM_CACHE` 指定头文件/工具缓存；`OPENFOAM_AMGX_WORK` 指定案例工作目录
+（默认 `/tmp/openfoam-amgx-test`）。迁移安装路径后重新执行安装脚本以更新 rpath。
 
-原生 little-endian：6 个 uint32 header 为 magic `0x414d4758`、版本 1、
-命令、n、nnz、系数变化标志。INIT=1 发送 int32 row[n+1]/col[nnz]、
-float64 values[nnz]/rhs[n]/x0[n]；UPDATE=2 仅在系数变化时发送 values，
-始终发送 rhs/x0。返回 int32 status/iterations/action，4 个 float64
-upload/setup/solve 毫秒与残差，然后 float64 x[n]。STOP=3、PING=4 仅返回 int32 0。
-套接字支持分片收发、TCP_NODELAY，并在异常时中止；命令不涉及其他目录或程序。
+`run_demo_linux.sh` 默认运行 64×64×64、20 时间步；也可用
+`--n N --steps M` 做小规模调试。它只覆盖带本套件标记的已生成案例，
+不会删除未标记的案例目录。结果写回本目录的 `results/` 与
+`openfoam_3d_cavity_results.json`。
 
-守护进程只初始化一次 AMGX 资源和句柄，客户端连接及 CSR 缓存也跨 OpenFOAM
-短生命周期的 solver 对象保留。LDU 上三角值填入 lowerAddr 行的 upperAddr 列，
-下三角反向填入；每行按列排序。插件忠实使用进入 solver 时的对角与 source，
-不重复施加 pRef，也不重写边界修正。
+## 物理案例与 CPU 基线
 
-插件明确限制串行 DP/Int32、无耦合边界的压力矩阵。本算例满足这些条件。
-分布式分区、周期/processor 耦合面、多矩阵并发及传输优化不在本实现内。
+- 单位立方体，262,144 个六面体单元，压力矩阵 1,810,432 个非零元。
+- 顶盖沿 x 方向速度 1；其余五壁静止，无二维 empty 面。
+- `nu=0.01`、Re=100；`deltaT=0.005`，20 步到 t=0.1。
+- 每步两次 PISO 压力修正，共 40 次压力求解。
+- 压力绝对归一化残差容差 1e-7、relTol=0；速度容差 1e-8。
+- 动量方程两端都保持原生 smoothSolver；只替换压力求解器。
+
+CPU 案例的 `timedGAMG` 是一个计时壳：把配置交给发行版的原生 `GAMG`
+构造器并原样调用其 `solve`，不改算法、系数或停止准则。它分别记录原生构造/setup
+和 solve 耗时。两端加载同一个插件以统一装载条件，但 CPU 不调用 AMGX 初始化。
+GPU 使用 PCG + aggregation AMG + BLOCK_JACOBI，配置位于 `config/amgx.json`。
+
+这是短时三维瞬态演示，不是已经达到物理稳态的方腔基准。
+
+## 缓存、进程生命周期与残差
+
+静态上下文按需创建一次 AMGX 配置、资源、矩阵、向量和 solver，跨越 OpenFOAM
+反复创建的短生命周期 solver 对象，退出时按依赖顺序销毁句柄并 finalize。
+
+- 首次构造 CSR：对角入本行；`upper[f]` 入 lowerAddr 行的 upperAddr 列，
+  `lower[f]` 入反向位置；每行按列排序，并保留 LDU→CSR 槽位映射。
+- 后续逐次核对行数与完整 LDU 地址；结构不变时直接按槽位收集系数。
+- 系数逐项精确比较：变化时 `AMGX_matrix_replace_coefficients` +
+  `AMGX_solver_resetup`；不变时只上传 RHS/初值再 solve。
+- 本例观测为 **1 次 setup、19 次 resetup、20 次仅 RHS/初值**。
+  时间步变化会改变 rAU/压力系数；同时间步第二次 PISO 不重建层级。
+  缓存策略没有硬编码时间步奇偶。
+
+令 `S = normFactor(x0, b, A*x0, tmp)`，插件求解：
+
+```text
+A*y = b/S,  y0 = x0/S,  x = S*y
+||b - A*x||₁ / S = ||b/S - A*y||₁
+```
+
+AMGX 使用绝对 L1 判据，目标为 `max(tolerance, relTol*initialResidual)`。
+返回后用 OpenFOAM 的 `Amul` 重新计算真实归一化 L1 残差，未达到要求即报错。
+不重复施加压力参考点或边界修正。完整 U/p 内部场逐单元对账，不进行压力平移。
+
+计时在各 API 阶段前后同步同一 AMGX 依赖链中的 HIP runtime。
+GPU `total_ms` 包含初始归一化、初始化/CSR 准备、上传、setup/resetup、solve、下载、
+真实残差核对和缓存更新；`csr_ms` 是准备阶段，首调用也包含上下文初始化。
+CSV 写入及调用方打印不在该分项计时内。全部 icoFoam 墙钟时间包含装载、动量方程、
+40 次压力调用及最终场输出；首次调用没有从总时间中扣除。
+
+## 本次 WSL2 Ubuntu 24.04 实测
+
+OpenFOAM 包/头文件：1912.200626-2build3，DP/Int32，串行。
+GPU：RX 9070 XT，原生 Linux ROCm 10.2。
+只读 AMGX 安装：`/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install`。
+运行前检查宿主机大进程列表，未见大型游戏；未进行独占设备预约。
+
+| 指标 | CPU 原生 GAMG | 进程内 AMGX |
+|---|---:|---:|
+| 完整 icoFoam 墙钟时间 / s | 9.318227746 | 15.428231770 |
+| 40 次压力调用总耗时 / ms | 4870.919415 | 11103.350799 |
+| 压力 solve 中位数 / ms | 115.695670 | 226.357502 |
+| 排除首次后的 solve 中位数 / ms | 115.475464 | 223.677540 |
+
+全量内部场误差：
+
+| 场 | 相对 L2 误差 | 最大逐分量绝对误差 |
+|---|---:|---:|
+| U（全部 262,144×3 分量） | 4.773224430127876e-09 | 5.090717693001973e-09 |
+| p（全部 262,144 单元） | 5.941760103138854e-06 | 7.618165261957799e-07 |
+
+本次 GPU 端到端没有加速收益；CPU/GPU 墙钟比为 0.603973。
+20 次实际 setup/resetup 的中位数为 56.730626 ms。
+残差容差与解向量相对误差不是同一个量，上表如实保留两种结果。
+
+GPU icoFoam PID 为 `45958`，40 行计时均来自该 PID；
+初始化、资源创建、finalize 各一次，清理错误为 0。
+安装目录中全部文件的内容哈希在运行前后完全一致，AMGX 库 SHA256：
+`137e9415536cfc204db52eedb8b3a3199edc8b9c8eb04ddbdc18ca9d93d6cfa6`。
+
+## 结果文件与适用范围
+
+- `openfoam_3d_cavity_results.json`：全部 40 次 CPU/GPU 调用的分项时间、PID、
+  迭代次数、真实残差，以及全场误差、文件哈希和只读依赖清单。
+- `results/{cpu,gpu}_pressure_timings.csv`：原始逐次计时。
+- `results/{cpu,gpu}_icoFoam.log`：完整原厂求解输出与连续性误差。
+- `results/amgx_lifecycle.json`：同进程与退出清理证据。
+- `results/*dependencies.log`、`install_linux.log`：原生 ELF 依赖和构建记录。
+- 完整场与网格保留于 `/tmp/openfoam-amgx-test/cases/{cpu,gpu}/0.1/` 及各自
+  `constant/polyMesh`，没有将大场文件加入 Git。临时编译目标和依赖文件已清理。
+
+插件明确要求串行 DP/Int32、无耦合边界的标量系统；重复邻接列、非法地址、
+非有限数、AMGX API 错误和真实残差不合格均立即中止，不切换到其他求解器。
+
+普通 Linux 使用无需远程控制工具。`scripts/validate_wsl.py` 仅用于本次目标机验证：
+它按指定的 `wsl.exe -d Ubuntu-24.04 -u lmxxf` 入口部署到隔离临时目录，
+`--gpu` 在运行前执行要求的 tasklist 检查，`--fetch` 取回日志与摘要。
+该辅助脚本不参与方程求解。

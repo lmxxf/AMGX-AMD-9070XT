@@ -8,7 +8,49 @@
 
 ---
 
-## 一、从零编译指南（支持任意型号 AMD GPU 与双后端）
+## 一、仓库目录结构导览
+
+初次克隆本仓库时，可按 **“新增一键生态与移植层”** 和 **“上游英伟达原厂求解器源码”** 两块阅读目录：
+
+```text
+AMGX-AMD-9070XT/
+├── CMakeLists.txt                # 双后端构建总入口（AMGX_BACKEND=HIP 或 CUDA，保留 .cu 原名传 -x hip）
+├── DevHistory.md                 # 【新增】完整移植工程复盘：代码复用率明细、8 大跨平台暗雷、5 处原厂 Bug 与 4 项性能手术
+├── scripts/                      # 【新增】跨平台一键编译脚本
+│   ├── build_hip_linux.sh        #   ├─ Linux / WSL2 ROCm 一键编译安装脚本（支持自动探测本机 gfx 架构）
+│   └── remote_build_9070xt.py    #   └─ Windows 11 Clang-HIP + MSVC 构建驱动脚本
+├── ecosystem/                    # 【新增】三大开源工业/科学软件 Linux 一键安装、桥接源码与三维算例对账
+│   ├── openfoam_cfd/             #   ├─ OpenFOAM 同进程插件源码 (plugin/amgxFoamSolver.C) 与 64³ 三维方腔流演示
+│   ├── petsc/                    #   ├─ PETSc v3.21.6 去 nvcc 绑定补丁 (patches/) 与原生 -pc_type amgx 三维泊松对账
+│   └── pyamgx/                   #   └─ 官方 Python 绑定零改源码构建与 80³ 强各向异性三维热传导 (22.09x 提速) 演示
+├── benchmarks/                   # 【新增】双机（RX 9070 XT vs DGX Spark GB10）对比评测套件
+│   └── cross_gpu_benchmark/      #   └─ 166 项原厂单测对账与 32³~100³ 百万行 FP64 / 复数 dZZI 基准脚本及原始 JSON
+│
+├── include/                      # 核心公共头文件与设备端模板
+│   ├── amgx_c.h                  #   ├─ 对外暴露的标准纯 C 语言 API（外部软件唯一需要包含的接口头文件）
+│   ├── amgx_hip_compat.h         #   ├─ 【新增】472 行 HIP<->CUDA 运行时映射头与独立无向量运算符污染的复数 POD 结构体
+│   └── sm_utils.inl              #   └─ 全仓唯一内联汇编收口文件（PTX 位操作替换及 Wave32 / Wave64 线程束洗牌兼容）
+├── src/                          # 上游 AMGX 18.8 万行核心求解器实现（605 个源文件，其中 536 个一字未动）
+│   ├── amgx_cusparse.cu          #   ├─ 稀疏矩阵算子封装（已针对 ROCm 升级 CSR_ALG2、持久工作区与 32K 行自研核分流）
+│   ├── amgx_cublas.cu            #   ├─ 稠密 BLAS 封装（含专用 DevicePointerBlas 链式设备指针句柄）
+│   ├── amgx_cusolverDn.cu        #   ├─ 最粗网格层稠密 LU 分解封装（cuSOLVER / hipSOLVER）
+│   ├── global_thread_handle.cu   #   ├─ 全局线程与内存池管理（含默认异步显存池 ReleaseThreshold 保留策略）
+│   ├── aggregation/              #   ├─ 代数多重网格：聚合型（Aggregation）两两配对粗化器与层级构造
+│   ├── classical/                #   ├─ 代数多重网格：经典型（Classical Ruge-Stüben / PMIS）粗化与插值算子
+│   ├── cycles/                   #   ├─ 多重网格循环调度（V-Cycle / W-Cycle / F-Cycle）
+│   ├── solvers/                  #   ├─ 外层 Krylov 求解器（PCG / FGMRES / GMRES / BiCGSTAB）与平滑器（Jacobi / 多色 GS / ILU）
+│   ├── matrix_coloring/          #   ├─ 并行稀疏矩阵图着色算法
+│   ├── eigensolvers/             #   ├─ 稀疏矩阵特征值求解器（Lanczos / Arnoldi / LOBPCG）
+│   ├── distributed/              #   ├─ 多卡 MPI 分布式通信与光环交换（Halo Exchange）
+│   ├── configs/                  #   ├─ 官方预置的数十套标准 JSON 求解器配置文件（如 FGMRES_AGGREGATION.json）
+│   └── tests/                    #   └─ 原厂 60 个自包含单元测试源码（共注册 166 项测试实例）
+├── examples/                     # 官方 C API 最小调用示例程序（如 amgx_capi.c）
+└── external/rapidjson/           # 内置 JSON 配置解析器头文件库
+```
+
+---
+
+## 二、从零编译指南（支持任意型号 AMD GPU 与双后端）
 
 编译完成后的核心安装产物位于 `build-hip/install/`，仅包含两样标准件，所有上游软件均围绕它们链接：
 - **头文件**：`build-hip/install/include/amgx_c.h`、`amgx_config.h`
@@ -84,7 +126,7 @@ cmake --install build-hip
 
 ---
 
-## 二、如何将 `libamgxsh.so` 链接到三大开源工业/科学软件
+## 三、如何将 `libamgxsh.so` 链接到三大开源工业/科学软件
 
 设编译安装好的路径为 `export AMGX_DIR=/绝对路径/AMGX-AMD-9070XT/build-hip/install`，ROCm 路径为 `export ROCM_PATH=/opt/rocm`（或 `/opt/rocm/core-10.2`）。
 
@@ -226,7 +268,7 @@ set_target_properties(my_cfd_app PROPERTIES BUILD_RPATH "${AMGX_DIR}/lib;${ROCM_
 
 ---
 
-## 三、核心验证战果总览
+## 四、核心验证战果总览
 
 ### 1. 三大真实上游生态软件（WSL2 Linux 原生进程内直连 `libamgxsh.so`）
 1. **`OpenFOAM` 三维瞬态不可压缩流体仿真（[`ecosystem/openfoam_cfd/`](ecosystem/openfoam_cfd/README.md)）**
@@ -261,7 +303,7 @@ set_target_properties(my_cfd_app PROPERTIES BUILD_RPATH "${AMGX_DIR}/lib;${ROCM_
 
 ---
 
-## 四、其他平台构建入口（Windows ROCm / NVIDIA CUDA）
+## 五、其他平台构建入口（Windows ROCm / NVIDIA CUDA）
 
 - **Windows 11 + ROCm Clang-HIP + MSVC (`amgxsh.dll`)**：见 [`scripts/README.md`](scripts/README.md) 与 [`scripts/remote_build_9070xt.py`](scripts/remote_build_9070xt.py)。
 - **NVIDIA CUDA 原生后端 (`libamgxsh.so`)**：

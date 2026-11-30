@@ -7,13 +7,17 @@
 \*---------------------------------------------------------------------------*/
 Build  : OPENFOAM=1912 patch=200626
 Arch   : "LSB;label=32;scalar=64"
-Exec   : blockMesh -case /opt/amgx-openfoam-lab/cases/cpu
+Exec   : blockMesh -case /tmp/openfoam-amgx-test/cases/cpu
 Date   : Nov 30 2026
-Time   : 01:56:40
+Time   : 10:57:08
 Host   : desktop-2026
-PID    : 1377
+PID    : 45925
+--> FOAM Warning :
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
 I/O    : uncollated
-Case   : /opt/amgx-openfoam-lab/cases/cpu
+Case   : /tmp/openfoam-amgx-test/cases/cpu
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)

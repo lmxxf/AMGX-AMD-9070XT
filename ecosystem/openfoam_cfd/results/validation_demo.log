@@ -1,0 +1,52 @@
+
+映像名称                       PID 会话名              会话#       内存使用
+========================= ======== ================ =========== ============
+Memory Compression            4616 Services                   0  1,905,768 K
+vmmemWSL                     30636 Services                   0  2,710,220 K
+
+cpu 9.318227746000048 seconds, 40 pressure solves
+gpu 15.428231769999911 seconds, 40 pressure solves
+{
+  "fields": {
+    "U": {
+      "cells_compared": 262144,
+      "components": 3,
+      "relative_l2": 4.773224430127876e-09,
+      "difference_l2": 3.164336134359703e-07,
+      "cpu_l2": 66.29347060211308,
+      "gpu_l2": 66.29347061429318,
+      "max_component_abs_error": 5.090717693001973e-09,
+      "max_cell_euclidean_error": 5.312961190113656e-09,
+      "cpu_sha256_f64le": "49336855cc488cf36aa54ec7352fa7665cf81bdd47bafbe5b338a8d6bc2fb68a",
+      "gpu_sha256_f64le": "5427368bef0424efb662fdd49c148f5c2b57c88d2abdde0ddae58bd45ada0c4e",
+      "cpu_file_sha256": "0d56a7eed729b924b0baa171738dc8bafc7e02afc6a2f6480ad3628677a5957a",
+      "gpu_file_sha256": "74e75084f26514dc1afce3c50ba580144f5f8e3fef044f040f4842e132177e82",
+      "gauge_alignment_applied": false,
+      "domain": "all internal cells; identical prescribed boundary conditions"
+    },
+    "p": {
+      "cells_compared": 262144,
+      "components": 1,
+      "relative_l2": 5.941760103138854e-06,
+      "difference_l2": 0.0003241390131061614,
+      "cpu_l2": 54.552692717251986,
+      "gpu_l2": 54.55276641000534,
+      "max_component_abs_error": 7.618165261957799e-07,
+      "max_cell_euclidean_error": 7.618165261957799e-07,
+      "cpu_sha256_f64le": "f83e7d8e660a67c4e16617b934205d0a0cf536c550db90192029ef575cbf461f",
+      "gpu_sha256_f64le": "4c8993f7abcfdd813b54d4b8332067c8c79d94a21f1fd405347364a1ee350f3e",
+      "cpu_file_sha256": "1e318c409203754f87e14648065767c5cffb6a3ad5aee90e098ffd2900f2dfdc",
+      "gpu_file_sha256": "d49c56e6232487ae027a5988768f472a8deb02592f5fdad2caff7b7de090f55e",
+      "gauge_alignment_applied": false,
+      "domain": "all internal cells; identical prescribed boundary conditions"
+    }
+  },
+  "matrix_actions": {
+    "setup": 1,
+    "resetup": 19,
+    "rhs_only": 20
+  },
+  "wall_time_ratio": {
+    "cpu_over_gpu_icoFoam_wall_ratio": 0.6039725021579775
+  }
+}

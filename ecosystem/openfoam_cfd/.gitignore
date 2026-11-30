@@ -1,0 +1,6 @@
+.linux-env.sh
+lib/
+plugin/Make/linux*/
+project.tar
+__pycache__/
+*.pyc

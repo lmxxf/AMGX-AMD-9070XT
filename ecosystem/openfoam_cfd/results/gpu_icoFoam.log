@@ -7,13 +7,17 @@
 \*---------------------------------------------------------------------------*/
 Build  : OPENFOAM=1912 patch=200626
 Arch   : "LSB;label=32;scalar=64"
-Exec   : icoFoam -case /opt/amgx-openfoam-lab/cases/gpu
+Exec   : icoFoam -case /tmp/openfoam-amgx-test/cases/gpu
 Date   : Nov 30 2026
-Time   : 01:56:50
+Time   : 10:57:21
 Host   : desktop-2026
-PID    : 1384
+PID    : 45958
+--> FOAM Warning :
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
 I/O    : uncollated
-Case   : /opt/amgx-openfoam-lab/cases/gpu
+Case   : /tmp/openfoam-amgx-test/cases/gpu
 nProcs : 1
 trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
 fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
@@ -44,13 +48,17 @@ Courant Number mean: 0 max: 0
 smoothSolver:  Solving for Ux, Initial residual = 1, Final residual = 5.0248113400050755e-09, No Iterations 9
 smoothSolver:  Solving for Uy, Initial residual = 0, Final residual = 0, No Iterations 0
 smoothSolver:  Solving for Uz, Initial residual = 0, Final residual = 0, No Iterations 0
-AMGX_BRIDGE action=1 upload_ms=20.797799999999999 setup_ms=112.1891 solve_ms=399.44850000000002 bridge_ms=522.70742700000005 normalized_residual=9.3530333941272623e-08
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+AMGX_NATIVE initialized pid=45958 library="/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib/libamgxsh.so"
+AMGX_NATIVE action="setup" solve_ms=358.08465200000001 total_ms=747.24560599999995
 AMGX:  Solving for p, Initial residual = 1, Final residual = 9.3530333941272623e-08, No Iterations 65
 time step continuity errors : sum local = 4.4039028572106811e-12, global = 4.2666776155402904e-21, cumulative = 4.2666776155402904e-21
-AMGX_BRIDGE action=0 upload_ms=0.8478 setup_ms=0 solve_ms=280.49970000000002 bridge_ms=271.726157 normalized_residual=7.2129770873632201e-08
+AMGX_NATIVE action="rhs_only" solve_ms=281.75710199999997 total_ms=293.112234
 AMGX:  Solving for p, Initial residual = 0.31946539932717977, Final residual = 7.2129770873632201e-08, No Iterations 62
 time step continuity errors : sum local = 5.9784039137440666e-12, global = -3.1219101409232865e-22, cumulative = 3.9544866014479621e-21
-ExecutionTime = 0.59999999999999998 s  ClockTime = 1 s
+ExecutionTime = 2.1699999999999999 s  ClockTime = 1 s
 
 Time = 0.01
 
@@ -58,13 +66,13 @@ Courant Number mean: 0.0035013459024030831 max: 0.080273643025846275
 smoothSolver:  Solving for Ux, Initial residual = 0.28084758903736567, Final residual = 3.2703668281680451e-09, No Iterations 9
 smoothSolver:  Solving for Uy, Initial residual = 0.32248771502697926, Final residual = 6.7121347339940501e-09, No Iterations 9
 smoothSolver:  Solving for Uz, Initial residual = 0.9315652622257673, Final residual = 2.2949375664571371e-09, No Iterations 10
-AMGX_BRIDGE action=2 upload_ms=1.9713000000000001 setup_ms=63.8872 solve_ms=265.41609999999997 bridge_ms=323.39879000000002 normalized_residual=8.296271870886125e-08
+AMGX_NATIVE action="resetup" solve_ms=257.115971 total_ms=327.86574999999999
 AMGX:  Solving for p, Initial residual = 0.16832667686093733, Final residual = 8.296271870886125e-08, No Iterations 59
 time step continuity errors : sum local = 6.9475898387446647e-12, global = 2.8540003456383275e-22, cumulative = 4.2398866360117947e-21
-AMGX_BRIDGE action=0 upload_ms=1.1483000000000001 setup_ms=0 solve_ms=257.5478 bridge_ms=249.25267099999999 normalized_residual=9.5097666103796716e-08
+AMGX_NATIVE action="rhs_only" solve_ms=241.03732299999999 total_ms=251.76851400000001
 AMGX:  Solving for p, Initial residual = 0.063997409272214298, Final residual = 9.5097666103796716e-08, No Iterations 57
 time step continuity errors : sum local = 8.744539651716985e-12, global = -2.83972747038647e-21, cumulative = 1.4001591656253248e-21
-ExecutionTime = 0.85999999999999999 s  ClockTime = 2 s
+ExecutionTime = 3.5099999999999998 s  ClockTime = 2 s
 
 Time = 0.015
 
@@ -72,13 +80,13 @@ Courant Number mean: 0.006120613828150029 max: 0.13250507675503534
 smoothSolver:  Solving for Ux, Initial residual = 0.14693998283043158, Final residual = 1.8286585955171413e-09, No Iterations 9
 smoothSolver:  Solving for Uy, Initial residual = 0.17094337874921989, Final residual = 3.6569194256683976e-09, No Iterations 9
 smoothSolver:  Solving for Uz, Initial residual = 0.33763397847359883, Final residual = 5.9987634061526715e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=2.1867999999999999 setup_ms=66.000399999999999 solve_ms=264.62670000000003 bridge_ms=323.31528900000001 normalized_residual=7.2239234205728187e-08
+AMGX_NATIVE action="resetup" solve_ms=230.42127600000001 total_ms=295.27299299999999
 AMGX:  Solving for p, Initial residual = 0.089311383928344035, Final residual = 7.2239234205728187e-08, No Iterations 58
 time step continuity errors : sum local = 6.8826588031014271e-12, global = -1.5179674926620594e-21, cumulative = -1.1780832703673468e-22
-AMGX_BRIDGE action=0 upload_ms=1.1850000000000001 setup_ms=0 solve_ms=266.22340000000003 bridge_ms=257.35305799999998 normalized_residual=9.841924933186639e-08
+AMGX_NATIVE action="rhs_only" solve_ms=245.872466 total_ms=257.45196399999998
 AMGX:  Solving for p, Initial residual = 0.03837199879677506, Final residual = 9.841924933186639e-08, No Iterations 56
 time step continuity errors : sum local = 9.8465134533351799e-12, global = -2.9858085470227764e-22, cumulative = -4.1638918173901232e-22
-ExecutionTime = 1.0900000000000001 s  ClockTime = 3 s
+ExecutionTime = 4.79 s  ClockTime = 3 s
 
 Time = 0.02
 
@@ -86,13 +94,13 @@ Courant Number mean: 0.0081786984389966445 max: 0.16720979036491088
 smoothSolver:  Solving for Ux, Initial residual = 0.09383301710554999, Final residual = 8.8391789475155156e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.10931976588481455, Final residual = 2.3959754403008069e-09, No Iterations 9
 smoothSolver:  Solving for Uz, Initial residual = 0.20347648922587733, Final residual = 3.7479725572244452e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=2.1307 setup_ms=63.523299999999999 solve_ms=273.23320000000001 bridge_ms=347.52642500000002 normalized_residual=8.0330055603301698e-08
+AMGX_NATIVE action="resetup" solve_ms=241.578079 total_ms=314.243876
 AMGX:  Solving for p, Initial residual = 0.062569035402130851, Final residual = 8.0330055603301698e-08, No Iterations 57
 time step continuity errors : sum local = 8.2466350367847154e-12, global = 1.1239021132664573e-21, cumulative = 7.075129315274449e-22
-AMGX_BRIDGE action=0 upload_ms=1.3102 setup_ms=0 solve_ms=274.2072 bridge_ms=279.577268 normalized_residual=6.5261820055522839e-08
+AMGX_NATIVE action="rhs_only" solve_ms=223.67753999999999 total_ms=234.65077199999999
 AMGX:  Solving for p, Initial residual = 0.026101960725195782, Final residual = 6.5261820055522839e-08, No Iterations 56
 time step continuity errors : sum local = 6.9211686021379094e-12, global = 1.638387278975825e-21, cumulative = 2.3459002105032701e-21
-ExecutionTime = 1.3500000000000001 s  ClockTime = 3 s
+ExecutionTime = 6.0599999999999996 s  ClockTime = 3 s
 
 Time = 0.025
 
@@ -100,13 +108,13 @@ Courant Number mean: 0.009860505654310632 max: 0.19092902208742366
 smoothSolver:  Solving for Ux, Initial residual = 0.066441781387542295, Final residual = 6.6158840877601115e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.077505644961985781, Final residual = 1.736744403857347e-09, No Iterations 9
 smoothSolver:  Solving for Uz, Initial residual = 0.15035135741245195, Final residual = 2.8342643539978237e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=2.1962000000000002 setup_ms=64.808999999999997 solve_ms=263.0301 bridge_ms=339.39140600000002 normalized_residual=9.2563826144665589e-08
+AMGX_NATIVE action="resetup" solve_ms=263.78982400000001 total_ms=333.30583100000001
 AMGX:  Solving for p, Initial residual = 0.04599592178739749, Final residual = 9.2563826144665589e-08, No Iterations 56
 time step continuity errors : sum local = 1.0039643135678535e-11, global = -4.7068818077518769e-21, cumulative = -2.3609815972486068e-21
-AMGX_BRIDGE action=0 upload_ms=1.1939 setup_ms=0 solve_ms=266.02670000000001 bridge_ms=269.396322 normalized_residual=7.5094713368834041e-08
+AMGX_NATIVE action="rhs_only" solve_ms=235.53871599999999 total_ms=246.23814200000001
 AMGX:  Solving for p, Initial residual = 0.018689230537196646, Final residual = 7.5094713368834041e-08, No Iterations 55
 time step continuity errors : sum local = 8.359037309890029e-12, global = -1.4622208265797202e-21, cumulative = -3.8232024238283273e-21
-ExecutionTime = 1.5700000000000001 s  ClockTime = 4 s
+ExecutionTime = 7.3899999999999997 s  ClockTime = 4 s
 
 Time = 0.03
 
@@ -114,13 +122,13 @@ Courant Number mean: 0.011272009440466477 max: 0.20763922239957777
 smoothSolver:  Solving for Ux, Initial residual = 0.050579901760108154, Final residual = 5.2776635427966503e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.058872837907939554, Final residual = 9.4459841921139766e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.11909093481265379, Final residual = 2.2869015760352146e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=1.9815 setup_ms=63.955300000000001 solve_ms=258.62819999999999 bridge_ms=330.17859900000002 normalized_residual=6.577660444123725e-08
+AMGX_NATIVE action="resetup" solve_ms=233.93850800000001 total_ms=305.97490699999997
 AMGX:  Solving for p, Initial residual = 0.036716669717647761, Final residual = 6.577660444123725e-08, No Iterations 56
 time step continuity errors : sum local = 7.4647499041451923e-12, global = 5.2082798604057912e-22, cumulative = -3.3023744377877483e-21
-AMGX_BRIDGE action=0 upload_ms=1.1907000000000001 setup_ms=0 solve_ms=260.6576 bridge_ms=263.78233299999999 normalized_residual=8.8248451116997278e-08
+AMGX_NATIVE action="rhs_only" solve_ms=213.48134099999999 total_ms=224.33361099999999
 AMGX:  Solving for p, Initial residual = 0.014347844339701831, Final residual = 8.8248451116997278e-08, No Iterations 54
 time step continuity errors : sum local = 1.022755474337676e-11, global = 5.0061001973709954e-22, cumulative = -2.8017644180506487e-21
-ExecutionTime = 1.77 s  ClockTime = 5 s
+ExecutionTime = 8.6300000000000008 s  ClockTime = 5 s
 
 Time = 0.035
 
@@ -128,13 +136,13 @@ Courant Number mean: 0.012483882349066678 max: 0.21978756262853588
 smoothSolver:  Solving for Ux, Initial residual = 0.040426360332063857, Final residual = 4.3997140964879387e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.046982060109978442, Final residual = 7.6555884020685723e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.097923919672151444, Final residual = 1.9114046813345529e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=1.9226000000000001 setup_ms=63.216500000000003 solve_ms=251.9787 bridge_ms=322.92651699999999 normalized_residual=8.1434782384054669e-08
+AMGX_NATIVE action="resetup" solve_ms=234.00969499999999 total_ms=303.454474
 AMGX:  Solving for p, Initial residual = 0.028028626416117735, Final residual = 8.1434782384054669e-08, No Iterations 55
 time step continuity errors : sum local = 9.5609321645220125e-12, global = -5.2382560396409517e-21, cumulative = -8.0400204576916004e-21
-AMGX_BRIDGE action=0 upload_ms=1.2050000000000001 setup_ms=0 solve_ms=267.17599999999999 bridge_ms=270.00798800000001 normalized_residual=6.5078169517170127e-08
+AMGX_NATIVE action="rhs_only" solve_ms=237.315495 total_ms=247.75335899999999
 AMGX:  Solving for p, Initial residual = 0.011260472953819009, Final residual = 6.5078169517170127e-08, No Iterations 54
 time step continuity errors : sum local = 7.7544045793548325e-12, global = 2.7156667696447309e-21, cumulative = -5.3243536880468699e-21
-ExecutionTime = 1.99 s  ClockTime = 6 s
+ExecutionTime = 9.9100000000000001 s  ClockTime = 6 s
 
 Time = 0.04
 
@@ -142,13 +150,13 @@ Courant Number mean: 0.013547865425762988 max: 0.22889818826525996
 smoothSolver:  Solving for Ux, Initial residual = 0.033504529983054386, Final residual = 3.7820740967282062e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.038887817585838889, Final residual = 6.4173310888379563e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.082601440040992583, Final residual = 1.6369350005336721e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=2.0672000000000001 setup_ms=65.606399999999994 solve_ms=265.57709999999997 bridge_ms=340.55223799999999 normalized_residual=6.172437467588021e-08
+AMGX_NATIVE action="resetup" solve_ms=232.18844999999999 total_ms=304.92328500000002
 AMGX:  Solving for p, Initial residual = 0.022644553371316632, Final residual = 6.172437467588021e-08, No Iterations 55
 time step continuity errors : sum local = 7.4408239430002034e-12, global = 4.6140192355740183e-21, cumulative = -7.1033445247285152e-22
-AMGX_BRIDGE action=0 upload_ms=1.4555 setup_ms=0 solve_ms=262.5797 bridge_ms=265.81765799999999 normalized_residual=8.4967648460221472e-08
+AMGX_NATIVE action="rhs_only" solve_ms=213.19765599999999 total_ms=223.92857900000001
 AMGX:  Solving for p, Initial residual = 0.0091620062323774561, Final residual = 8.4967648460221472e-08, No Iterations 53
 time step continuity errors : sum local = 1.0371558516223356e-11, global = 2.7146196450192538e-21, cumulative = 2.0042851925464023e-21
-ExecutionTime = 2.2000000000000002 s  ClockTime = 7 s
+ExecutionTime = 11.15 s  ClockTime = 6 s
 
 Time = 0.045
 
@@ -156,13 +164,13 @@ Courant Number mean: 0.014514626242058848 max: 0.23593739308333905
 smoothSolver:  Solving for Ux, Initial residual = 0.028591836449551114, Final residual = 3.3269754893579776e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.033089363617336366, Final residual = 5.5182350160671982e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.071059841701186441, Final residual = 1.4263866949412072e-09, No Iterations 9
-AMGX_BRIDGE action=2 upload_ms=1.9966999999999999 setup_ms=65.262900000000002 solve_ms=252.16909999999999 bridge_ms=324.54936199999997 normalized_residual=7.9401069907748411e-08
+AMGX_NATIVE action="resetup" solve_ms=245.72036700000001 total_ms=310.63289900000001
 AMGX:  Solving for p, Initial residual = 0.017747380903179635, Final residual = 7.9401069907748411e-08, No Iterations 54
 time step continuity errors : sum local = 9.7705286507953523e-12, global = 1.3665195234145118e-21, cumulative = 3.3708047159609141e-21
-AMGX_BRIDGE action=0 upload_ms=1.3891 setup_ms=0 solve_ms=283.14170000000001 bridge_ms=286.45445100000001 normalized_residual=6.5820250352304028e-08
+AMGX_NATIVE action="rhs_only" solve_ms=221.02498800000001 total_ms=232.112481
 AMGX:  Solving for p, Initial residual = 0.0074496722728456645, Final residual = 6.5820250352304028e-08, No Iterations 53
 time step continuity errors : sum local = 8.1736095911998457e-12, global = -8.459434417393333e-22, cumulative = 2.524861274221581e-21
-ExecutionTime = 2.4500000000000002 s  ClockTime = 7 s
+ExecutionTime = 12.41 s  ClockTime = 7 s
 
 Time = 0.05
 
@@ -170,13 +178,13 @@ Courant Number mean: 0.015397511466349415 max: 0.24152799988349294
 smoothSolver:  Solving for Ux, Initial residual = 0.02489256101094009, Final residual = 2.9750328493535562e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.02876051283438659, Final residual = 4.8387839046073821e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.062090355761885922, Final residual = 8.9430033945715152e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=2.2391000000000001 setup_ms=67.364699999999999 solve_ms=256.87509999999997 bridge_ms=332.590442 normalized_residual=6.352167920169917e-08
+AMGX_NATIVE action="resetup" solve_ms=235.47697600000001 total_ms=300.862122
 AMGX:  Solving for p, Initial residual = 0.015292319839677883, Final residual = 6.352167920169917e-08, No Iterations 54
 time step continuity errors : sum local = 7.9438099512848549e-12, global = 1.5031838000604657e-21, cumulative = 4.0280450742820471e-21
-AMGX_BRIDGE action=0 upload_ms=1.3145 setup_ms=0 solve_ms=242.4727 bridge_ms=246.06957 normalized_residual=8.2086441108426685e-08
+AMGX_NATIVE action="rhs_only" solve_ms=240.520837 total_ms=251.92523299999999
 AMGX:  Solving for p, Initial residual = 0.0064591723066473221, Final residual = 8.2086441108426685e-08, No Iterations 52
 time step continuity errors : sum local = 1.0344258109202139e-11, global = 1.1151379559521313e-21, cumulative = 5.1431830302341781e-21
-ExecutionTime = 2.6899999999999999 s  ClockTime = 8 s
+ExecutionTime = 13.67 s  ClockTime = 8 s
 
 Time = 0.055
 
@@ -184,13 +192,13 @@ Courant Number mean: 0.016209227866928039 max: 0.24607914446331197
 smoothSolver:  Solving for Ux, Initial residual = 0.022000047620599858, Final residual = 2.6948589485365281e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.025418077815665192, Final residual = 4.3079752405955379e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.05499794017624101, Final residual = 8.0068406866925125e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=2.0339 setup_ms=66.841399999999993 solve_ms=257.25189999999998 bridge_ms=335.183987 normalized_residual=8.6942076849985277e-08
+AMGX_NATIVE action="resetup" solve_ms=229.037464 total_ms=302.84350000000001
 AMGX:  Solving for p, Initial residual = 0.013344370866469796, Final residual = 8.6942076849985277e-08, No Iterations 53
 time step continuity errors : sum local = 1.1022375272183597e-11, global = 6.183529732521514e-21, cumulative = 1.1326712762755692e-20
-AMGX_BRIDGE action=0 upload_ms=1.1548 setup_ms=0 solve_ms=250.87360000000001 bridge_ms=254.48587800000001 normalized_residual=6.7556995916402374e-08
+AMGX_NATIVE action="rhs_only" solve_ms=216.16432699999999 total_ms=226.981863
 AMGX:  Solving for p, Initial residual = 0.0056898647549885892, Final residual = 6.7556995916402374e-08, No Iterations 52
 time step continuity errors : sum local = 8.62088419120997e-12, global = 1.7083595431817745e-21, cumulative = 1.3035072305937466e-20
-ExecutionTime = 2.96 s  ClockTime = 9 s
+ExecutionTime = 14.9 s  ClockTime = 9 s
 
 Time = 0.06
 
@@ -198,13 +206,13 @@ Courant Number mean: 0.016960225896015941 max: 0.24986511830666761
 smoothSolver:  Solving for Ux, Initial residual = 0.019696942124868284, Final residual = 2.4653165817234374e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.022763891325801561, Final residual = 3.8821224971681892e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.049288789268117597, Final residual = 7.2429842826043147e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=1.6574 setup_ms=65.938199999999995 solve_ms=248.0068 bridge_ms=322.83607999999998 normalized_residual=7.2661033240537325e-08
+AMGX_NATIVE action="resetup" solve_ms=218.678999 total_ms=289.53060499999998
 AMGX:  Solving for p, Initial residual = 0.011750157437659205, Final residual = 7.2661033240537325e-08, No Iterations 53
 time step continuity errors : sum local = 9.3193811792389522e-12, global = -3.0147356467720274e-21, cumulative = 1.0020336659165439e-20
-AMGX_BRIDGE action=0 upload_ms=1.2195 setup_ms=0 solve_ms=238.6789 bridge_ms=242.46998199999999 normalized_residual=8.9482789338260527e-08
+AMGX_NATIVE action="rhs_only" solve_ms=230.694637 total_ms=241.85327799999999
 AMGX:  Solving for p, Initial residual = 0.0050695678302957467, Final residual = 8.9482789338260527e-08, No Iterations 51
 time step continuity errors : sum local = 1.1540850965319285e-11, global = -5.0090690447168826e-21, cumulative = 5.0112676144485563e-21
-ExecutionTime = 3.2000000000000002 s  ClockTime = 10 s
+ExecutionTime = 16.129999999999999 s  ClockTime = 9 s
 
 Time = 0.065
 
@@ -212,13 +220,13 @@ Courant Number mean: 0.017658851445212249 max: 0.25307380088432035
 smoothSolver:  Solving for Ux, Initial residual = 0.017847634282326899, Final residual = 2.2731202059880053e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.020607133391286968, Final residual = 3.5328995767360333e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.044608009508283211, Final residual = 6.6096115575267294e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=2.0575999999999999 setup_ms=66.498099999999994 solve_ms=246.53039999999999 bridge_ms=322.18547899999999 normalized_residual=9.7096845417091285e-08
+AMGX_NATIVE action="resetup" solve_ms=218.75242600000001 total_ms=286.402736
 AMGX:  Solving for p, Initial residual = 0.010508900930399313, Final residual = 9.7096845417091285e-08, No Iterations 52
 time step continuity errors : sum local = 1.2578294666450656e-11, global = -5.9888146959684129e-23, cumulative = 4.9513794674888725e-21
-AMGX_BRIDGE action=0 upload_ms=1.2877000000000001 setup_ms=0 solve_ms=239.53909999999999 bridge_ms=243.115217 normalized_residual=7.729711410400896e-08
+AMGX_NATIVE action="rhs_only" solve_ms=203.65767600000001 total_ms=214.50783799999999
 AMGX:  Solving for p, Initial residual = 0.0045796631814801056, Final residual = 7.729711410400896e-08, No Iterations 51
 time step continuity errors : sum local = 1.0060638213754941e-11, global = -2.8357521718309432e-21, cumulative = 2.1156272956579293e-21
-ExecutionTime = 3.4399999999999999 s  ClockTime = 11 s
+ExecutionTime = 17.300000000000001 s  ClockTime = 10 s
 
 Time = 0.07
 
@@ -226,13 +234,13 @@ Courant Number mean: 0.018311546086262599 max: 0.25583861920042805
 smoothSolver:  Solving for Ux, Initial residual = 0.016316029400358655, Final residual = 2.1097246243308546e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.01882008483403028, Final residual = 3.2412290824330459e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.040708770280266364, Final residual = 6.0769525034074011e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=1.9838 setup_ms=66.7864 solve_ms=254.005 bridge_ms=329.61877700000002 normalized_residual=8.4061786043577562e-08
+AMGX_NATIVE action="resetup" solve_ms=211.297166 total_ms=280.60665799999998
 AMGX:  Solving for p, Initial residual = 0.0095530403131911419, Final residual = 8.4061786043577562e-08, No Iterations 52
 time step continuity errors : sum local = 1.0983303412811631e-11, global = 3.0772698023396007e-23, cumulative = 2.1463999936813252e-21
-AMGX_BRIDGE action=0 upload_ms=0.6462 setup_ms=0 solve_ms=231.214 bridge_ms=234.36310700000001 normalized_residual=6.7818475163246881e-08
+AMGX_NATIVE action="rhs_only" solve_ms=215.21408400000001 total_ms=226.22411600000001
 AMGX:  Solving for p, Initial residual = 0.0041867231827916488, Final residual = 6.7818475163246881e-08, No Iterations 51
 time step continuity errors : sum local = 8.8972759264056673e-12, global = -2.8085594412206362e-21, cumulative = -6.62159447539311e-22
-ExecutionTime = 3.6800000000000002 s  ClockTime = 12 s
+ExecutionTime = 18.48 s  ClockTime = 11 s
 
 Time = 0.075
 
@@ -240,13 +248,13 @@ Courant Number mean: 0.018925260466070484 max: 0.25825193869911006
 smoothSolver:  Solving for Ux, Initial residual = 0.015020396290237728, Final residual = 1.9705670979610453e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.017314538293206349, Final residual = 2.9938483743790238e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.037421377135265096, Final residual = 5.6234882127427482e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=1.5893999999999999 setup_ms=73.142700000000005 solve_ms=236.1412 bridge_ms=318.99384900000001 normalized_residual=7.3807937377670701e-08
+AMGX_NATIVE action="resetup" solve_ms=212.64917600000001 total_ms=287.93800800000002
 AMGX:  Solving for p, Initial residual = 0.0087553613128167253, Final residual = 7.3807937377670701e-08, No Iterations 52
 time step continuity errors : sum local = 9.7158108993883307e-12, global = -7.3312499491001649e-22, cumulative = -1.3952844424493276e-21
-AMGX_BRIDGE action=0 upload_ms=1.2139 setup_ms=0 solve_ms=234.69730000000001 bridge_ms=241.26847900000001 normalized_residual=6.0324047053504136e-08
+AMGX_NATIVE action="rhs_only" solve_ms=201.313356 total_ms=212.51455000000001
 AMGX:  Solving for p, Initial residual = 0.0038733815951516553, Final residual = 6.0324047053504136e-08, No Iterations 51
 time step continuity errors : sum local = 7.9691951627491523e-12, global = 4.181362259668153e-21, cumulative = 2.7860778172188254e-21
-ExecutionTime = 3.9300000000000002 s  ClockTime = 13 s
+ExecutionTime = 19.640000000000001 s  ClockTime = 11 s
 
 Time = 0.08
 
@@ -254,13 +262,13 @@ Courant Number mean: 0.019513612889919145 max: 0.26038269368830907
 smoothSolver:  Solving for Ux, Initial residual = 0.013904518984769356, Final residual = 1.8496599673708311e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.016028609594454051, Final residual = 2.7812871481458279e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.034617359384590637, Final residual = 5.2331523377752427e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=2.1718999999999999 setup_ms=64.717699999999994 solve_ms=234.88820000000001 bridge_ms=312.07583699999998 normalized_residual=6.5634255004206011e-08
+AMGX_NATIVE action="resetup" solve_ms=211.09022100000001 total_ms=280.332965
 AMGX:  Solving for p, Initial residual = 0.0080696885838940999, Final residual = 6.5634255004206011e-08, No Iterations 52
 time step continuity errors : sum local = 8.6967258400790929e-12, global = 5.5396553971699201e-21, cumulative = 8.3257332143887459e-21
-AMGX_BRIDGE action=0 upload_ms=1.2456 setup_ms=0 solve_ms=226.57560000000001 bridge_ms=232.70661200000001 normalized_residual=9.0623622959069251e-08
+AMGX_NATIVE action="rhs_only" solve_ms=215.79947999999999 total_ms=226.74329700000001
 AMGX:  Solving for p, Initial residual = 0.0035998849898545562, Final residual = 9.0623622959069251e-08, No Iterations 50
 time step continuity errors : sum local = 1.204491287142734e-11, global = -1.4119997774763331e-21, cumulative = 6.9137334369124124e-21
-ExecutionTime = 4.1600000000000001 s  ClockTime = 14 s
+ExecutionTime = 20.829999999999998 s  ClockTime = 12 s
 
 Time = 0.085
 
@@ -268,13 +276,13 @@ Courant Number mean: 0.020076981485403045 max: 0.26228243994127087
 smoothSolver:  Solving for Ux, Initial residual = 0.012931735201070559, Final residual = 1.7429299092103094e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.014917418333645197, Final residual = 2.596605107946535e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.032204901067179457, Final residual = 4.8941341306674056e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=1.8151999999999999 setup_ms=64.354600000000005 solve_ms=233.47460000000001 bridge_ms=308.335736 normalized_residual=9.9468573531808671e-08
+AMGX_NATIVE action="resetup" solve_ms=221.122388 total_ms=288.572721
 AMGX:  Solving for p, Initial residual = 0.0074897578433066152, Final residual = 9.9468573531808671e-08, No Iterations 51
 time step continuity errors : sum local = 1.325607454008942e-11, global = 5.8335308866564784e-21, cumulative = 1.2747264323568891e-20
-AMGX_BRIDGE action=0 upload_ms=1.2779 setup_ms=0 solve_ms=225.96850000000001 bridge_ms=232.22734199999999 normalized_residual=8.2391863488524962e-08
+AMGX_NATIVE action="rhs_only" solve_ms=235.483259 total_ms=246.74973700000001
 AMGX:  Solving for p, Initial residual = 0.0033578196231487632, Final residual = 8.2391863488524962e-08, No Iterations 50
 time step continuity errors : sum local = 1.1010602022371146e-11, global = -1.5289866551958721e-22, cumulative = 1.2594365658049303e-20
-ExecutionTime = 4.4100000000000001 s  ClockTime = 15 s
+ExecutionTime = 22.09 s  ClockTime = 13 s
 
 Time = 0.09
 
@@ -282,13 +290,13 @@ Courant Number mean: 0.020615063820319239 max: 0.26399043646695508
 smoothSolver:  Solving for Ux, Initial residual = 0.012089710201961593, Final residual = 1.6476937329834175e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.013947571490683741, Final residual = 2.4346076958186486e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.030104466313248927, Final residual = 4.596809497893541e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=2.0367999999999999 setup_ms=67.247 solve_ms=248.136 bridge_ms=326.699682 normalized_residual=9.0750632275112217e-08
+AMGX_NATIVE action="resetup" solve_ms=231.53220300000001 total_ms=304.106649
 AMGX:  Solving for p, Initial residual = 0.0069889797559720022, Final residual = 9.0750632275112217e-08, No Iterations 51
 time step continuity errors : sum local = 1.2157055800496512e-11, global = -4.7216609888263994e-21, cumulative = 7.8727046692229027e-21
-AMGX_BRIDGE action=0 upload_ms=1.5750999999999999 setup_ms=0 solve_ms=224.93790000000001 bridge_ms=231.50400500000001 normalized_residual=7.549651388790693e-08
+AMGX_NATIVE action="rhs_only" solve_ms=196.486323 total_ms=207.803943
 AMGX:  Solving for p, Initial residual = 0.0031477524025729803, Final residual = 7.549651388790693e-08, No Iterations 50
 time step continuity errors : sum local = 1.0138454647625035e-11, global = -7.1813763331638856e-22, cumulative = 7.1545670359065141e-21
-ExecutionTime = 4.6200000000000001 s  ClockTime = 16 s
+ExecutionTime = 23.280000000000001 s  ClockTime = 13 s
 
 Time = 0.095
 
@@ -296,13 +304,13 @@ Courant Number mean: 0.021130298322039668 max: 0.26553715372511222
 smoothSolver:  Solving for Ux, Initial residual = 0.011349354639444633, Final residual = 1.562006094635898e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.013093947131824785, Final residual = 2.2913203755329914e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.028261712167957233, Final residual = 4.3341217275322046e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=2.1604999999999999 setup_ms=58.017099999999999 solve_ms=172.68440000000001 bridge_ms=242.81307699999999 normalized_residual=8.3605348909687675e-08
+AMGX_NATIVE action="resetup" solve_ms=219.64686499999999 total_ms=283.69444499999997
 AMGX:  Solving for p, Initial residual = 0.0066292403986061574, Final residual = 8.3605348909687675e-08, No Iterations 51
 time step continuity errors : sum local = 1.1252279494768599e-11, global = 1.539359645480129e-21, cumulative = 8.6939266813866427e-21
-AMGX_BRIDGE action=0 upload_ms=0.54869999999999997 setup_ms=0 solve_ms=162.3109 bridge_ms=167.56218899999999 normalized_residual=6.9818545285777536e-08
+AMGX_NATIVE action="rhs_only" solve_ms=197.77414999999999 total_ms=208.46897100000001
 AMGX:  Solving for p, Initial residual = 0.0029899430258370093, Final residual = 6.9818545285777536e-08, No Iterations 50
 time step continuity errors : sum local = 9.4174633316283308e-12, global = 8.3173276639018211e-21, cumulative = 1.7011254345288462e-20
-ExecutionTime = 4.8399999999999999 s  ClockTime = 16 s
+ExecutionTime = 24.440000000000001 s  ClockTime = 14 s
 
 Time = 0.1
 
@@ -310,12 +318,12 @@ Courant Number mean: 0.021624090040653826 max: 0.26694663858354822
 smoothSolver:  Solving for Ux, Initial residual = 0.010689865199087675, Final residual = 1.4844738232076371e-09, No Iterations 8
 smoothSolver:  Solving for Uy, Initial residual = 0.012336589421089044, Final residual = 2.1636506807148741e-09, No Iterations 8
 smoothSolver:  Solving for Uz, Initial residual = 0.026634724756230622, Final residual = 4.1006890909832209e-09, No Iterations 8
-AMGX_BRIDGE action=2 upload_ms=1.7446999999999999 setup_ms=59.044400000000003 solve_ms=232.113 bridge_ms=301.53143299999999 normalized_residual=7.6585174108094311e-08
+AMGX_NATIVE action="resetup" solve_ms=205.22115400000001 total_ms=270.04840200000001
 AMGX:  Solving for p, Initial residual = 0.0061843474178578973, Final residual = 7.6585174108094311e-08, No Iterations 51
 time step continuity errors : sum local = 1.0351112336613682e-11, global = 7.6741012153416285e-21, cumulative = 2.4685355560630091e-20
-AMGX_BRIDGE action=0 upload_ms=1.2945 setup_ms=0 solve_ms=222.50399999999999 bridge_ms=228.564412 normalized_residual=6.4243757290723553e-08
+AMGX_NATIVE action="rhs_only" solve_ms=199.45647099999999 total_ms=210.36988500000001
 AMGX:  Solving for p, Initial residual = 0.0027998229026846705, Final residual = 6.4243757290723553e-08, No Iterations 50
 time step continuity errors : sum local = 8.7005045361100738e-12, global = 1.3403952108681071e-22, cumulative = 2.4819395081716902e-20
-ExecutionTime = 5.3099999999999996 s  ClockTime = 17 s
+ExecutionTime = 25.84 s  ClockTime = 15 s
 
 End

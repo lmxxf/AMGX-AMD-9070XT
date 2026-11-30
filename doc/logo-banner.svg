@@ -110,7 +110,7 @@
     <g transform="translate(0, 186)" font-size="12" font-weight="bold">
       <!-- Badge 1 -->
       <rect x="0" y="0" width="138" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-      <text x="69" y="18" text-anchor="middle" fill="#7dd3fc">99.88% Code Reuse</text>
+      <text x="69" y="18" text-anchor="middle" fill="#7dd3fc">99.87% Code Reuse</text>
 
       <!-- Badge 2 -->
       <rect x="148" y="0" width="144" height="28" rx="6" fill="#0f172a" stroke="#f97316" stroke-width="1.2"/>

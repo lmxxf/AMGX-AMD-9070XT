@@ -8,7 +8,7 @@
 
 # AMGX on AMD ROCm / HIP (`RX 9070 XT` & Cross-Platform Dual-Backend Port)
 
-A complete, single-source port of NVIDIA's production GPU algebraic multigrid solver library, **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX) (605 core source files, 188,069 lines of C++/CUDA, BSD-3-Clause)**, to **AMD ROCm / HIP**, with extensive RDNA4 optimization. The compatibility layer, library bridges, and performance optimizations add just **`1,911` lines**, retaining **`99.88%`** of the upstream code.
+A complete, single-source port of NVIDIA's production GPU algebraic multigrid solver library, **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX) (605 core source files, 188,069 lines of C++/CUDA, BSD-3-Clause)**, to **AMD ROCm / HIP**, with extensive RDNA4 optimization. The compatibility layer, library bridges, and performance optimizations add just **`2,123` lines**, retaining **`99.87%`** of the upstream code.
 
 Fully validated on **AMD Radeon RX 9070 XT (`gfx1201`) with Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) and Windows ROCm 10.2**, while retaining single-source support for the **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** backend. In full-double-precision `FP64` problems with one million degrees of freedom (`100³`, `6,940,000` nonzeros) and complex `dZZI` Helmholtz solves, the **consumer `RX 9070 XT` under WSL2 Linux outperforms the NVIDIA `DGX Spark GB10` across these workloads (`1.26×–1.82×` faster)**, with solution vectors agreeing to `10⁻¹⁶` machine precision.
 
@@ -39,7 +39,7 @@ AMGX-AMD-9070XT/
 │   ├── amgx_c.h                  #   ├─ Public standard C API (the only interface header external software needs)
 │   ├── amgx_hip_compat.h         #   ├─ [NEW] 472-line HIP<->CUDA runtime mapping header and separate complex POD types that avoid vector-operator conflicts
 │   └── sm_utils.inl              #   └─ Single location for inline assembly (PTX bit-operation replacements and Wave32 / Wave64 shuffle compatibility)
-├── src/                          # 188K lines of upstream AMGX solver code (605 source files, 536 entirely unchanged)
+├── src/                          # 188K lines of upstream AMGX solver code (605 source files, 531 entirely unchanged)
 │   ├── amgx_cusparse.cu          #   ├─ Sparse-operator wrappers (ROCm CSR_ALG2, persistent workspaces, and custom kernels for up to 32K rows)
 │   ├── amgx_cublas.cu            #   ├─ Dense BLAS wrappers (including a dedicated DevicePointerBlas handle for chained device-pointer operations)
 │   ├── amgx_cusolverDn.cu        #   ├─ Dense LU wrappers for the coarsest grid level (cuSOLVER / hipSOLVER)

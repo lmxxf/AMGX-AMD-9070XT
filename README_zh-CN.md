@@ -8,7 +8,7 @@
 
 # AMGX on AMD ROCm / HIP (`RX 9070 XT` & Cross-Platform Dual-Backend Port)
 
-将英伟达官方工业级 GPU 代数多重网格求解器库 **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX)（605 个核心代码文件、188,069 行 C++/CUDA 代码，BSD-3-Clause）** 完整同源移植并针对 RDNA4 深度调优至 **AMD ROCm / HIP**（核心兼容、桥接与性能调优总计仅新增 **`1,911` 行**，原版代码复用率 **`99.88%`**）。
+将英伟达官方工业级 GPU 代数多重网格求解器库 **[`NVIDIA/AMGX`](https://github.com/NVIDIA/AMGX)（605 个核心代码文件、188,069 行 C++/CUDA 代码，BSD-3-Clause）** 完整同源移植并针对 RDNA4 深度调优至 **AMD ROCm / HIP**（核心兼容、桥接与性能调优总计仅新增 **`2,123` 行**，原版代码复用率 **`99.87%`**）。
 
 已在 **AMD Radeon RX 9070 XT (`gfx1201`) + Linux ROCm 10.2 (Ubuntu 24.04 / WSL2 `librocdxg`) 及 Windows ROCm 10.2** 真机完整跑通，同时保留 **NVIDIA CUDA 13.0 (`DGX Spark GB10 sm_121`)** 双后端同源构建支持。在百万自由度（`100³`、`694` 万非零元）全双精度 `FP64` 与复数 `dZZI` Helmholtz 求解中，**消费级 `RX 9070 XT`（WSL2 Linux）全线反超英伟达 `DGX Spark GB10`（快 `1.26× ～ 1.82×`）**，解向量保持 `10⁻¹⁶` 机器精度一致。
 
@@ -39,7 +39,7 @@ AMGX-AMD-9070XT/
 │   ├── amgx_c.h                  #   ├─ 对外暴露的标准纯 C 语言 API（外部软件唯一需要包含的接口头文件）
 │   ├── amgx_hip_compat.h         #   ├─ 【新增】472 行 HIP<->CUDA 运行时映射头与独立无向量运算符污染的复数 POD 结构体
 │   └── sm_utils.inl              #   └─ 全仓唯一内联汇编收口文件（PTX 位操作替换及 Wave32 / Wave64 线程束洗牌兼容）
-├── src/                          # 上游 AMGX 18.8 万行核心求解器实现（605 个源文件，其中 536 个一字未动）
+├── src/                          # 上游 AMGX 18.8 万行核心求解器实现（605 个源文件，其中 531 个一字未动）
 │   ├── amgx_cusparse.cu          #   ├─ 稀疏矩阵算子封装（已针对 ROCm 升级 CSR_ALG2、持久工作区与 32K 行自研核分流）
 │   ├── amgx_cublas.cu            #   ├─ 稠密 BLAS 封装（含专用 DevicePointerBlas 链式设备指针句柄）
 │   ├── amgx_cusolverDn.cu        #   ├─ 最粗网格层稠密 LU 分解封装（cuSOLVER / hipSOLVER）

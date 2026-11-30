@@ -42,13 +42,13 @@ bash scripts/build_hip_linux.sh build-hip -DAMGX_BUILD_CORE_TESTS=ON
 ### 1. 三大真实上游生态软件（Linux 原生进程内直连 `libamgxsh.so`）
 1. **`OpenFOAM` 三维瞬态不可压缩流体仿真（[`ecosystem/openfoam_cfd/`](ecosystem/openfoam_cfd/README.md)）**
    - 标准 `icoFoam` 求解器**源码零修改**，在进程内加载 `libamgxFoamSolver.so -> libamgxsh.so` 求解压力泊松方程（智能缓存 LDU→CSR 槽位与跨 PISO 步矩阵结构）；
-   - `64³`（`262,144` 六面体单元、`181` 万非零元）三维顶盖驱动方腔流 20 个时间步（40 次压力求解）：全场三维速度 `U` 与原生 CPU `GAMG` 相对 L2 误差 **`4.77 × 10⁻⁹`**，压力场 `p` 相对 L2 误差 **`5.94 × 10⁻⁶`**。
+   - `64³`（`262,144` 六面体单元、`181` 万非零元）三维顶盖驱动方腔流 20 个时间步（40 次压力求解）：40 次纯压力求解耗时 **`3.11 s`**（优于同机原生 CPU `GAMG` 的 `4.84 s`，快 **`1.56×`**），全场三维速度 `U` 相对 L2 误差 **`4.77 × 10⁻⁹`**，压力场 `p` 相对 L2 误差 **`5.94 × 10⁻⁶`**。
 2. **`PETSc` 无 CUDA 纯 ROCm 原生 `-pc_type amgx`（[`ecosystem/petsc/`](ecosystem/petsc/README.md)）**
    - 仅用两处轻量构建补丁解除上游 PETSc `amgx.py` 对 `nvcc` 的硬绑定，使 `PETSc v3.21.6` 在纯 AMD ROCm Linux 环境下原生启用 `--with-amgx-dir` 与命令行 **`-ksp_type fgmres -pc_type amgx`**；
-   - `64³`（`262,144` 自由度）三维非均匀源项泊松方程：GPU `-pc_type amgx` 稳态求解中位数 **`0.1228 s`**（优于单线程 CPU `-pc_type gamg` 的 `0.1401 s`，**`1.14×`**），两解相对 L2 差异 **`1.06 × 10⁻¹⁰`**。
+   - `64³`（`262,144` 自由度）三维非均匀源项泊松方程：GPU `-pc_type amgx` 稳态求解中位数 **`101.32 ms`**（优于单线程 CPU `-pc_type gamg` 的 `151.51 ms`，**`1.50×`**），两解相对 L2 差异 **`1.06 × 10⁻¹⁰`**。
 3. **`pyamgx` 官方绑定与 51.2 万自由度三维各向异性热传导（[`ecosystem/pyamgx/`](ecosystem/pyamgx/README.md)）**
    - 上游 [`shwina/pyamgx`](https://github.com/shwina/pyamgx) 源码**零修改**原位编译直连 `libamgxsh.so`，全部 18 项非 CuPy 官方单元测试 **`18 / 18 (100%) PASSED`**；
-   - `80 × 80 × 80`（`512,000` 自由度、`354.5` 万非零元、$100:1:0.1$ 各向异性与球形夹杂跳变）稳态热传导：Linux ROCm `RX 9070 XT` 8 步迭代稳态求解仅 **`101.99 ms`**（较同机 SciPy CPU `1.849 s` **提速 `18.13×`**，且较 Windows WDDM 下 setup 快 `2.04×`、solve 快 `1.37×`），相对 CPU 解 L2 误差 **`8.85 × 10⁻¹⁰`**。
+   - `80 × 80 × 80`（`512,000` 自由度、`354.5` 万非零元、$100:1:0.1$ 各向异性与球形夹杂跳变）稳态热传导：Linux ROCm `RX 9070 XT` 8 步迭代稳态求解仅 **`89.93 ms`**（较同机 SciPy CPU `1.987 s` **提速 `22.09×`**），相对 CPU 解 L2 误差 **`8.85 × 10⁻¹⁰`**。
 
 ### 2. 原厂自包含单元测试双后端零差异（`166` 项注册实例）
 审计原厂 `src/tests/*.cu` 全部 60 个测试编译单元，启用全部 47 个不依赖外部私有矩阵文件的自生成测试单元（共 **166 个注册实例**）：

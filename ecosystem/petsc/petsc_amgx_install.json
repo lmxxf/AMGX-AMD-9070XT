@@ -1,0 +1,14 @@
+{
+  "petsc_tag": "v3.21.6",
+  "petsc_commit": "7f9a73a39755cd41bcb45634b94adb47ebe00f3b",
+  "prefix": "/tmp/petsc-amgx-prefix/install",
+  "source": "/tmp/petsc-amgx-prefix/src/petsc-v3.21.6",
+  "amgx_sha256_before_and_after": "137e9415536cfc204db52eedb8b3a3199edc8b9c8eb04ddbdc18ca9d93d6cfa6",
+  "amgx_read_only": true,
+  "cuda_enabled": false,
+  "full_petsc_hip_backend_enabled": false,
+  "pcamgx_backend": "ROCm HIP runtime, host AIJ/Vec bridge",
+  "mpi": true,
+  "build_objects_remaining": 0,
+  "installed_library_exists": true
+}

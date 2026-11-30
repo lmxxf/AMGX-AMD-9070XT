@@ -1,0 +1,2 @@
+logs/** -text -whitespace
+patches/** -whitespace

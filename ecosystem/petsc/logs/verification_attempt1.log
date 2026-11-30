@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/petsc-amgx-prefix/tooling/verify_linux.py", line 13, in <module>
+    assert report['petsc_have_amgx'] and report['petsc_have_amgx_hip'] and report['mpi']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

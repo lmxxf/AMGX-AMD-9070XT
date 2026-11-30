@@ -1,0 +1,49 @@
+Cloning into '/tmp/petsc-amgx-prefix/src/petsc-v3.21.6'...
+Note: switching to '7f9a73a39755cd41bcb45634b94adb47ebe00f3b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+/tmp/petsc-amgx-prefix/tooling/patches/petsc-v3.21.6-rocm-amgx.patch:42: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+The version of PETSc you are using is out-of-date, we recommend updating to the new release
+ Available Version: 3.26.2   Installed Version: 3.21.6
+https://petsc.org/release/download/
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+=============================================================================================
+                         Configuring PETSc to compile on your system
+=============================================================================================
+=============================================================================================
+                                     ***** WARNING *****
+  Explicitly setting C++ dialect in compiler flags may not be optimal. Use ./configure
+  --with-cxx-dialect=c++17 if you really want to use that value, otherwise remove
+  -std=c++17 from compiler flags and omit --with-cxx-dialect=[...] from configure to have
+  PETSc automatically detect the most appropriate flag for you
+=============================================================================================
+=============================================================================================
+                                     ***** WARNING *****
+  Using default HIP optimization flags "-g -O3". You might consider manually setting
+  optimal optimization flags for your system with HIPOPTFLAGS="optimization flags" see
+  config/examples/arch-*-opt.py for examples
+=============================================================================================
+
+*********************************************************************************************
+           UNABLE to CONFIGURE with GIVEN OPTIONS (see configure.log for details):
+---------------------------------------------------------------------------------------------
+   Specify either "--with-amgx-dir" or "--with-amgx-lib --with-amgx-include". But not both!
+*********************************************************************************************
+

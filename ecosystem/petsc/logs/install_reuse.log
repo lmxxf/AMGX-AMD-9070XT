@@ -1,0 +1,4 @@
+Reusing verified install: /tmp/petsc-amgx-prefix/install
+145M	/tmp/petsc-amgx-prefix/src/petsc-v3.21.6
+87M	/tmp/petsc-amgx-prefix/install
+Installed: /tmp/petsc-amgx-prefix/install/lib/libpetsc.so; intermediates removed.

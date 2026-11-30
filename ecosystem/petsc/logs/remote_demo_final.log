@@ -1,0 +1,111 @@
+
+映像名称                       PID 会话名              会话#       内存使用 
+========================= ======== ================ =========== ============
+Memory Compression            4616 Services                   0  1,905,144 K
+vmmemWSL                     30636 Services                   0  3,330,700 K
+gamg: 11 iterations, median 0.140122 s, true relative residual 4.187e-09
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+amgx: 14 iterations, median 0.122835 s, true relative residual 3.500e-09
+KSP Object: 1 MPI process
+  type: fgmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=1000, initial guess is zero
+  tolerances: relative=1e-08, absolute=1e-50, divergence=10000.
+  right preconditioning
+  using UNPRECONDITIONED norm type for convergence test
+PC Object: 1 MPI process
+  type: amgx
+  
+config_version=2
+determinism_flag=1
+exact_coarse_solve=1
+solver(amg)=AMG
+amg:algorithm=CLASSICAL
+amg:cycle=V
+amg:smoother(smooth)=BLOCK_JACOBI
+smooth:relaxation_factor=0.900000
+amg:interpolator=D2
+amg:selector=PMIS
+amg:presweeps=1
+amg:postsweeps=1
+amg:max_levels=100
+amg:dense_lu_num_rows=1
+amg:strength_threshold=0.500000
+amg:coarse_solver=DENSE_LU_SOLVER
+amg:max_iters=1
+amg:monitor_residual=0
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI process
+    type: seqaij
+    rows=262144, cols=262144
+    total: nonzeros=1810432, allocated nonzeros=1835008
+    total number of mallocs used during MatSetValues calls=0
+      not using I-node routines
+{
+  "validated": true,
+  "cpu": {
+    "grid": [
+      64,
+      64,
+      64
+    ],
+    "dof": 262144,
+    "nnz": 1810432,
+    "ksp_type": "fgmres",
+    "pc_type": "gamg",
+    "mpi_ranks": 1,
+    "setup_seconds": 0.386493784,
+    "warmup_seconds": 0.16051368700000002,
+    "steady_seconds": [
+      0.14032731100000007,
+      0.14012162099999992,
+      0.13759039900000003
+    ],
+    "median_seconds": 0.14012162099999992,
+    "iterations": [
+      11,
+      11,
+      11
+    ],
+    "converged_reason": 2,
+    "true_relative_residual": 4.186668512029415e-09,
+    "relative_l2_error_vs_cpu": null
+  },
+  "gpu": {
+    "grid": [
+      64,
+      64,
+      64
+    ],
+    "dof": 262144,
+    "nnz": 1810432,
+    "ksp_type": "fgmres",
+    "pc_type": "amgx",
+    "mpi_ranks": 1,
+    "setup_seconds": 0.379440973,
+    "warmup_seconds": 0.20820458399999997,
+    "steady_seconds": [
+      0.12283533200000007,
+      0.11874624199999995,
+      0.12315904300000002
+    ],
+    "median_seconds": 0.12283533200000007,
+    "iterations": [
+      14,
+      14,
+      14
+    ],
+    "converged_reason": 2,
+    "true_relative_residual": 3.499709793997415e-09,
+    "relative_l2_error_vs_cpu": 1.0557195188289784e-10
+  },
+  "speedup_solve_only": 1.140727335682211,
+  "timing": "One warmup and three steady solves; median excludes matrix assembly/setup. Host PETSc AIJ/Vec, real ROCm AMGX preconditioner.",
+  "cpu_threads": 1,
+  "single_rhs_total_cpu_seconds": 0.547007471,
+  "single_rhs_total_gpu_seconds": 0.587645557
+}

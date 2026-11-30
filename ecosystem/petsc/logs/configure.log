@@ -1,0 +1,62 @@
+=============================================================================================
+                         Configuring PETSc to compile on your system
+=============================================================================================
+=============================================================================================
+                                     ***** WARNING *****
+  Explicitly setting C++ dialect in compiler flags may not be optimal. Use ./configure
+  --with-cxx-dialect=c++17 if you really want to use that value, otherwise remove
+  -std=c++17 from compiler flags and omit --with-cxx-dialect=[...] from configure to have
+  PETSc automatically detect the most appropriate flag for you
+=============================================================================================
+=============================================================================================
+                                     ***** WARNING *****
+  Using default HIP optimization flags "-g -O3". You might consider manually setting
+  optimal optimization flags for your system with HIPOPTFLAGS="optimization flags" see
+  config/examples/arch-*-opt.py for examples
+=============================================================================================
+Compilers:
+  C Compiler:         mpicc  -fPIC -Wall -Wwrite-strings -Wno-unknown-pragmas -Wno-lto-type-mismatch -Wno-stringop-overflow -fstack-protector -fvisibility=hidden -O2 
+    Version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  HIP Compiler:         hipcc  -std=gnu++17 -fPIC -Wall -Wwrite-strings -Wno-strict-aliasing -Wno-unknown-pragmas -fvisibility=hidden -g -O3 
+    Version: HIP version: 7.17.26434-0000000
+  C++ Compiler:         mpicxx -std=c++17 -O2  -fPIC 
+    Version: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Linkers:
+  Shared linker:   mpicc -Wl,-rpath,/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib -Wl,-rpath,/opt/rocm/core-10.2/lib -shared  -fPIC -Wall -Wwrite-strings -Wno-unknown-pragmas -Wno-lto-type-mismatch -Wno-stringop-overflow -fstack-protector -fvisibility=hidden -O2
+  Dynamic linker:   mpicc -Wl,-rpath,/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib -Wl,-rpath,/opt/rocm/core-10.2/lib -shared  -fPIC -Wall -Wwrite-strings -Wno-unknown-pragmas -Wno-lto-type-mismatch -Wno-stringop-overflow -fstack-protector -fvisibility=hidden -O2
+  Libraries linked against:   
+BlasLapack:
+  Libraries:  -lopenblas
+  Unknown if this uses OpenMP (try export OMP_NUM_THREADS=<1-4> yourprogram -log_view) 
+  uses 4 byte integers
+MPI:
+  Version:    3
+  mpiexec: /usr/bin/mpiexec
+  Implementation: openmpi
+  OMPI_VERSION: 4.1.6
+python:
+  Executable: /usr/bin/python3
+pthread:
+cmake:
+  Version:    3.28.3
+  Executable: /usr/bin/cmake
+regex:
+amgx:
+  Includes:   -I/opt/rocm/core-10.2/include -I/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/include
+  Libraries:  -Wl,-rpath,/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib -L/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib -Wl,-rpath,/opt/rocm/core-10.2/lib -L/opt/rocm/core-10.2/lib -lamgxsh -lamdhip64
+PETSc:
+  Language used to compile PETSc: C
+  PETSC_ARCH: arch-rocm-amgx
+  PETSC_DIR: /tmp/petsc-amgx-prefix/src/petsc-v3.21.6
+  Prefix: /tmp/petsc-amgx-prefix/install
+  Scalar type: real
+  Precision: double
+  Integer size: 4 bytes
+  Single library: yes
+  Shared libraries: yes
+  Memory alignment from malloc(): 16 bytes
+  Using GNU make: /usr/bin/gmake
+xxx=======================================================================================xxx
+ Configure stage complete. Now build PETSc libraries with:
+   make PETSC_DIR=/tmp/petsc-amgx-prefix/src/petsc-v3.21.6 PETSC_ARCH=arch-rocm-amgx all
+xxx=======================================================================================xxx

@@ -1,0 +1,7 @@
+{
+  "repository": "https://gitlab.com/petsc/petsc.git",
+  "tag": "v3.21.6",
+  "commit": "7f9a73a39755cd41bcb45634b94adb47ebe00f3b",
+  "patch_sha256": "cf0a41c694c6fadd5f5381025705a7927c1f9b9281b66efa1b3eaf73cdf260a1",
+  "git_submodules_used": false
+}

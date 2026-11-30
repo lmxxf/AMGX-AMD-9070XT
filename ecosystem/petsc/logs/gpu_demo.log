@@ -1,0 +1,41 @@
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+amgx: 14 iterations, median 0.122835 s, true relative residual 3.500e-09
+KSP Object: 1 MPI process
+  type: fgmres
+    restart=30, using Classical (unmodified) Gram-Schmidt Orthogonalization with no iterative refinement
+    happy breakdown tolerance 1e-30
+  maximum iterations=1000, initial guess is zero
+  tolerances: relative=1e-08, absolute=1e-50, divergence=10000.
+  right preconditioning
+  using UNPRECONDITIONED norm type for convergence test
+PC Object: 1 MPI process
+  type: amgx
+  
+config_version=2
+determinism_flag=1
+exact_coarse_solve=1
+solver(amg)=AMG
+amg:algorithm=CLASSICAL
+amg:cycle=V
+amg:smoother(smooth)=BLOCK_JACOBI
+smooth:relaxation_factor=0.900000
+amg:interpolator=D2
+amg:selector=PMIS
+amg:presweeps=1
+amg:postsweeps=1
+amg:max_levels=100
+amg:dense_lu_num_rows=1
+amg:strength_threshold=0.500000
+amg:coarse_solver=DENSE_LU_SOLVER
+amg:max_iters=1
+amg:monitor_residual=0
+  linear system matrix = precond matrix:
+  Mat Object: 1 MPI process
+    type: seqaij
+    rows=262144, cols=262144
+    total: nonzeros=1810432, allocated nonzeros=1835008
+    total number of mallocs used during MatSetValues calls=0
+      not using I-node routines

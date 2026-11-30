@@ -1,0 +1,91 @@
+CPU {'solver': 'SciPy CG + Jacobi', 'seconds': 1.8494183310003791, 'iterations': 510, 'info': 0, 'true_relative_residual': 9.828016698029018e-09}
+{
+  "label": "linux-rocm-rx9070xt",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pyamgx": "/home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/pyamgx.cpython-312-x86_64-linux-gnu.so",
+  "api_version": "1.0",
+  "grid": [
+    80,
+    80,
+    80
+  ],
+  "dof": 512000,
+  "nnz": 3545600,
+  "csr_bytes": 44595204,
+  "system_sha256": "818b61283b84008ac7b8b89c2ba2544363492ea3d840183218605f06cdc3bc07",
+  "rtol": 1e-08,
+  "assembly_seconds": 0.1162602929998684,
+  "cpu_threads": 1,
+  "boundary": "zero Dirichlet",
+  "conductivity": "material * diag(100,1,0.1); slab 1->10, spherical inclusion 0.1",
+  "timing": "CPU solve incl. callbacks; GPU synchronized solve only, excludes upload/setup/warmup",
+  "cpu": {
+    "solver": "SciPy CG + Jacobi",
+    "seconds": 1.8494183310003791,
+    "iterations": 510,
+    "info": 0,
+    "true_relative_residual": 9.828016698029018e-09
+  },
+  "amgx_config": {
+    "config_version": 2,
+    "determinism_flag": 1,
+    "solver": {
+      "solver": "FGMRES",
+      "gmres_n_restart": 30,
+      "max_iters": 1500,
+      "tolerance": 1e-08,
+      "norm": "L2",
+      "convergence": "RELATIVE_INI",
+      "monitor_residual": 1,
+      "store_res_history": 1,
+      "print_solve_stats": 0,
+      "preconditioner": {
+        "solver": "AMG",
+        "algorithm": "CLASSICAL",
+        "selector": "PMIS",
+        "interpolator": "D2",
+        "smoother": "MULTICOLOR_GS",
+        "max_iters": 1,
+        "max_levels": 20,
+        "min_coarse_rows": 16,
+        "coarse_solver": "DENSE_LU_SOLVER",
+        "presweeps": 1,
+        "postsweeps": 1,
+        "cycle": "V"
+      }
+    }
+  },
+  "gpu_sync_runtime": "/opt/rocm/core-10.2/lib/libamdhip64.so.7.17.26434-0000000",
+  "gpu": {
+    "solver": "pyamgx FGMRES(30) + CLASSICAL AMG",
+    "mode": "dDDI",
+    "status": "success",
+    "upload_seconds": 0.01762973199993212,
+    "setup_seconds": 1.4899917499997173,
+    "warmup_seconds": 0.1805301800000052,
+    "steady_seconds": [
+      0.09577622200004043,
+      0.10199167600012515,
+      0.10244376099990404
+    ],
+    "median_seconds": 0.10199167600012515,
+    "iterations": [
+      8,
+      8,
+      8
+    ],
+    "true_relative_residual": 9.312232484790933e-09,
+    "relative_l2_error_vs_cpu": 8.848936547612496e-10,
+    "speedup_solve_only": 18.133032062323494,
+    "end_to_end_setup_first_solve_seconds": 1.6881516619996546
+  },
+  "validated": true
+}
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.

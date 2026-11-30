@@ -1,9 +1,6 @@
 .venv/
-upstream/
+.upstream/
 __pycache__/
-*.npy
-*.npz
-sync.tar
-
-.tmp/
-.pip-cache/
+.pytest_cache/
+results/*.npy
+results/*.npz

@@ -53,14 +53,42 @@ def assemble(n):
 
 
 def gpu_sync():
-    if os.name=='nt':
-        lib=ctypes.CDLL(r'C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\bin\amdhip64_7.dll');fn=lib.hipDeviceSynchronize
+    """Select the runtime actually linked by pyamgx; never mask sync failures."""
+    if os.name == 'nt':
+        candidates = [(r'C:\Strata-Lab\Strata\.rocm-win\Lib\site-packages\_rocm_sdk_devel\bin\amdhip64_7.dll', 'hipDeviceSynchronize')]
     else:
-        lib=ctypes.CDLL('/usr/local/cuda/lib64/libcudart.so');fn=lib.cudaDeviceSynchronize
-    fn.restype=ctypes.c_int;fn.argtypes=[]
+        # pyamgx has been imported before this call: /proc identifies whether
+        # its direct libamgxsh dependency loaded HIP or CUDA into this process.
+        loaded = Path('/proc/self/maps').read_text()
+        if 'libamdhip64.so' in loaded:
+            paths = [line.split()[-1] for line in loaded.splitlines()
+                     if 'libamdhip64.so' in line and line.split()[-1].startswith('/')]
+            candidates = [(p, 'hipDeviceSynchronize') for p in dict.fromkeys(paths)]
+            candidates += [('/opt/rocm/core-10.2/lib/libamdhip64.so', 'hipDeviceSynchronize'),
+                           ('libamdhip64.so', 'hipDeviceSynchronize')]
+        elif 'libcudart.so' in loaded:
+            paths = [line.split()[-1] for line in loaded.splitlines()
+                     if 'libcudart.so' in line and line.split()[-1].startswith('/')]
+            candidates = [(p, 'cudaDeviceSynchronize') for p in dict.fromkeys(paths)]
+        else:
+            raise RuntimeError('pyamgx has not loaded a supported HIP/CUDA runtime')
+    errors = []
+    for path, symbol in candidates:
+        try:
+            lib = ctypes.CDLL(path)
+            fn = getattr(lib, symbol)
+            break
+        except (OSError, AttributeError) as error:
+            errors.append(f'{path}: {error}')
+    else:
+        raise RuntimeError('Cannot load GPU synchronization runtime: ' + '; '.join(errors))
+    fn.restype = ctypes.c_int
+    fn.argtypes = []
     def sync():
-        status=fn()
-        if status:raise RuntimeError('GPU synchronization failed: '+str(status))
+        status = fn()
+        if status:
+            raise RuntimeError(f'{symbol} failed: {status}')
+    sync.runtime = str(lib._name)
     return sync
 
 
@@ -105,7 +133,7 @@ def main():
     if a.amg_algorithm=='AGGREGATION':
         config['solver']['preconditioner'].update(algorithm='AGGREGATION',selector='SIZE_2',smoother='MULTICOLOR_DILU',presweeps=0,postsweeps=2)
     result['amgx_config']=config
-    sync=gpu_sync();pyamgx.initialize()
+    sync=gpu_sync();result['gpu_sync_runtime']=sync.runtime;pyamgx.initialize()
     objects=[]
     try:
         cfg=pyamgx.Config().create(json.dumps(config));objects.append(cfg)

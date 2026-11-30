@@ -1,0 +1,154 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.7.0 -- /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx
+collecting ... collected 18 items
+
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_config.py::TestConfig::test_create_and_destroy PASSED [  5%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_config.py::TestConfig::test_create_from_file PASSED [ 11%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_config.py::TestConfig::test_create_from_dict PASSED [ 16%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_resources.py::TestResources::test_create_and_destroy PASSED [ 22%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_create_and_destroy PASSED [ 27%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_solve_defaults PASSED [ 33%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_solve_matrix_rhs_dim_mismatch PASSED [ 38%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_solve_rhs_solution_dim_mismatch PASSED [ 44%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_solve_matrix_rectangular PASSED [ 50%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_solve_no_setup PASSED [ 55%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_solve_0_initial_guess PASSED [ 61%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_get_status PASSED [ 66%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_get_iterations_number PASSED [ 72%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_solver.py::TestSolver::test_get_residual PASSED [ 77%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_system.py::TestSystem::test_pin_unpin_memory PASSED [ 83%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_system.py::TestSystem::test_register_print_callback PASSED [ 88%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_utilities.py::TestUtilities::test_get_api_version PASSED [ 94%]
+../../../../home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx/tests/test_utilities.py::TestUtilities::test_get_error_string PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_config.py::TestConfig::test_create_and_destroy
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:895: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_config.py::TestConfig::test_create_and_destroy is using nose-specific method: `setup(self)`
+  To remove this warning, rename it to `setup_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    fixture_result = next(generator)
+
+tests/test_config.py::TestConfig::test_create_and_destroy
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:911: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_config.py::TestConfig::test_create_and_destroy is using nose-specific method: `teardown(self)`
+  To remove this warning, rename it to `teardown_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    next(it)
+
+tests/test_config.py::TestConfig::test_create_from_file
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:895: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_config.py::TestConfig::test_create_from_file is using nose-specific method: `setup(self)`
+  To remove this warning, rename it to `setup_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    fixture_result = next(generator)
+
+tests/test_config.py::TestConfig::test_create_from_file
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:911: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_config.py::TestConfig::test_create_from_file is using nose-specific method: `teardown(self)`
+  To remove this warning, rename it to `teardown_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    next(it)
+
+tests/test_config.py::TestConfig::test_create_from_dict
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:895: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_config.py::TestConfig::test_create_from_dict is using nose-specific method: `setup(self)`
+  To remove this warning, rename it to `setup_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    fixture_result = next(generator)
+
+tests/test_config.py::TestConfig::test_create_from_dict
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:911: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_config.py::TestConfig::test_create_from_dict is using nose-specific method: `teardown(self)`
+  To remove this warning, rename it to `teardown_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    next(it)
+
+tests/test_resources.py::TestResources::test_create_and_destroy
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:895: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_resources.py::TestResources::test_create_and_destroy is using nose-specific method: `setup(self)`
+  To remove this warning, rename it to `setup_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    fixture_result = next(generator)
+
+tests/test_resources.py::TestResources::test_create_and_destroy
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:911: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_resources.py::TestResources::test_create_and_destroy is using nose-specific method: `teardown(self)`
+  To remove this warning, rename it to `teardown_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    next(it)
+
+tests/test_system.py::TestSystem::test_pin_unpin_memory
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:895: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_system.py::TestSystem::test_pin_unpin_memory is using nose-specific method: `setup(self)`
+  To remove this warning, rename it to `setup_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    fixture_result = next(generator)
+
+tests/test_system.py::TestSystem::test_pin_unpin_memory
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:911: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_system.py::TestSystem::test_pin_unpin_memory is using nose-specific method: `teardown(self)`
+  To remove this warning, rename it to `teardown_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    next(it)
+
+tests/test_system.py::TestSystem::test_register_print_callback
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:895: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_system.py::TestSystem::test_register_print_callback is using nose-specific method: `setup(self)`
+  To remove this warning, rename it to `setup_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    fixture_result = next(generator)
+
+tests/test_system.py::TestSystem::test_register_print_callback
+  /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:911: PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+  tests/test_system.py::TestSystem::test_register_print_callback is using nose-specific method: `teardown(self)`
+  To remove this warning, rename it to `teardown_method(self)`
+  See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+    next(it)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/results/linux_official_tests.xml -
+======================= 18 passed, 12 warnings in 0.61s ========================
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+Error parsing config string: Incorrect config entry (number of equal signs is not 1) :     max_levels = 10 
+ max_iters 	= 10
+
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+Error parsing parameter string: Variable 'max_lovels' not registered
+Error parsing config file: Error: Can't parse either JSON or legacy config from file: /tmp/tmpx_jp90ss
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+Variable 'max_lovels' not registered
+Error parsing config file: Error: Cannot import config from JSON file: /tmp/tmpaf066isr
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.
+The AMGX_finalize_plugins API call is deprecated and can be safely removed.
+AMGX version 2.5.0
+Built on Nov 30 2026, 10:23:26
+Compiled with HIP Runtime 7.17, using HIP driver 7.17
+The AMGX_initialize_plugins API call is deprecated and can be safely removed.

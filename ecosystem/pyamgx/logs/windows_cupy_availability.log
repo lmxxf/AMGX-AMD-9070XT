@@ -1,9 +1,0 @@
-Looking in indexes: https://pypi.org/simple, https://pypi.amd.com/simple
-Collecting amd-cupy
-  Downloading amd_cupy-0.0.2-py3-none-any.whl.metadata (515 bytes)
-Downloading amd_cupy-0.0.2-py3-none-any.whl (1.4 kB)
-Saved d:\amgx-lab\pyamgx-lab\wheelhouse\amd_cupy-0.0.2-py3-none-any.whl
-Successfully downloaded amd-cupy
-
-[notice] A new release of pip is available: 25.0.1 -> 26.3
-[notice] To update, run: D:\AMGX-Lab\pyamgx-lab\.venv\Scripts\python.exe -m pip install --upgrade pip

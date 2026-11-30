@@ -1,0 +1,80 @@
+Collecting Cython==3.3.2 (from -r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 1))
+  Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.0 kB)
+Collecting numpy==2.5.5 (from -r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 2))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 3))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 292.2 kB/s eta 0:00:00
+Collecting pytest==7.4.4 (from -r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 4))
+  Downloading pytest-7.4.4-py3-none-any.whl.metadata (7.9 kB)
+Collecting setuptools==84.2.1 (from -r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 5))
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel==0.48.0 (from -r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 6))
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting iniconfig (from pytest==7.4.4->-r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 4))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging (from pytest==7.4.4->-r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 4))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2.0,>=0.12 (from pytest==7.4.4->-r /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/requirements_linux.txt (line 4))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 4.0 MB/s eta 0:00:00
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 12.7 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 14.0 MB/s eta 0:00:00
+Downloading pytest-7.4.4-py3-none-any.whl (325 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.3/325.3 kB 11.6 MB/s eta 0:00:00
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 21.3 MB/s eta 0:00:00
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 6.6 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Installing collected packages: setuptools, pluggy, packaging, numpy, iniconfig, Cython, wheel, scipy, pytest
+Successfully installed Cython-3.3.2 iniconfig-2.3.1 numpy-2.5.5 packaging-26.4 pluggy-1.7.0 pytest-7.4.4 scipy-1.18.1 setuptools-84.2.1 wheel-0.48.0
+From https://github.com/shwina/pyamgx
+ * branch            6229ff008ee5a264cfc1799eeb2f83d96da0aadc -> FETCH_HEAD
+Processing /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Building wheels for collected packages: pyamgx
+  Building wheel for pyamgx (setup.py): started
+  Building wheel for pyamgx (setup.py): finished with status 'done'
+  Created wheel for pyamgx: filename=pyamgx-0.1-cp312-cp312-linux_x86_64.whl size=775422 sha256=608d94c21a55e0955003eaf5b2c1e5bde5c219dc4b201f3c672b0abb08085a3f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-h6d08e4d/wheels/db/65/53/001503e1c2866b95ef8248caeabe0da3d976b877d9ee25af86
+Successfully built pyamgx
+Installing collected packages: pyamgx
+Successfully installed pyamgx-0.1
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "upstream_commit": "6229ff008ee5a264cfc1799eeb2f83d96da0aadc",
+  "shallow_clone": "true",
+  "upstream_tracked_files_modified": false,
+  "binding_path": "/home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/pyamgx.cpython-312-x86_64-linux-gnu.so",
+  "amgx_library": "/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib/libamgxsh.so",
+  "amgx_sha256": "137e9415536cfc204db52eedb8b3a3199edc8b9c8eb04ddbdc18ca9d93d6cfa6",
+  "amgx_header_sha256": "f388a0c14e9b0d5a87462b8d70d33af7d21f8493539d868fb6f39b774f994218",
+  "loaded_amgx_paths": [
+    "/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib/libamgxsh.so"
+  ],
+  "extension_dynamic_section": "Dynamic section at offset 0x4bc88 contains 26 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libamgxsh.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000001d (RUNPATH)            Library runpath: [/home/lmxxf/work/AMGX-AMD-9070XT/build-hip/install/lib:/home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.venv/lib/python3.12/site-packages/numpy/_core/include]\n 0x000000000000000c (INIT)               0x8000\n 0x000000000000000d (FINI)               0x3dfa0\n 0x0000000000000019 (INIT_ARRAY)         0x4bc10\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x4bc18\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x2f0\n 0x0000000000000005 (STRTAB)             0x1ad8\n 0x0000000000000006 (SYMTAB)             0x320\n 0x000000000000000a (STRSZ)              4983 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x4bfe8\n 0x0000000000000002 (PLTRELSZ)           4848 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x5f80\n 0x0000000000000007 (RELA)               0x30a0\n 0x0000000000000008 (RELASZ)             12000 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x3050\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x2e50\n 0x000000006ffffff9 (RELACOUNT)          448\n 0x0000000000000000 (NULL)               0x0",
+  "loaded_gpu_runtime": [
+    "/opt/rocm/core-10.2/lib/libamdhip64.so.7.17.26434-0000000"
+  ],
+  "packages": [
+    "Cython==3.3.2",
+    "iniconfig==2.3.1",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "pyamgx @ file:///home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/.upstream/pyamgx",
+    "pytest==7.4.4",
+    "scipy==1.18.1",
+    "setuptools==84.2.1",
+    "wheel==0.48.0"
+  ]
+}
+安装完成：bash /home/lmxxf/work/linux-pyamgx/ecosystem/pyamgx/run_demo_linux.sh
